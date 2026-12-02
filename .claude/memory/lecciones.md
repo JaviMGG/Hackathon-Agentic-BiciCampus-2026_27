@@ -9,7 +9,7 @@
   - Buen criterio: no inventó códigos de error (E1 no tiene; el 404 de ST-09 solo fija el estado) y avisó de lo que la épica no define (`bateriaMin` fuera de 0–100, `tipo` inválido, collation del orden por nombre).
   - Defectos menores: la línea «Reglas que cubre» repite «(sin error)»; US-2 CA4 dice «la estación de P-017» sin nombrarla (ST-06); no hay criterios de `bateriaMin` = 0 y 100.
   - Coste: `budget.js report` solo da el total por sesión y no aísla el subagente (la sesión pasó de 0,34 $ a 0,50 $, incluyendo mi propio trabajo en ese tramo). Cifra fiable del subagente: los tokens de arriba.
-- **Decisión:** analista con `model: haiku`. Reevaluar con sonnet si en E2 o E3 (reglas cruzadas entre épicas, orden de errores) falla dos veces seguidas.
+- **Decisión:** analista con `model: haiku`. Reevaluar con sonnet si en E2 o E3 (reglas cruzadas entre épicas, orden de errores) falla dos veces seguidas. *Actualización: E2 superada a la primera, ver LEC-003; queda E3.*
 - **Límites de la prueba:** se lanzó como agente genérico con haiku siguiendo las instrucciones del analista, no como el agente `analista` con sus herramientas restringidas. E1 es la épica más sencilla (tamaño S).
 
 ## LEC-002 · La idempotencia no puede apoyarse en la búsqueda de GitHub
@@ -21,3 +21,14 @@
   - Pasaba la prueba «sin APROBADO falla» y habría pasado una revisión de código: solo la ejecución real repetida lo destapó.
 - **Decisión:** `buscarIssue` lee la lista real (`gh issue list --state all --json number,title --limit 1000`) y filtra por título en el propio script; si hay varios, devuelve el más antiguo. Los duplicados #12–#14 se cerraron como «not planned» con comentario. Verificado: dos ejecuciones seguidas, 0 creados y 3 «ya existe». Regla general: una comprobación de existencia que protege una escritura nunca debe usar una fuente con consistencia eventual.
 - **Límites:** la lista se limita a 1000 issues; en un repo mayor habría que paginar.
+
+## LEC-003 · El analista real con haiku cubre E2 a la primera
+
+- **Qué se probó:** el agente `analista` **real** (`.claude/agents/analista.md`: `model: haiku`, `tools: Read, Grep, Write`, sin Bash) lanzado con solo la ruta `docs/epicas/E2.md`, a 2026-12-02. Es la primera vez que se ejecuta con sus herramientas restringidas (LEC-001 lo hizo como agente genérico) y sobre una épica más compleja que E1 (12 reglas, 15 ejemplos, tamaño M).
+- **Resultado:**
+  - `docs/historias/E2.md`: 5 historias (US-4 a US-8), 48 criterios (12 + 8 + 10 + 14 + 4). Coste: 58.217 tokens del subagente, 11 llamadas a herramientas, 153 s.
+  - Verificado a mano contra la épica y la ADR-004: empieza por `ESTADO: PENDIENTE`; R1–R12 y los 15 ejemplos aparecen en la tabla de cobertura; los 9 códigos de error son los literales; los ids siguen a US-3; los valores límite (19/20 %, 4 h y 4 h 01, 09:19/09:21) y los cálculos (⌊10/3⌋, minutos hacia arriba) son correctos; solo creó ese fichero (`git status`).
+  - Buen criterio: dejó 5 dudas sin asumir (22:00 exacto, 09:20:00 exacto, usuario bloqueado de E3, proceso de mantenimiento endpoint o tarea, estados que las reglas impiden crear).
+  - Matices: aplicó los HTTP de la ADR-004 (422 para `FUERA_DE_SERVICIO`, 409 el resto) sin avisar en el borrador de que esa ADR sigue «Propuesta» y pendiente del coach; US-7 tiene 14 criterios con estimación M, en el límite de la ADR-008; US-8 es una historia técnica con rol «USUARIO».
+- **Decisión:** se mantiene `model: haiku` para el analista; no hace falta subir a sonnet con E2. Queda por probar E3 y los CR. Pendiente de mejora del agente: que avise en el borrador cuando use una ADR que no está «Aceptada».
+- **Límites:** una sola ejecución; la verificación fue manual y no se ha comprobado la calidad de los criterios al implementarlos (puede que se vea en `/spec`).
