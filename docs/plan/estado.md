@@ -12,7 +12,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | E0    | descargada | —                 |       |
 | E1    | publicada  | US-1–US-3         |  |
 | E2    | publicada  | US-4–US-8         |  |
-| E3    | borrador   | US-12–US-16       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
+| E3    | publicada  | US-12–US-16       | Issues #40–#44 |
 | E4    | borrador   | US-17–US-22       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
 
 ## Historias
@@ -30,6 +30,11 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
 | US-11 | #27 | CR1 | aprobada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11 | — |
+| US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
+| US-13 | #41 | E3 | aprobada | us-13-cobrar-el-recargo-por-exceso | /spec US-13 | — |
+| US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
+| US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
+| US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
 
 ## Bloqueos
 
