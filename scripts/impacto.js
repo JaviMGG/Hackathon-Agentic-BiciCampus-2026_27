@@ -28,11 +28,43 @@ const textoCR = fs.readFileSync(rutaCR, 'utf8');
 
 // 1. Extraer del CR: reglas, códigos de error y números con unidad
 const unicos = (a) => [...new Set(a)];
-const reglas = unicos(textoCR.match(/\bE\d+\.R\d+\b/g) || []);
+// Acepta "E2.R5", "E2 R5", rangos "E2 R8–R9" y "E2 R8-9"; devuelve formato canónico "E2.R5"
+const reglas = unicos(
+    [...textoCR.matchAll(/\bE(\d+)[ .]R(\d+)(?:\s*[–-]\s*R?(\d+))?/g)].flatMap((m) => {
+        const ini = Number(m[2]);
+        const fin = m[3] ? Number(m[3]) : ini;
+        return Array.from({ length: Math.max(fin - ini, 0) + 1 }, (_, k) => `E${m[1]}.R${ini + k}`);
+    })
+);
 const codigos = unicos(textoCR.match(/\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b/g) || []);
 const valores = unicos(
     (textoCR.match(/\b\d+(?:[.,]\d+)?\s?(?:%|min|h|€|céntimos|cent)(?![\p{L}])/giu) || []).map((v) => v.trim())
 );
+
+// Reglas relacionadas por valor: el CR dice «antes 20 %» (valor anterior) y sus valores nuevos.
+// Se busca cada valor en las filas de regla de las épicas ("| R6 | ... 20 % ... |").
+// Así, un cambio de umbral al 25 % también encuentra E1.R6 y E2.R5 (que citan el 20 %).
+const normalizar = (s) => s.replace(/\s+/g, '').toLowerCase();
+const valoresAnteriores = unicos(
+    [...textoCR.matchAll(/antes\s+(\d+(?:[.,]\d+)?\s?(?:%|min|h|€|céntimos|cent))/giu)].map((m) => m[1].trim())
+);
+const valoresBuscados = unicos([...valoresAnteriores, ...valores]).map(normalizar);
+const reglasPorValor = new Map(); // "E1.R6" -> Set(["20%"])
+for (const f of fs.existsSync('docs/epicas') ? fs.readdirSync('docs/epicas') : []) {
+    if (!/^E\d+\.md$/.test(f)) continue;
+    const epica = f.replace('.md', '');
+    for (const linea of fs.readFileSync(path.join('docs/epicas', f), 'utf8').split('\n')) {
+        const m = linea.match(/^\|\s*(R\d+)\s*\|/);
+        if (!m) continue;
+        const celdas = normalizar(linea);
+        for (const v of valoresBuscados) {
+            if (!celdas.includes(v)) continue;
+            const clave = `${epica}.${m[1]}`;
+            if (!reglasPorValor.has(clave)) reglasPorValor.set(clave, new Set());
+            reglasPorValor.get(clave).add(v);
+        }
+    }
+}
 
 // 2. Leer el índice de reglas (tabla markdown, columnas por nombre de cabecera)
 const filasIndice = [];
@@ -60,14 +92,19 @@ for (const f of filasIndice) {
     const regla = `${col(f, 'épica')}.${col(f, 'regla')}`; // "E2.R5"
     const codigo = (col(f, 'cód') || col(f, 'cod')).replace(/`/g, ''); // "`BATERIA_INSUFICIENTE`"
     const porRegla = reglas.includes(regla);
+    const porValor = reglasPorValor.has(regla);
     const porCodigo = !!codigo && codigos.includes(codigo);
-    if (porRegla || porCodigo) {
+    if (porRegla || porValor || porCodigo) {
         afectadas.push({
             regla, codigo, historia: col(f, 'historia'), spec: col(f, 'spec'),
                        test: col(f, 'test'), commit: col(f, 'commit'),
-                       motivo: [porRegla && 'regla citada', porCodigo && 'código citado'].filter(Boolean).join(' + '),
+                       motivo: [
+                           porRegla && 'regla citada',
+                           porValor && `valor ${[...reglasPorValor.get(regla)].join(', ')} en la regla`,
+                           porCodigo && 'código citado',
+                       ].filter(Boolean).join(' + '),
         });
-        if (porRegla) reglasEnIndice.add(regla);
+        if (porRegla || porValor) reglasEnIndice.add(regla);
         if (porCodigo) codigosEnIndice.add(codigo);
     }
 }
@@ -103,7 +140,9 @@ const porValor = valores.map((v) => ({ v, ficheros: apariciones(v) })).filter((x
 const lista = (a) => (a.length ? a.map((x) => `\`${x}\``).join(', ') : '—');
 const out = [];
 out.push(`# Impacto de ${CR}`, '', `Generado por \`npm run impacto -- ${CR}\` a partir de \`${rutaCR}\` y \`${rutaIndice}\`.`, '');
-out.push('## Extraído del CR', '', `- Reglas citadas: ${lista(reglas)}`, `- Códigos de error: ${lista(codigos)}`, `- Valores con unidad: ${lista(valores)}`, '');
+out.push('## Extraído del CR', '', `- Reglas citadas: ${lista(reglas)}`, `- Códigos de error: ${lista(codigos)}`, `- Valores con unidad: ${lista(valores)}`,
+  `- Valores anteriores («antes X»): ${lista(valoresAnteriores)}`,
+  `- Reglas de las épicas con esos valores: ${lista([...reglasPorValor.keys()])}`, '');
 out.push('## Afecta a algo existente', '');
 if (afectadas.length) {
     out.push('| Regla | Código | Historia | Spec | Test | Commit | Motivo |', '|---|---|---|---|---|---|---|');
@@ -120,5 +159,5 @@ out.push('', '## Historias a reabrir', '', lista(unicos(afectadas.flatMap((a) =>
 fs.mkdirSync(path.dirname(salida), { recursive: true });
 fs.writeFileSync(salida, out.join('\n'));
 console.log(`OK → ${salida} (${afectadas.length} reglas existentes, ${reglasNuevas.length} reglas nuevas, ${codigosNuevos.length} códigos nuevos)`);
-if (!reglas.length && !codigos.length)
-    console.warn('Aviso: el CR no cita reglas (E2.R5) ni códigos de error; revisa el informe a mano.');
+if (!reglas.length && !codigos.length && !reglasPorValor.size)
+    console.warn('Aviso: el CR no cita reglas, códigos de error ni valores que aparezcan en las épicas; revisa el informe a mano.');
