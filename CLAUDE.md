@@ -40,7 +40,7 @@ Arrancar solo un lado: `npm run dev -w apps/api` o `npm run dev -w apps/web`.
 **API (`apps/api`)**
 - `src/app.ts` exporta `createApp()` y no abre puertos. `src/server.ts` lo arranca en el 3001. Esta separación es la que permite testear con Supertest sin levantar servidor; no la rompas al añadir rutas.
 - Todas las rutas van bajo el prefijo `/api`.
-- Base de datos: `apps/api/data/bicicampus.db` (git-ignored). El seed (`src/db/seed.ts`) es el único punto que crea el esquema; por ahora solo tiene una tabla `_meta` de esqueleto.
+- Base de datos: `apps/api/data/bicicampus.db` (git-ignored). El seed (`src/infra/seed.ts`) es el único punto que crea el esquema; por ahora solo tiene una tabla `_meta` de esqueleto.
 - Estándar objetivo (aún sin implementar): reglas de negocio en funciones puras (`src/domain/`) con el reloj inyectable (`now: Date` como parámetro); validación de entrada con zod en cada endpoint; errores de negocio con HTTP 409/422 y cuerpo `{ code, message }`, usando los códigos que vienen en las épicas.
 
 **Web (`apps/web`)**
