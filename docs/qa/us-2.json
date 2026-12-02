@@ -1,0 +1,166 @@
+{
+  "historia": "US-2",
+  "generadoEn": "2026-12-02T17:11:54.019Z",
+  "fuenteCriterios": "docs\\historias\\E1.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA1 ficha de ST-08 con una bici averiada",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA2 una estación inactiva no tiene ficha",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA3 patinete con batería baja en la ficha",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA4 patinete con batería 20 % en el límite no lleva la marca",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA5 vehículos de la ficha ordenados por id",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [],
+  "testsIntactosDesdeSpec": {
+    "specSha": "2691fe4ce0123b42ea5349e10c9c1486a4a3a0ae",
+    "ok": true,
+    "modificados": []
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 33,
+      "pasados": 33,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 1,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 2,
+      "critical": 2,
+      "total": 4
+    },
+    "paquetes": [
+      {
+        "nombre": "@fission-ai/openspec",
+        "severidad": "critical"
+      },
+      {
+        "nombre": "cross-spawn",
+        "severidad": "critical"
+      },
+      {
+        "nombre": "skills",
+        "severidad": "high"
+      },
+      {
+        "nombre": "tar",
+        "severidad": "high"
+      }
+    ]
+  }
+}
