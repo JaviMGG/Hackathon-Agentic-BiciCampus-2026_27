@@ -17,11 +17,12 @@ Lee `docs/plan/estado.md`. No leas la épica: las piezas reciben rutas.
 - `descargada`:
   - Si es una épica → agente `analista` con la ruta `docs/epicas/$ARGUMENTS.md`.
   - Si es un CR → `npm run impacto -- $ARGUMENTS` y después la skill `/cambio`.
-  - Pon el estado en `borrador`.
-- `borrador` → lee la línea ESTADO de `docs/historias/$ARGUMENTS.md`.
-  Si no es `ESTADO: APROBADO` → **PUERTA 1**: PARA y pide la aprobación.
-  Si lo es → `npm run publicar -- $ARGUMENTS`.
+  - Sin parar: `npm run publicar -- $ARGUMENTS` y pon el estado en `publicada`.
+    Código ≠ 0 → PARA y muestra el error.
+- `borrador` (épicas que quedaron ahí antes de ADR-010, p. ej. E3 y E4) → igual: `npm run publicar -- $ARGUMENTS` y estado `publicada`. No mires la línea ESTADO.
 - `publicada` → pasa al nivel historia.
+
+> La PUERTA 1 (aprobar historias antes de publicar) se eliminó por ADR-010: los criterios se refinan dentro de `/spec` y se revisan en la PUERTA 2. Las puertas conservan su número.
 
 ## 3. Nivel historia (la primera de la épica que no esté fusionada ni bloqueada)
 | Estado        | Acción |
@@ -39,6 +40,6 @@ Actualiza la fila en `estado.md` y sigue con el siguiente, salvo que haya una pu
 
 ## Reglas
 - Pasa rutas, nunca contenido.
-- Nunca superes tú una puerta: el APROBADO de la puerta 1, `spec-aprobada` y el merge los hace una persona.
+- Nunca superes tú una puerta: `spec-aprobada` (puerta 2) y el merge (puerta 3) los hace una persona.
 - Si el hook de presupuesto avisa antes de lanzar un subagente, PARA.
 - Al parar, responde en 3 líneas: dónde estás, qué falta y qué tiene que hacer la persona.
