@@ -1,5 +1,6 @@
-OK → docs/plan/impacto-CR2.md (3 reglas existentes, 0 reglas nuevas, 3 códigos nuevos)
- `docs/indice-reglas.md`.
+# Impacto de CR2
+
+Generado por `npm run impacto -- CR2` a partir de `docs/epicas/CR2.md` y `docs/indice-reglas.md`.
 
 ## Extraído del CR
 
