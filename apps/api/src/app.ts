@@ -1,5 +1,6 @@
 import express from 'express';
 import { estacionesRouter } from './http/estaciones.js';
+import { vehiculosRouter } from './http/vehiculos.js';
 import type { Db } from './infra/db.js';
 
 export interface AppDeps {
@@ -20,6 +21,7 @@ export function createApp(deps?: AppDeps) {
 
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
+    app.use('/api', vehiculosRouter(deps.db));
   }
 
   return app;
