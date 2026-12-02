@@ -24,22 +24,33 @@ function fail(msg, code = 1) {
   process.exit(code);
 }
 
-/** Separa el borrador en historias por las cabeceras `## [US-n] Título`. */
+/**
+ * Separa el borrador en historias por las cabeceras `## [US-n] Título`.
+ * Una línea `Modifica: US-n` justo antes de la cabecera marca una historia que modifica otra ya
+ * existente (cambio de requisitos): no pertenece al cuerpo de la historia anterior, y la cabecera
+ * que la sigue lleva `modifica: true`. Los separadores `---` del final de cada historia se descartan.
+ */
 export function parseHistorias(texto) {
   const historias = [];
   let actual = null;
+  let modifica = false;
   for (const linea of texto.split(/\r?\n/)) {
     const m = /^## \[US-(\d+)\]\s*(.+?)\s*$/.exec(linea);
     if (m) {
-      actual = { n: Number(m[1]), titulo: m[2], lineas: [] };
+      actual = { n: Number(m[1]), titulo: m[2], modifica, lineas: [] };
+      modifica = false;
       historias.push(actual);
+    } else if (/^Modifica:\s*US-\d+\s*$/.test(linea)) {
+      modifica = true;
+      actual = null; // corta la historia anterior: esta línea no es suya
     } else if (/^## /.test(linea)) {
       actual = null; // otra sección (p. ej. "## Cobertura"): fuera de las historias
+      modifica = false;
     } else if (actual) {
       actual.lineas.push(linea);
     }
   }
-  return historias.map((h) => ({ ...h, cuerpo: h.lineas.join('\n').trim() }));
+  return historias.map(({ lineas, ...h }) => ({ ...h, cuerpo: lineas.join('\n').replace(/\n*-{3,}\s*$/, '').trim() }));
 }
 
 export function estimacion(cuerpo) {
@@ -85,6 +96,25 @@ function buscarIssue(n) {
   const prefijo = `[US-${n}] `;
   const hits = JSON.parse(salida || '[]').filter((i) => i.title.startsWith(prefijo));
   return hits.length ? Math.min(...hits.map((i) => i.number)) : null;
+}
+
+/**
+ * Historia que modifica otra ya publicada: se añade un comentario al issue existente con los
+ * criterios nuevos y se etiqueta `cambio-requisitos`. Idempotente: el comentario lleva una marca
+ * oculta y no se repite. Devuelve true si comentó, false si ya estaba.
+ */
+function comentarModificacion(h, epica, issue, dryRun, labels) {
+  const marca = `<!-- publicar:${epica}:US-${h.n} -->`;
+  const comentarios = JSON.parse(gh(['issue', 'view', String(issue), '--json', 'comments']) || '{"comments":[]}').comments;
+  if (comentarios.some((c) => c.body.includes(marca))) return false;
+  if (dryRun) return true;
+  const cuerpo = `${marca}\n## Cambio de requisitos ${epica}\n\nEsta historia se modifica. Criterios añadidos (los anteriores se mantienen, salvo indicación):\n\n${h.cuerpo}`;
+  const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'publicar-')), 'comentario.md');
+  fs.writeFileSync(tmp, cuerpo);
+  asegurarLabel('cambio-requisitos', labels);
+  gh(['issue', 'comment', String(issue), '--body-file', tmp]);
+  gh(['issue', 'edit', String(issue), '--add-label', 'cambio-requisitos']);
+  return true;
 }
 
 function asegurarLabel(nombre, cache) {
@@ -154,11 +184,19 @@ function main() {
   let md = fs.readFileSync(ESTADO_MD, 'utf8');
   let creados = 0;
   let omitidos = 0;
+  let modificados = 0;
 
   for (const h of historias) {
     const titulo = `[US-${h.n}] ${h.titulo}`;
     const est = estimacion(h.cuerpo);
     const existente = buscarIssue(h.n);
+    if (h.modifica) {
+      if (!existente) fail(`US-${h.n} está marcada «Modifica» pero no existe su issue: publica antes la épica que la crea.`);
+      const nuevo = comentarModificacion(h, epica, existente, dryRun, labels);
+      console.log(`${nuevo ? '~' : '='} ${titulo}: ${nuevo ? (dryRun ? 'se comentaría' : 'comentado') : 'ya comentado'} en #${existente} (modificada por ${epica})`);
+      nuevo ? modificados++ : omitidos++;
+      continue;
+    }
     if (existente) {
       console.log(`= ${titulo}: ya existe (#${existente}), se omite`);
       omitidos++;
@@ -184,7 +222,7 @@ function main() {
     md = conEpicaPublicada(md, epica, ids);
     fs.writeFileSync(ESTADO_MD, md);
   }
-  console.log(`\n${dryRun ? '(simulacro) ' : ''}${historias.length} historias · ${creados} creadas · ${omitidos} ya existían`);
+  console.log(`\n${dryRun ? '(simulacro) ' : ''}${historias.length} historias · ${creados} creadas · ${modificados} modificadas · ${omitidos} ya existían`);
 }
 
 // Solo se ejecuta como script (no al importarlo desde un test).
