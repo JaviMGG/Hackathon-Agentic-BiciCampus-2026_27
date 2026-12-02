@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Puerta 1: publica las historias de una épica como issues de GitHub.
+// Publica las historias de una épica como issues de GitHub.
 //
 // Uso:  npm run publicar -- E1 [--dry-run] [--archivo ruta.md]
 //
-// - Se niega si el borrador no empieza por "ESTADO: APROBADO".
+// - Sin puerta 1 (ADR-010): publica el borrador del analista tal cual; los criterios se refinan en /spec.
 // - Idempotente: si ya existe un issue con título "[US-n] …", no lo recrea.
 // - Rellena docs/plan/estado.md: una fila por historia (estado `aprobada`) y la épica pasa a `publicada`.
 // Sin dependencias: solo Node y la CLI `gh`. Cero tokens.
 //
-// Códigos de salida: 0 ok · 1 uso incorrecto o puerta cerrada · 2 fallo de gh.
+// Códigos de salida: 0 ok · 1 uso incorrecto o borrador inválido · 2 fallo de gh.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -169,11 +169,8 @@ function main() {
   if (!fs.existsSync(archivo)) fail(`No existe ${path.relative(ROOT, archivo)}. Genera el borrador con el agente analista.`);
   if (!fs.existsSync(ESTADO_MD)) fail('No existe docs/plan/estado.md.');
 
+  // Sin puerta 1 (ADR-010): la línea ESTADO del borrador ya no bloquea la publicación.
   const texto = fs.readFileSync(archivo, 'utf8');
-  const primera = texto.replace(/^﻿/, '').split(/\r?\n/, 1)[0].trim();
-  if (primera !== 'ESTADO: APROBADO') {
-    fail(`El borrador ${path.relative(ROOT, archivo)} está en "${primera}". Una persona debe cambiar la primera línea a "ESTADO: APROBADO" (puerta 1).`);
-  }
 
   const historias = parseHistorias(texto);
   if (historias.length === 0) fail('No hay historias con cabecera "## [US-n] Título" en el borrador.');

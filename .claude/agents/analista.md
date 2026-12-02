@@ -47,7 +47,7 @@ Una ruta: `docs/epicas/Ex.md` (o un cambio de requisitos `CRn`). Nada más. Si n
 
 ## Lo que NO puedes hacer
 
-- Cambiar `ESTADO` a `APROBADO`: solo lo hace una persona (puerta 1).
+- Darte por aprobado: tus historias se publican tal cual (ADR-010) y una persona revisa sus criterios en la puerta 2, después de que `/spec` los refine.
 - Editar la épica ni ningún otro fichero que no sea `docs/historias/Ex.md`.
 - Inventar códigos de error, reglas, umbrales o datos que no estén en la épica.
 - Crear issues (no tienes Bash, ni lo necesitas).
