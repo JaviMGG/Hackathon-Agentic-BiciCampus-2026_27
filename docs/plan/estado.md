@@ -12,15 +12,15 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | E0    | descargada | —                 |       |
 | E1    | publicada  | US-1–US-3         |  |
 | E2    | publicada  | US-4–US-8         |  |
-| E3    | descargada | —                 |       |
-| E4    | descargada | —                 |       |
+| E3    | borrador   | US-12–US-16       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
+| E4    | borrador   | US-17–US-22       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
 
 ## Historias
 
 | Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño |
 |----------|-------|-------|--------|------|----------------|-------|
-| US-1 | #9 | E1 | revisada | us-1-consultar-estaciones-con-su-disponibilidad | puerta 3: fusionar PR | — |
-| US-2 | #10 | E1 | revisada | us-2-ver-la-ficha-de-una | puerta 3: fusionar PR | — |
+| US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
+| US-2 | #10 | E1 | fusionada | us-2-ver-la-ficha-de-una | — | — |
 | US-3 | #11 | E1 | aprobada | us-3-buscar-vehiculos-con-filtros-combinables | /spec US-3 | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
