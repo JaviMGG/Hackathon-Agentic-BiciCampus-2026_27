@@ -82,10 +82,21 @@ describe('regresiones sobre las historias reales', () => {
   });
 });
 
+// Quita la última celda de cada fila (la columna Commit).
+const sinColumnaCommit = (t) => t.split('\n').map((l) => l.replace(/\|\s*[^|]*\|\s*$/, '|')).join('\n');
+
 describe('reproducibilidad del índice', () => {
-  it('regenerar docs/indice-reglas.md no cambia nada en git', () => {
+  it('regenerar docs/indice-reglas.md no cambia nada respecto a HEAD', () => {
     execFileSync('node', ['scripts/indices.mjs'], { cwd: ROOT, stdio: 'pipe' });
-    // Falla si el fichero commiteado difiere del generado: hay que regenerar y commitear.
-    execFileSync('git', ['diff', '--exit-code', 'HEAD', '--', 'docs/indice-reglas.md'], { cwd: ROOT, stdio: 'pipe' });
+    const generado = readFileSync(path.join(ROOT, 'docs', 'indice-reglas.md'), 'utf8');
+    const commiteado = execFileSync('git', ['show', 'HEAD:docs/indice-reglas.md'], { cwd: ROOT, encoding: 'utf8' });
+    // La columna Commit sale del historial de git. En un clon superficial (CI) solo hay un commit,
+    // así que ahí se compara todo salvo esa columna; en un clon completo, todo.
+    const superficial = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { cwd: ROOT, encoding: 'utf8' }).trim() === 'true';
+    if (superficial) {
+      assert.equal(sinColumnaCommit(generado), sinColumnaCommit(commiteado));
+    } else {
+      assert.equal(generado, commiteado, 'hay que regenerar docs/indice-reglas.md y commitearlo');
+    }
   });
 });
