@@ -13,7 +13,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | E1    | publicada  | US-1–US-3         |  |
 | E2    | publicada  | US-4–US-8         |  |
 | E3    | publicada  | US-12–US-16       | Issues #40–#44 |
-| E4    | borrador   | US-17–US-22       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
+| E4    | publicada  | US-17–US-22       | Issues #66–#71 (sin puerta 1, ADR-010) |
 
 ## Historias
 
@@ -35,6 +35,12 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
 | US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
+| US-17 | #66 | E4 | aprobada | us-17-reportar-una-incidencia-sobre-un | /spec US-17 | — |
+| US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
+| US-19 | #68 | E4 | aprobada | us-19-consultar-la-cola-de-incidencias | /spec US-19 | — |
+| US-20 | #69 | E4 | aprobada | us-20-avanzar-el-estado-de-una | /spec US-20 | — |
+| US-21 | #70 | E4 | aprobada | us-21-resolver-una-incidencia-y-devolver | /spec US-21 | — |
+| US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
 
 ## Bloqueos
 
