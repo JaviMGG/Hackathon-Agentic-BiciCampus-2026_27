@@ -22,7 +22,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
 | US-2 | #10 | E1 | aprobada | us-2-ver-la-ficha-de-una | /spec US-2 | — |
 | US-3 | #11 | E1 | aprobada | us-3-buscar-vehiculos-con-filtros-combinables | /spec US-3 | — |
-| US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
+| US-4 | #18 | E2 | spec | us-4-reservar-un-vehiculo | puerta 2: revisar spec | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
