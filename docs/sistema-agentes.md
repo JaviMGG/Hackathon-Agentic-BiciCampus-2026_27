@@ -10,7 +10,7 @@ Las piezas se pasan rutas de fichero, nunca contenido. Antes de decidir algo, le
 ## Flujo (lo lanza `/ciclo <épica|CR>` y retoma desde `docs/plan/estado.md`)
 
 1. `scripts/epica.js Ex` → `docs/epicas/Ex.md`
-2. Agente analista (haiku) + skill `gherkin` → `docs/historias/Ex.md` (ESTADO: PENDIENTE)
+2. Agente analista (sonnet) + skill `gherkin` → `docs/historias/Ex.md` (ESTADO: PENDIENTE)
    **PUERTA 1:** una persona cambia a `ESTADO: APROBADO`
 3. `scripts/publicar.js Ex` → issues `[US-n]` con labels + `estado.md` (se niega sin APROBADO).
    `/clear`. Cada historia en su rama `us-n-slug`.
@@ -34,7 +34,7 @@ skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4
 
 ## Subagentes (3)
 
-- **analista** (haiku): Read, Grep, Write. Aísla la épica entera.
+- **analista** (sonnet): Read, Grep, Write. Aísla la épica entera. Redacta requisitos y criterios: es trabajo de requisitos, que ADR-006 asigna a Sonnet.
 - **revisor** (sonnet): `Read, Grep, Glob, Bash(git diff *)`. Sin Edit ni Write. Quien escribe el código no lo valida. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/us-n.md`.
 - **auditor-seguridad** (opus): `Read, Grep, Glob, Bash(npm audit *), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
 
