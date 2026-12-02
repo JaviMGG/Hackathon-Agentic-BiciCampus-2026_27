@@ -22,6 +22,6 @@ Horario y cancelación (US-23), REPONER y RETIRAR (US-24), completar tareas (US-
 
 ## Preguntas abiertas
 
-- Depende de US-23 (endpoint `POST /api/rebalanceo`, reloj `createApp({ db, now })` y tabla `tarea`).
+- Depende de US-23 (endpoint `POST /api/rebalanceo`, reloj `createApp({ db, ahora })` y tabla `tarea`).
 - Un vehículo `FUERA_DE_ESTACION` está en una zona, por eso `estacionId` es `null` (diccionario de CR2).
 - Se aplica a bicis y patinetes `FUERA_DE_ESTACION` («cada vehículo», W4).

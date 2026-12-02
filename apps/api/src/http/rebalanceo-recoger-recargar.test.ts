@@ -24,7 +24,7 @@ function sembrarTarea(id: string, tipo: string, vehiculoId: string, estado: stri
 }
 
 async function ejecutar() {
-  const res = await request(createApp({ db, now: () => RELOJ })).post('/api/rebalanceo');
+  const res = await request(createApp({ db, ahora: () => RELOJ })).post('/api/rebalanceo');
   expect(res.status).toBe(200);
 }
 
