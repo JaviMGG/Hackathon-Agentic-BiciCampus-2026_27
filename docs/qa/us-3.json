@@ -1,0 +1,226 @@
+{
+  "historia": "US-3",
+  "generadoEn": "2026-12-02T17:38:24.046Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E1.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA1 patinetes con batería mínima 20 %",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA2 justo por debajo del límite se excluye P-017",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA3 bicis con batería mínima no devuelve nada",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA4 sin tipo, bateriaMin solo devuelve patinetes",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA5 filtros combinados con Y",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA6 sin soloDisponibles aparecen también los no disponibles",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA7 patinete con batería baja en la búsqueda",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA8 vehículos de una estación inactiva no se muestran",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA9 vehículos ordenados por id",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA10 el catálogo muestra un patinete FUERA_DE_ESTACION con su zona",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA11 un vehículo FUERA_DE_ESTACION no aparece como disponible",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [],
+  "testsIntactosDesdeSpec": {
+    "specSha": "91784efc10c6eba82baca83e31f59b9aef32a347",
+    "ok": true,
+    "modificados": []
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 44,
+      "pasados": 44,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 1,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 2,
+      "critical": 2,
+      "total": 4
+    },
+    "paquetes": [
+      {
+        "nombre": "@fission-ai/openspec",
+        "severidad": "critical"
+      },
+      {
+        "nombre": "cross-spawn",
+        "severidad": "critical"
+      },
+      {
+        "nombre": "skills",
+        "severidad": "high"
+      },
+      {
+        "nombre": "tar",
+        "severidad": "high"
+      }
+    ]
+  }
+}
