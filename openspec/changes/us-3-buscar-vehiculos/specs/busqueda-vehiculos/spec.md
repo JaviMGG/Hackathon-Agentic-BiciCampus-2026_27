@@ -78,3 +78,11 @@ El catálogo SHALL mostrar los vehículos `FUERA_DE_ESTACION` con su zona y admi
 - **GIVEN** la semilla de E1 y que P-017 está FUERA_DE_ESTACION en Z-01
 - **WHEN** un USUARIO consulta GET /vehiculos?tipo=PATINETE&estado=DISPONIBLE
 - **THEN** la respuesta no contiene P-017
+
+### Requirement: ADR-009 Parámetros de filtro inválidos
+El sistema SHALL responder 422 con cuerpo `{ code: "PETICION_INVALIDA", message }` (ADR-004, ADR-009) cuando algún filtro de `GET /api/vehiculos` no es válido: `tipo` distinto de BICI/PATINETE, `estado` desconocido, `soloDisponibles` distinto de true/false, `bateriaMin` que no sea un entero de 0 a 100 o `estacionId` con formato no válido.
+
+#### Scenario: CA12 Filtros inválidos devuelven 422 PETICION_INVALIDA
+- **GIVEN** la semilla de E1
+- **WHEN** un USUARIO consulta GET /vehiculos?tipo=PATINETE&bateriaMin=150 o GET /vehiculos?tipo=COCHE
+- **THEN** la respuesta es 422 con cuerpo `{ code: "PETICION_INVALIDA", message }`

@@ -126,4 +126,14 @@ describe('[US-3] GET /api/vehiculos', () => {
     expect(ids(lista)).not.toContain('P-017');
     expect(lista).toHaveLength(19);
   });
+
+  it('[US-3] CA12 filtros inválidos devuelven 422 PETICION_INVALIDA (ADR-009)', async () => {
+    for (const query of ['?tipo=PATINETE&bateriaMin=150', '?tipo=COCHE']) {
+      const res = await request(app).get(`/api/vehiculos${query}`);
+
+      expect(res.status).toBe(422);
+      expect(res.body.code).toBe('PETICION_INVALIDA');
+      expect(typeof res.body.message).toBe('string');
+    }
+  });
 });

@@ -22,6 +22,6 @@ Listado y ficha de estaciones (US-1, US-2), creación de zonas (US-10), reservar
 
 ## Preguntas abiertas
 
-- La épica no dice qué hacer con parámetros inválidos (`tipo` desconocido, `bateriaMin` fuera de 0–100): se valida con zod y responde 422 (CLAUDE.md), pero no hay código de error asignado en ADR-004 ni criterio de aceptación; los tests no lo cubren.
+- La épica no dice qué hacer con parámetros inválidos (`tipo` desconocido, `bateriaMin` fuera de 0–100): se valida con zod y responde 422 (CLAUDE.md). Resuelto por ADR-009: el cuerpo es `{ code: "PETICION_INVALIDA", message }`, fijado en la spec delta (CA12) y cubierto por su test.
 - Los vehículos `EN_USO` no tienen estación: se muestran en el catálogo salvo que un filtro los excluya (E1.R1 solo oculta los de estaciones inactivas). Ningún criterio lo ejercita.
 - Forma del vehículo: `{ id, tipo, estado, estacionId, zonaId, bateria, reservable, marca }`; se reutiliza la de la ficha de US-2.
