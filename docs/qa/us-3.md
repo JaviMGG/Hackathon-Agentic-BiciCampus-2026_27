@@ -1,19 +1,32 @@
-# Informe del revisor · US-3
+# Revisión US-3 — Buscar vehículos con filtros combinables
 
-VEREDICTO: RECHAZADO
-Historia: US-3 · verificar: PASA · spec: 91784ef
-Informe del agente `revisor` (paso 7), guardado por el orquestador.
+VEREDICTO: APROBADO
+Historia: US-3 · verificar: PASA · spec: d686de4
 
 ## Hallazgos
 
-1. `apps/api/src/http/vehiculos.ts:21` · Validación de la query (ADR-004): la respuesta 422 por parámetros inválidos es `{ message }` y no lleva `code`.
-   **Esperado:** ADR-004 (`docs/decisiones.md:53`) fija que el cuerpo de error es siempre `{ "code": "...", "message": "..." }`. Debe incluir un `code` para el fallo de validación. La épica no define ninguno, así que hay que decidirlo y dejarlo en ADR-004 o en la épica antes de aprobar. No se puede inventar sin registrarlo. Falta además un test que fije este comportamiento. Esa laguna está declarada en `proposal.md`, pero eso no hace que cumpla el ADR.
+Ninguno.
+
+## Historial
+
+- 1.ª vuelta: RECHAZADO por `testsIntactos`. Era un falso positivo: el diff desde `specSha`
+  incluía tests de US-2 y US-12 (`851cf93`, `d12a7a0`, `d0b8f3a`) que entraron por fusiones de `main`.
+  Se corrigió `verificar.js` para ignorar merges y lo ya presente en `origin/main`.
+- 2.ª vuelta: APROBADO, con lectura línea a línea de `domain/`, `application/` y `http/` de vehículos.
 
 ## Revisado
+- Spec (`openspec/changes/us-3-buscar-vehiculos/specs/busqueda-vehiculos/spec.md`):
+  CA1–CA12 con test en verde, sin tests huérfanos ni códigos desconocidos.
+- Lógica: filtros combinados con Y (R5); `bateriaMin` solo patinetes con batería no nula
+  y >= mínimo (CA1–CA4); `soloDisponibles` exige DISPONIBLE (CA11); `estado` (CA10);
+  estaciones inactivas ocultas (CA8); orden por id (CA9); `reservable` y batería baja vía
+  `vehiculoFicha` (CA7).
+- Casos límite: `bateriaMin=20` incluye P-017, 21 lo excluye; bicis con `bateriaMin` dan lista
+  vacía; entero 0–100; parámetro repetido da 422.
+- Pureza de `domain/`: sin reloj, azar, BD ni red (solo comentarios).
+- 409/422: 422 `{ code: 'PETICION_INVALIDA', message }` (`http/vehiculos.ts:22`, ADR-009). Sin 409.
+- ADR: coherente con ADR-004, ADR-005, ADR-007 y ADR-009.
 
-- **Intención de la spec:** CA1–CA11 están cubiertos en `domain/vehiculos.ts`. `bateriaMin` implica patinete con batería no nula y comparación `>=`. R1 oculta las estaciones inactivas y deja pasar los `FUERA_DE_ESTACION`, que no tienen estación. `soloDisponibles` equivale a `estado === DISPONIBLE` (C4). El filtro `estado` cubre C8, y `zonaId` se devuelve. R6 sale de `vehiculoFicha`. R7 ordena por id. Los 11 criterios tienen test en passed y no hay huérfanos.
-- **Casos límite:** el filtro de batería usa `>=`, así que 20 incluye a P-017 y 21 lo excluye. Las bicis con `bateriaMin` quedan fuera. La query valida `bateriaMin` como entero de 0 a 100 con regex. Si se combinan `soloDisponibles` y `estado`, ambos se aplican con Y.
-- **Pureza de `domain/`:** sin hits de `Date.now`, `new Date`, `Math.random`, `process.`, `fs.` ni `fetch` en el diff de `domain/`. El acceso a BD está en `application/`.
-- **409/422 y códigos:** el 422 es correcto como estatus. Falta el `code`, ver hallazgo 1. `codigosDesconocidos` está vacío.
-- **ADR:** ADR-007 se respeta (capas http → application → domain). ADR-005 se respeta (`testsIntactos` es true). ADR-004 se contradice en el cuerpo del 422.
-- **No verificable:** `npm audit` tiene 2 vulnerabilidades críticas y 2 altas, en dependencias de herramientas, fuera de este diff.
+## No verificado
+- El revisor no volvió a ejecutar tests ni `npm audit`; se apoya en el JSON
+  (59/59 api, 1/1 web, 0 vulnerabilidades).

@@ -1,6 +1,6 @@
 {
   "historia": "US-3",
-  "generadoEn": "2026-12-02T17:38:24.046Z",
+  "generadoEn": "2026-12-02T18:48:16.363Z",
   "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E1.md",
   "veredicto": "PASA",
   "puertas": {
@@ -20,7 +20,8 @@
     "CA8",
     "CA9",
     "CA10",
-    "CA11"
+    "CA11",
+    "CA12"
   ],
   "testsPorCriterio": {
     "CA1": {
@@ -121,11 +122,20 @@
           "estado": "passed"
         }
       ]
+    },
+    "CA12": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-3] GET /api/vehiculos [US-3] CA12 filtros inválidos devuelven 422 PETICION_INVALIDA (ADR-009)",
+          "estado": "passed"
+        }
+      ]
     }
   },
   "testsHuerfanos": [],
   "testsIntactosDesdeSpec": {
-    "specSha": "91784efc10c6eba82baca83e31f59b9aef32a347",
+    "specSha": "d686de4e52dd978fdaafecc14ae80c07d77e3157",
     "ok": true,
     "modificados": []
   },
@@ -143,6 +153,19 @@
       "ficheros": [
         "apps\\api\\src\\domain\\bonos.test.ts",
         "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\http\\vehiculos.ts"
       ]
     }
   ],
@@ -163,11 +186,14 @@
     "GESTOR",
     "GRAVE",
     "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
     "LEVE",
     "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
     "NO_ES_TITULAR",
     "OPERARIO",
     "PATINETE",
+    "PETICION_INVALIDA",
     "PRESTAMO_ACTIVO",
     "RESERVA_CADUCADA",
     "ROL_NO_AUTORIZADO",
@@ -182,8 +208,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 44,
-      "pasados": 44,
+      "total": 59,
+      "pasados": 59,
       "fallidos": 0
     },
     {
@@ -195,32 +221,15 @@
     }
   ],
   "npmAudit": {
-    "exitCode": 1,
+    "exitCode": 0,
     "resumen": {
       "info": 0,
       "low": 0,
       "moderate": 0,
-      "high": 2,
-      "critical": 2,
-      "total": 4
+      "high": 0,
+      "critical": 0,
+      "total": 0
     },
-    "paquetes": [
-      {
-        "nombre": "@fission-ai/openspec",
-        "severidad": "critical"
-      },
-      {
-        "nombre": "cross-spawn",
-        "severidad": "critical"
-      },
-      {
-        "nombre": "skills",
-        "severidad": "high"
-      },
-      {
-        "nombre": "tar",
-        "severidad": "high"
-      }
-    ]
+    "paquetes": []
   }
 }
