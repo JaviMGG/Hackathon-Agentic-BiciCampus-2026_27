@@ -49,7 +49,7 @@ async function leerReglas() {
 // Forma canónica de citar una regla: "E2 R5" (acepta "E2.R5" y "E2 R5" en los ficheros).
 // Los rangos "E3 R3–R4" (o "E3 R3-R4") se expanden a E3 R3 y E3 R4.
 const RE_CITA = /\bE(\d+)[ .]R(\d+)(?:\s*[–-]\s*R(\d+))?\b/g;
-const citas = (texto) =>
+export const citas = (texto) =>
   [...texto.matchAll(RE_CITA)].flatMap((m) => {
     const desde = Number(m[2]);
     const hasta = m[3] ? Number(m[3]) : desde;
@@ -59,7 +59,7 @@ const citas = (texto) =>
 // Trozos de un fichero de historias: cada sección que empieza en un encabezado con [US-n]
 // termina en el siguiente encabezado de igual o menor nivel que no sea de historia
 // (p. ej. "## Cobertura" o "## Notas" no pertenecen a la última historia).
-function seccionesDeHistoria(texto) {
+export function seccionesDeHistoria(texto) {
   const secciones = [];
   let actual = null;
   let nivel = 0;
@@ -193,7 +193,10 @@ async function main() {
   console.log('Memoria: todos los ficheros tienen línea en INDEX.md.');
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Solo se ejecuta como script (`npm run indices`); al importarlo desde los tests no genera nada.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
