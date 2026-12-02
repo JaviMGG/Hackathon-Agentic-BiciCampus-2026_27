@@ -1,0 +1,85 @@
+import Database from 'better-sqlite3';
+
+export type Db = Database.Database;
+
+/** Abre la base y crea el esquema. `':memory:'` para tests; el seed usa el fichero. */
+export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
+  const db = new Database(ruta);
+  db.pragma('journal_mode = WAL');
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS _meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS estacion (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      capacidad INTEGER NOT NULL CHECK (capacidad > 0),
+      activa INTEGER NOT NULL CHECK (activa IN (0, 1))
+    );
+    CREATE TABLE IF NOT EXISTS zona (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      tipo TEXT NOT NULL CHECK (tipo IN ('LIBRE', 'PROHIBIDA'))
+    );
+    CREATE TABLE IF NOT EXISTS vehiculo (
+      id TEXT PRIMARY KEY,
+      tipo TEXT NOT NULL CHECK (tipo IN ('BICI', 'PATINETE')),
+      estacion_id TEXT REFERENCES estacion(id),
+      zona_id TEXT REFERENCES zona(id),
+      estado TEXT NOT NULL CHECK (estado IN ('DISPONIBLE', 'RESERVADO', 'EN_USO', 'AVERIADO', 'FUERA_DE_ESTACION')),
+      bateria INTEGER CHECK (bateria BETWEEN 0 AND 100)
+    );
+  `);
+  return db;
+}
+
+// id, nombre, capacidad, activa, nº de bicis, primera bici, nº de patinetes, primer patinete
+const ESTACIONES: Array<[string, string, number, boolean, number, number, number, number]> = [
+  ['ST-01', 'Ágora', 16, true, 10, 1, 4, 1],
+  ['ST-02', 'Biblioteca General', 14, true, 8, 11, 3, 5],
+  ['ST-03', 'ETSINF', 14, true, 9, 19, 3, 8],
+  ['ST-04', 'ETSID', 12, true, 7, 28, 2, 11],
+  ['ST-05', 'ETSA', 12, true, 6, 35, 2, 13],
+  ['ST-06', 'Área Deportiva', 16, true, 10, 41, 3, 15],
+  ['ST-07', 'CPI', 12, true, 5, 51, 1, 18],
+  ['ST-08', 'Acceso Camino de Vera', 16, true, 5, 56, 2, 19],
+  ['ST-09', 'Cubos (en obras)', 8, false, 0, 0, 0, 0],
+];
+
+// Batería de los patinetes: P-001 a P-016 = 100 − 4·(n − 1); P-017 a P-020 fijos (E1, datos semilla).
+function bateriaPatinete(n: number): number {
+  const fija: Record<number, number> = { 17: 20, 18: 19, 19: 10, 20: 5 };
+  return fija[n] ?? 100 - 4 * (n - 1);
+}
+
+const id3 = (prefijo: string, n: number) => `${prefijo}-${String(n).padStart(3, '0')}`;
+
+/** Semilla de E1 (+ las tres zonas de CR1). Idempotente: borra y vuelve a crear. */
+export function sembrarE1(db: Db): void {
+  const insertarEstacion = db.prepare('INSERT INTO estacion (id, nombre, capacidad, activa) VALUES (?, ?, ?, ?)');
+  const insertarZona = db.prepare('INSERT INTO zona (id, nombre, tipo) VALUES (?, ?, ?)');
+  const insertarVehiculo = db.prepare(
+    'INSERT INTO vehiculo (id, tipo, estacion_id, zona_id, estado, bateria) VALUES (?, ?, ?, NULL, ?, ?)',
+  );
+
+  db.transaction(() => {
+    db.exec('DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
+
+    for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
+      insertarEstacion.run(id, nombre, capacidad, activa ? 1 : 0);
+      for (let i = 0; i < bicis; i++) {
+        const n = primeraBici + i;
+        insertarVehiculo.run(id3('B', n), 'BICI', id, n === 60 ? 'AVERIADO' : 'DISPONIBLE', null);
+      }
+      for (let i = 0; i < patinetes; i++) {
+        const n = primerPatinete + i;
+        insertarVehiculo.run(id3('P', n), 'PATINETE', id, 'DISPONIBLE', bateriaPatinete(n));
+      }
+    }
+
+    insertarZona.run('Z-01', 'Explanada del Ágora', 'LIBRE');
+    insertarZona.run('Z-02', 'Paseo peatonal del Rectorado', 'PROHIBIDA');
+    insertarZona.run('Z-03', 'Aparcamiento ETSID', 'LIBRE');
+  })();
+}

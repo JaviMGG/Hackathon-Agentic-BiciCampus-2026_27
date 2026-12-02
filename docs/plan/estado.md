@@ -19,7 +19,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 
 | Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño |
 |----------|-------|-------|--------|------|----------------|-------|
-| US-1 | #9 | E1 | aprobada | us-1-consultar-estaciones-con-su-disponibilidad | /spec US-1 | — |
+| US-1 | #9 | E1 | revisada | us-1-consultar-estaciones-con-su-disponibilidad | puerta 3: fusionar PR | — |
 | US-2 | #10 | E1 | aprobada | us-2-ver-la-ficha-de-una | /spec US-2 | — |
 | US-3 | #11 | E1 | aprobada | us-3-buscar-vehiculos-con-filtros-combinables | /spec US-3 | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
