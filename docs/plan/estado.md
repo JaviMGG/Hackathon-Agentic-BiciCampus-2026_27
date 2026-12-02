@@ -39,4 +39,3 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 ## Bloqueos
 
 <!-- - US-n: motivo · quién decide -->
-- US-3: el revisor rechaza (docs/qa/us-3.md): el 422 por parámetros inválidos va sin `code` y ADR-004 exige `{ code, message }`. Ninguna épica define el código y no se inventa. Hace falta decidir el `code` (y su fila en ADR-004), añadir un test a la spec y volver a aprobar la puerta 2 · quién decide: Marcos o Brad.
