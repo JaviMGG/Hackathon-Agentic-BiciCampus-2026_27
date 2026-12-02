@@ -167,8 +167,12 @@ function testsIntactos(id) {
 }
 
 // ---------- 4. Códigos de error: usados vs contrato de las épicas ----------
+// Códigos que no salen de una épica pero son contrato por decisión del equipo:
+// INTERNAL_ERROR (ADR-004) y los genéricos de petición inválida / no encontrado (ADR-009).
+const CODIGOS_ADR = ['INTERNAL_ERROR', 'PETICION_INVALIDA', 'NO_ENCONTRADO'];
+
 function codigosContrato() {
-  const set = new Set();
+  const set = new Set(CODIGOS_ADR);
   for (const f of fs.readdirSync(DIR_EPICAS).filter((f) => f.endsWith('.md'))) {
     for (const linea of fs.readFileSync(path.join(DIR_EPICAS, f), 'utf8').split('\n')) {
       if (!linea.trim().startsWith('|')) continue;
