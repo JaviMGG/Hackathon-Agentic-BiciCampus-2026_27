@@ -27,7 +27,7 @@ function sembrarTarea(tipo: 'REPONER' | 'RETIRAR', estacionId: string, id = 'T-1
 }
 
 const completar = (cuerpo: Record<string, unknown>, id = 'T-1') =>
-  request(createApp({ db, now: () => RELOJ })).post(`/api/tareas/${id}/completar`).send({ usuarioId: 'u4', ...cuerpo });
+  request(createApp({ db, ahora: () => RELOJ })).post(`/api/tareas/${id}/completar`).send({ usuarioId: 'u4', ...cuerpo });
 
 const tarea = (id = 'T-1') => db.prepare('SELECT estado, hecha_en FROM tarea WHERE id = ?').get(id) as { estado: string; hecha_en: string | null };
 

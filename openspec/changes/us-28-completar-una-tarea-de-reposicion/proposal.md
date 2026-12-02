@@ -26,4 +26,4 @@ RECOGER y RECARGAR (US-29), tomar tareas (US-27), generación (US-23 a US-25).
 - ADR-004 no lista `VEHICULOS_INSUFICIENTES`: se fija 422 (petición inválida) en la spec y el test; añadirlo a la tabla del ADR al cerrar.
 - No hay criterio para completar una tarea no `ASIGNADA`, ajena a `usuarioId` o inexistente; no se especifica (ADR-009 daría 404 `NO_ENCONTRADO`).
 - Identificación: `usuarioId` en el cuerpo (convención de US-10 y US-11).
-- Dependencias: tabla `tarea` (US-23) y reloj `createApp({ db, now })`.
+- Dependencias: tabla `tarea` (US-23) y reloj `createApp({ db, ahora })`.
