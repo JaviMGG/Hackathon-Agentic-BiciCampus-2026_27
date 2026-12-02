@@ -95,4 +95,15 @@ describe('[US-2] GET /api/estaciones/:id', () => {
       'P-001', 'P-002', 'P-003', 'P-004',
     ]);
   });
+
+  it('[US-2] CA6 estación inexistente o inactiva responde 404 con code NO_ENCONTRADO', async () => {
+    // ADR-004 + ADR-009: recurso inexistente → 404 { code: 'NO_ENCONTRADO', message }.
+    for (const id of ['ST-99', 'ST-09']) {
+      const res = await ficha(id);
+
+      expect(res.status).toBe(404);
+      expect(res.body.code).toBe('NO_ENCONTRADO');
+      expect(typeof res.body.message).toBe('string');
+    }
+  });
 });
