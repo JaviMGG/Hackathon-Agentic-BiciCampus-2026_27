@@ -37,7 +37,7 @@
 | E4 | R3 | `INCIDENCIA_DUPLICADA` | US-17 | — | — | — |
 | E4 | R4 | `LIMITE_INCIDENCIAS` | US-17 | — | — | — |
 | E4 | R5 | — | US-18 | — | — | — |
-| E4 | R6 | — | US-17 | — | — | — |
+| E4 | R6 | — | US-17, US-18 | — | — | — |
 | E4 | R7 | — | US-18 | — | — | — |
 | E4 | R8 | `ROL_NO_AUTORIZADO` | US-19, US-20 | — | — | — |
 | E4 | R9 | `TRANSICION_INVALIDA` | US-20, US-21 | — | — | — |
