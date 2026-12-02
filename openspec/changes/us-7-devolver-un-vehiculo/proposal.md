@@ -9,8 +9,8 @@ Historia **[US-7] Devolver un vehículo** (issue #21, épica E2, modificada por 
 - Al devolver (R10): el préstamo pasa a `FINALIZADO` con `fin`, `estacionDestinoId` y `minutos` (redondeo hacia arriba); el vehículo vuelve a `DISPONIBLE` en esa estación. Se puede devolver a cualquier hora.
 - R11: un patinete pierde `⌊minutos / 3⌋` puntos de batería, con mínimo 0; la bici no cambia.
 - R12: un préstamo de más de 4 h se marca `excedido = true`.
-- CR1 C2 (CA15): devolver con `estacionId` sigue funcionando. La devolución con `zonaId` es de US-9.
-- Códigos genéricos de ADR-009: préstamo inexistente → 404 `NO_ENCONTRADO`; petición sin usuario o estación válidos → 422 `PETICION_INVALIDA`.
+- CR1 C2 (CA15): devolver con `estacionId` sigue funcionando. El cuerpo admite `{ zonaId }` en lugar de `{ estacionId }`, pero esa devolución libre es de US-9: aquí solo se rechaza con 422 un cuerpo que no trae ni estación ni zona.
+- Códigos genéricos de ADR-009: préstamo inexistente → 404 `NO_ENCONTRADO`; petición sin usuario válido, o sin estación ni zona → 422 `PETICION_INVALIDA`.
 
 ## Capabilities
 

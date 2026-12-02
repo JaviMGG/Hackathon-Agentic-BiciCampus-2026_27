@@ -113,14 +113,14 @@ Al devolver, el sistema SHALL marcar `excedido = true` si la duración supera la
 - **THEN** responde 200 con excedido = true
 
 ### Requirement: ADR-009 Errores genéricos
-El sistema SHALL responder 404 `NO_ENCONTRADO` si el préstamo no existe y 422 `PETICION_INVALIDA` si falta `usuarioId` o `estacionId`, o si `usuarioId` no corresponde a un usuario existente. En ambos casos el préstamo y el vehículo no cambian.
+El sistema SHALL responder 404 `NO_ENCONTRADO` si el préstamo no existe y 422 `PETICION_INVALIDA` si falta `usuarioId`, o si `usuarioId` no corresponde a un usuario existente, o si el cuerpo no trae ni `estacionId` ni `zonaId` (CR1 C2: con `zonaId` es una devolución libre, de US-9). En ambos casos el préstamo y el vehículo no cambian.
 
 #### Scenario: CA18 Devolver un préstamo que no existe devuelve 404
 - **GIVEN** el reloj en martes 1-dic-2026, 09:50
 - **WHEN** u1 devuelve un préstamo que no existe en ST-05
 - **THEN** responde 404 con { code: "NO_ENCONTRADO" }
 
-#### Scenario: CA19 Una petición sin usuario o sin estación válidos se rechaza
+#### Scenario: CA19 Una petición sin usuario válido, o sin estación ni zona, se rechaza
 - **GIVEN** el reloj en martes 1-dic-2026, 09:50 y el préstamo de u1 con B-001 en curso
-- **WHEN** se devuelve el préstamo sin indicar usuario, o con un usuario que no existe, o sin indicar estación
+- **WHEN** se devuelve el préstamo sin indicar usuario, o con un usuario que no existe, o sin indicar ni estación ni zona
 - **THEN** responde 422 con { code: "PETICION_INVALIDA" } y el préstamo sigue EN_CURSO

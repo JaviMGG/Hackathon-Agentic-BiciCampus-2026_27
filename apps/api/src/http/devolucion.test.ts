@@ -230,7 +230,7 @@ describe('[US-7] POST /api/prestamos/:id/devolver', () => {
     expect(res.body.code).toBe('NO_ENCONTRADO');
   });
 
-  it('[US-7] CA19 una petición sin usuario o sin estación válidos se rechaza con PETICION_INVALIDA', async () => {
+  it('[US-7] CA19 una petición sin usuario válido, o sin estación ni zona, se rechaza con PETICION_INVALIDA', async () => {
     iniciarPrestamo('u1', 'B-001');
     const cuerpos = [{ estacionId: 'ST-05' }, { usuarioId: 'u99', estacionId: 'ST-05' }, { usuarioId: 'u1' }];
 
