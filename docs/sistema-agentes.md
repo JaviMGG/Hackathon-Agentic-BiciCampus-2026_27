@@ -1,0 +1,58 @@
+# Sistema de agentes (BiciCampus)
+
+> Diseño del equipo. Algunas piezas (scripts, skills, agentes, `.claude/memory/INDEX.md`) todavía no existen; se crean según avanza el proyecto.
+
+Principio: cada tarea va a la pieza más barata que la haga bien.
+Script (0 $) > skill (sesión actual) > subagente (solo por aislamiento o independencia).
+Las piezas se pasan rutas de fichero, nunca contenido. Antes de decidir algo, lee
+`.claude/memory/INDEX.md` y abre solo la entrada que necesites.
+
+## Flujo (lo lanza `/ciclo <épica|CR>` y retoma desde `docs/plan/estado.md`)
+
+1. `scripts/epica.js Ex` → `docs/epicas/Ex.md`
+2. Agente analista (haiku) + skill `gherkin` → `docs/historias/Ex.md` (ESTADO: PENDIENTE)
+   **PUERTA 1:** una persona cambia a `ESTADO: APROBADO`
+3. `scripts/publicar.js Ex` → issues `[US-n]` con labels + `estado.md` (se niega sin APROBADO).
+   `/clear`. Cada historia en su rama `us-n-slug`.
+4. Skill `/spec US-n` (sonnet) → change OpenSpec + tests en rojo `[US-n] CAk` (commit `spec(US-n)`)
+   **PUERTA 2:** `openspec validate` + aprobación de una persona
+5. Skill `/implementar US-n` (sonnet) → código en verde. Máx. 3 vueltas, solo tests afectados,
+   no toca los tests. Si la spec está mal: PARA con `SPEC-DESVIADA: …`.
+6. `scripts/verificar.js US-n` → `docs/qa/us-n.json` (CA↔test, tests intactos, códigos de error,
+   `npm test`, `npm audit`)
+7. Agente revisor (sonnet, solo lectura) → `docs/qa/us-n.md` con VEREDICTO.
+   Si rechaza, vuelve al paso 5 (máx. 2 veces).
+   **PUERTA 3:** una persona acepta y fusiona el PR (`Closes #n`, CI en verde)
+8. `scripts/indices.js` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
+9. Al cerrar la épica: agente auditor-seguridad (opus, solo lectura) → `docs/qa/seguridad-Ex.md`
+10. `scripts/evidencias.js` + skill `entrega` → `docs/evidencias/`
+
+## Cambios de requisitos (CR1, CR2)
+
+Nunca se parchea código. `scripts/epica.js CRn` → `scripts/impacto.js` (qué reglas toca) →
+skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4.
+
+## Subagentes (3)
+
+- **analista** (haiku): Read, Grep, Write. Aísla la épica entera.
+- **revisor** (sonnet): Read, Grep, Glob, `git diff`. Sin Edit. Quien escribe el código no lo valida.
+- **auditor-seguridad** (opus): lectura + `npm audit`. Una vez por épica.
+
+## Skills y comandos
+
+`/ciclo` (orquestador; es comando porque un subagente no lanza subagentes), `gherkin`, `/spec`,
+`/implementar`, `reglas-dominio` (bajo demanda), `/cambio`, `memoria`, `entrega`.
+
+## Reglas de dominio (ver skill `reglas-dominio`)
+
+- Importes en céntimos.
+- Hora inyectada (`now: Date`), zona `Europe/Madrid`, minutos hacia arriba.
+- Errores `{code, message}` con el código literal de la épica.
+- `422` = petición inválida; `409` = choca con el estado.
+- Si fallan varias reglas, se devuelve la primera de la tabla.
+
+## Prohibido
+
+- Editar `.claude/settings.json`, `.claude/hooks/`, `.github/workflows/` o las épicas.
+- IA dentro del producto.
+- Que un agente apruebe su propio trabajo.
