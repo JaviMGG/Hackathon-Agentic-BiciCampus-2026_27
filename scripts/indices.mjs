@@ -47,15 +47,45 @@ async function leerReglas() {
 }
 
 // Forma canónica de citar una regla: "E2 R5" (acepta "E2.R5" y "E2 R5" en los ficheros).
-const RE_CITA = /\bE(\d+)[ .]R(\d+)\b/g;
-const citas = (texto) => [...texto.matchAll(RE_CITA)].map((m) => `E${m[1]} R${m[2]}`);
+// Los rangos "E3 R3–R4" (o "E3 R3-R4") se expanden a E3 R3 y E3 R4.
+const RE_CITA = /\bE(\d+)[ .]R(\d+)(?:\s*[–-]\s*R(\d+))?\b/g;
+const citas = (texto) =>
+  [...texto.matchAll(RE_CITA)].flatMap((m) => {
+    const desde = Number(m[2]);
+    const hasta = m[3] ? Number(m[3]) : desde;
+    return Array.from({ length: Math.max(0, hasta - desde) + 1 }, (_, i) => `E${m[1]} R${desde + i}`);
+  });
+
+// Trozos de un fichero de historias: cada sección que empieza en un encabezado con [US-n]
+// termina en el siguiente encabezado de igual o menor nivel que no sea de historia
+// (p. ej. "## Cobertura" o "## Notas" no pertenecen a la última historia).
+function seccionesDeHistoria(texto) {
+  const secciones = [];
+  let actual = null;
+  let nivel = 0;
+  for (const linea of texto.split('\n')) {
+    const h = linea.match(/^(#+) /);
+    if (h && /\[US-\d+\]/.test(linea)) {
+      actual = linea + '\n';
+      nivel = h[1].length;
+      secciones.push(actual);
+      continue;
+    }
+    if (h && actual !== null && h[1].length <= nivel) actual = null;
+    if (actual !== null) {
+      actual += linea + '\n';
+      secciones[secciones.length - 1] = actual;
+    }
+  }
+  return secciones;
+}
 
 // 2. Historias: docs/historias/*.md. Cada sección con [US-n] es una historia.
 async function leerHistorias() {
   const porRegla = new Map(); // "E2 R5" -> Set("US-7")
   const ficheros = await recorrer(path.join(ROOT, 'docs', 'historias'), (f) => f.endsWith('.md'));
   for (const f of ficheros) {
-    const partes = (await readFile(f, 'utf8')).split(/^(?=#+ .*\[US-\d+\])/m);
+    const partes = seccionesDeHistoria(await readFile(f, 'utf8'));
     for (const parte of partes) {
       const us = parte.match(/\[US-(\d+)\]/);
       if (!us) continue;
