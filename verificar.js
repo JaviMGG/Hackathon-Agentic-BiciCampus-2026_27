@@ -153,7 +153,12 @@ function testsIntactos(id) {
   if (!sha) {
     return { specSha: null, ok: false, motivo: `no hay commit spec(${id}) en HEAD`, modificados: [] };
   }
-  const desdeSpec = run('git', ['diff', '--name-only', `${sha}..HEAD`, '--', ...GLOB_TESTS]);
+  // Solo cuentan commits propios de la rama: se excluyen merges y lo que ya está en origin/main
+  // (tests heredados de otras historias). Sin origin/main, se compara el diff completo.
+  const hayMain = run('git', ['rev-parse', '--verify', '--quiet', 'origin/main']).code === 0;
+  const desdeSpec = hayMain
+    ? run('git', ['log', '--no-merges', '--name-only', '--pretty=format:', `${sha}..HEAD`, '--not', 'origin/main', '--', ...GLOB_TESTS])
+    : run('git', ['diff', '--name-only', `${sha}..HEAD`, '--', ...GLOB_TESTS]);
   const sinCommit = run('git', ['diff', '--name-only', 'HEAD', '--', ...GLOB_TESTS]);
   const modificados = [...new Set([...desdeSpec.stdout.split('\n'), ...sinCommit.stdout.split('\n')])]
     .map((s) => s.trim())
