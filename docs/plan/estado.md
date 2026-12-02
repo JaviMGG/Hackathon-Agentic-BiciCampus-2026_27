@@ -19,7 +19,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 
 | Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño |
 |----------|-------|-------|--------|------|----------------|-------|
-| US-1 | #9 | E1 | implementada | us-1-consultar-estaciones-con-su-disponibilidad | npm run verificar -- US-1 | — |
+| US-1 | #9 | E1 | verificada | us-1-consultar-estaciones-con-su-disponibilidad | agente revisor | — |
 | US-2 | #10 | E1 | aprobada | us-2-ver-la-ficha-de-una | /spec US-2 | — |
 | US-3 | #11 | E1 | aprobada | us-3-buscar-vehiculos-con-filtros-combinables | /spec US-3 | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
