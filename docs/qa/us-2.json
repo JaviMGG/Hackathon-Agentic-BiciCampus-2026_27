@@ -1,13 +1,13 @@
 {
   "historia": "US-2",
-  "generadoEn": "2026-12-02T19:50:51.757Z",
+  "generadoEn": "2026-12-02T18:43:25.885Z",
   "fuenteCriterios": "docs\\historias\\E1.md",
-  "veredicto": "FALLA",
+  "veredicto": "PASA",
   "puertas": {
-    "criterios": false,
-    "testsIntactos": false,
+    "criterios": true,
+    "testsIntactos": true,
     "codigos": true,
-    "vitest": false
+    "vitest": true
   },
   "criterios": [
     "CA1",
@@ -19,35 +19,64 @@
   ],
   "testsPorCriterio": {
     "CA1": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA1 ficha de ST-08 con una bici averiada",
+          "estado": "passed"
+        }
+      ]
     },
     "CA2": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA2 una estación inactiva no tiene ficha",
+          "estado": "passed"
+        }
+      ]
     },
     "CA3": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA3 patinete con batería baja en la ficha",
+          "estado": "passed"
+        }
+      ]
     },
     "CA4": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA4 patinete con batería 20 % en el límite no lleva la marca",
+          "estado": "passed"
+        }
+      ]
     },
     "CA5": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA5 vehículos de la ficha ordenados por id",
+          "estado": "passed"
+        }
+      ]
     },
     "CA6": {
-      "estado": "sin-test",
-      "tests": []
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-2] GET /api/estaciones/:id [US-2] CA6 estación inexistente o inactiva responde 404 con code NO_ENCONTRADO",
+          "estado": "passed"
+        }
+      ]
     }
   },
   "testsHuerfanos": [],
   "testsIntactosDesdeSpec": {
-    "specSha": null,
-    "ok": false,
-    "motivo": "no hay commit spec(US-2) en HEAD",
+    "specSha": "851cf93887466e9598bb1ea9e0118e2637f19458",
+    "ok": true,
     "modificados": []
   },
   "codigosDesconocidos": [],
@@ -71,12 +100,6 @@
       "ficheros": [
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
         "apps\\api\\src\\http\\estaciones.ts"
-      ]
-    },
-    {
-      "codigo": "PETICION_INVALIDA",
-      "ficheros": [
-        "apps\\api\\src\\http\\vehiculos.ts"
       ]
     }
   ],
@@ -118,24 +141,29 @@
   "vitest": [
     {
       "workspace": "apps\\api",
-      "exitCode": 3221225794,
-      "total": null,
-      "pasados": null,
-      "fallidos": null,
-      "error": ""
+      "exitCode": 0,
+      "total": 47,
+      "pasados": 47,
+      "fallidos": 0
     },
     {
       "workspace": "apps\\web",
-      "exitCode": 3221225794,
-      "total": null,
-      "pasados": null,
-      "fallidos": null,
-      "error": ""
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
     }
   ],
   "npmAudit": {
-    "exitCode": 3221225794,
-    "error": "salida de npm audit no es JSON",
-    "stderr": ""
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
   }
 }
