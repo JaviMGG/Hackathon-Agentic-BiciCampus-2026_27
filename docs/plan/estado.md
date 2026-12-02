@@ -2,7 +2,7 @@
 
 Fichero de estado de /ciclo. Una fila por épica y una por historia.
 Cada fila la modifica solo su dueño (o la pieza indicada en docs/sistema-agentes.md).
-Estados de épica: descargada → borrador → publicada → cerrada
+Estados de épica: descargada → publicada → cerrada (borrador ya no es una parada: ADR-010)
 Estados de historia: aprobada → spec → spec-aprobada → implementada → verificada → revisada → fusionada (o bloqueada)
 
 ## Épicas

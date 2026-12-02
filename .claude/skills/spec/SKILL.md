@@ -1,16 +1,25 @@
 ---
 name: spec
-description: Crea el change de OpenSpec y los tests en rojo de una historia ya aprobada. Úsala con "/spec US-n" cuando su fila en docs/plan/estado.md esté en "aprobada". No escribe código de producción.
+description: Refina los criterios del issue y crea el change de OpenSpec y los tests en rojo de una historia publicada. Úsala con "/spec US-n" cuando su fila en docs/plan/estado.md esté en "aprobada" (= publicada, ADR-010). No escribe código de producción.
 ---
 
 # /spec $ARGUMENTS
 
 ## 0. Comprobaciones (si alguna falla, PARA y explica por qué)
 1. Lee `docs/plan/estado.md`. Busca la fila de $ARGUMENTS. Si su estado no es `aprobada`, PARA.
+   `aprobada` solo significa "publicada como issue": ya no hace falta aprobación previa de una persona (ADR-010).
 2. Lee `.claude/memory/INDEX.md` y abre solo las entradas que necesites.
 3. `gh issue view <número de la columna Issue>`: historia, criterios CA1…CAk y reglas que cubre.
 4. De `docs/epicas/<épica>.md` lee solo las reglas que cita el issue.
 5. Crea la rama de la fila: `git switch -c <rama>` (desde main actualizado).
+
+## 0b. Refinado de criterios (sustituye a la antigua puerta 1, ADR-010)
+1. Revisa cada criterio CAk del issue frente a las reglas de `docs/epicas/<épica>.md`.
+   Si la historia aparece en `docs/historias/CR1.md` o `docs/historias/CR2.md`, revisa también `docs/epicas/CR1.md` / `docs/epicas/CR2.md`.
+2. Un criterio se corrige si es ambiguo, no se puede probar o le falta una regla de la épica.
+3. Corrige el issue: escribe el cuerpo nuevo en un fichero temporal y `gh issue edit <n> --body-file <fichero>`, citando la regla (p. ej. `R3`) junto a cada criterio cambiado. Apunta qué cambiaste y por qué.
+4. Vuelve a leer el issue y repite. Máximo 2 vueltas. Si sigue sin estar claro, PARA y explica qué criterio y qué regla fallan.
+5. El change y los tests se escriben sobre los criterios ya refinados.
 
 ## 1. Change de OpenSpec
 - Usa la skill `openspec-propose` con el nombre `us-<n>-<slug>`.
@@ -35,4 +44,5 @@ description: Crea el change de OpenSpec y los tests en rojo de una historia ya a
 ## 4. Respuesta final (breve)
 - Ruta del change y resultado de `validate`.
 - Tabla CA → fichero:línea del test.
-- "PUERTA 2: revisa la spec y los tests. Si están bien, cambia el estado a spec-aprobada."
+- Criterios refinados: lista CAk → qué cambió y por qué (regla citada). Si no cambió ninguno, dilo.
+- "PUERTA 2: revisa la spec, los tests y los criterios refinados del issue. Si están bien, cambia el estado a spec-aprobada."
