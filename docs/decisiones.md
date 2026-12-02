@@ -98,4 +98,19 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 - **Consecuencias:** el dominio es puro y los tests son unitarios y rápidos. Cualquier regla nueva que necesite la hora debe recibirla por parámetro.
 - **Límites:** nada de `Date.now()` ni `new Date()` sin argumentos dentro de `domain/`. Fuente: E0 (requisitos no funcionales) y E2 R1, R6, R12.
 
+## ADR-008 · Granularidad de las historias de usuario
+
+- **Estado:** Propuesta
+- **Contexto:** hay que partir cada épica en historias sin que sean tan grandes que el contexto del agente se dispare ni tan pequeñas que el coste fijo (spec, revisión, PR) se multiplique. Una buena historia cumple INVEST: pequeña, independiente y probable.
+- **Decisión:**
+  - **Una historia por acción de usuario** (verbo + objeto): «Consultar estaciones», «Buscar vehículos», «Reservar vehículo», «Desbloquear vehículo», «Devolver vehículo»…
+  - **No** se parte por endpoint (uno puede servir a varias acciones), ni por pantalla (una pantalla agrupa varias acciones), ni por regla.
+  - **Cada regla `Rn` de la acción es criterio de aceptación** de esa historia. Si una regla aplica a varias acciones (E2 R1–R5 en reservar y desbloquear), aparece como criterio en cada historia afectada: cada acción tiene su endpoint y su test.
+  - Un proceso sin acción de usuario (p. ej. mantenimiento de E2 R6/R12) es una historia técnica propia.
+  - Todas las reglas y todos los ejemplos de la épica deben quedar cubiertos por algún criterio (se comprueba en la tabla de cobertura del borrador).
+  - Tamaño objetivo **S o M**. Si sale L, se parte por variante de la acción (p. ej. desbloquear con reserva y sin ella), nunca por regla.
+  - Ids `US-n` globales y estables entre épicas. Cabecera de cada historia: `## [US-n] Título`.
+- **Consecuencias:** la skill `gherkin` y el agente `analista` aplican esta regla; `scripts/publicar.js` separa las historias por esa cabecera.
+- **Límites:** un cambio de requisitos modifica historias existentes (mismo `US-n`) o añade nuevas; no renumera.
+
 Índice de memoria: `.claude/memory/INDEX.md`. La numeración de la propuesta (reloj = ADR-002, 409/422 = ADR-003) no se usa aquí: en este documento la hora es ADR-007 y los errores son ADR-004.
