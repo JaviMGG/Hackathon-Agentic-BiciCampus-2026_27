@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Puerta 1: publica las historias de una épica como issues de GitHub.
+// Publica las historias de una épica como issues de GitHub.
 //
 // Uso:  npm run publicar -- E1 [--dry-run] [--archivo ruta.md]
 //
-// - Se niega si el borrador no empieza por "ESTADO: APROBADO".
+// - Sin puerta 1 (ADR-010): publica el borrador del analista tal cual; los criterios se refinan en /spec.
 // - Idempotente: si ya existe un issue con título "[US-n] …", no lo recrea.
 // - Rellena docs/plan/estado.md: una fila por historia (estado `aprobada`) y la épica pasa a `publicada`.
 // Sin dependencias: solo Node y la CLI `gh`. Cero tokens.
 //
-// Códigos de salida: 0 ok · 1 uso incorrecto o puerta cerrada · 2 fallo de gh.
+// Códigos de salida: 0 ok · 1 uso incorrecto o borrador inválido · 2 fallo de gh.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -26,9 +26,10 @@ function fail(msg, code = 1) {
 
 /**
  * Separa el borrador en historias por las cabeceras `## [US-n] Título`.
- * Una línea `Modifica: US-n` justo antes de la cabecera marca una historia que modifica otra ya
- * existente (cambio de requisitos): no pertenece al cuerpo de la historia anterior, y la cabecera
- * que la sigue lleva `modifica: true`. Los separadores `---` del final de cada historia se descartan.
+ * Una línea `Modifica: US-n` marca una historia que modifica otra ya existente (cambio de
+ * requisitos). Se acepta justo antes de la cabecera (no pertenece al cuerpo de la historia anterior)
+ * o justo después de ella, antes de cualquier otro contenido; en ambos casos la historia lleva
+ * `modifica: true`. Los separadores `---` del final de cada historia se descartan.
  */
 export function parseHistorias(texto) {
   const historias = [];
@@ -41,8 +42,12 @@ export function parseHistorias(texto) {
       modifica = false;
       historias.push(actual);
     } else if (/^Modifica:\s*US-\d+\s*$/.test(linea)) {
-      modifica = true;
-      actual = null; // corta la historia anterior: esta línea no es suya
+      if (actual && actual.lineas.every((l) => l.trim() === '')) {
+        actual.modifica = true; // tras el encabezado, antes de cualquier otro contenido
+      } else {
+        modifica = true; // antes del encabezado: va con la historia siguiente
+        actual = null; // corta la historia anterior: esta línea no es suya
+      }
     } else if (/^## /.test(linea)) {
       actual = null; // otra sección (p. ej. "## Cobertura"): fuera de las historias
       modifica = false;
@@ -169,16 +174,20 @@ function main() {
   if (!fs.existsSync(archivo)) fail(`No existe ${path.relative(ROOT, archivo)}. Genera el borrador con el agente analista.`);
   if (!fs.existsSync(ESTADO_MD)) fail('No existe docs/plan/estado.md.');
 
+  // Sin puerta 1 (ADR-010): la línea ESTADO del borrador ya no bloquea la publicación.
   const texto = fs.readFileSync(archivo, 'utf8');
-  const primera = texto.replace(/^﻿/, '').split(/\r?\n/, 1)[0].trim();
-  if (primera !== 'ESTADO: APROBADO') {
-    fail(`El borrador ${path.relative(ROOT, archivo)} está en "${primera}". Una persona debe cambiar la primera línea a "ESTADO: APROBADO" (puerta 1).`);
-  }
 
   const historias = parseHistorias(texto);
   if (historias.length === 0) fail('No hay historias con cabecera "## [US-n] Título" en el borrador.');
   const ids = historias.map((h) => h.n);
   if (new Set(ids).size !== ids.length) fail('Hay ids US-n repetidos en el borrador.');
+
+  // Antes de crear nada: toda historia «Modifica» necesita su issue. Si falta, no se publica ninguna
+  // (evita una publicación a medias que parara a mitad del bucle).
+  const sinIssue = historias.filter((h) => h.modifica && !buscarIssue(h.n)).map((h) => `US-${h.n}`);
+  if (sinIssue.length) {
+    fail(`${sinIssue.join(', ')} está marcada «Modifica» pero su issue no existe: publica antes la épica que la crea. No se ha publicado nada.`);
+  }
 
   const labels = new Set();
   let md = fs.readFileSync(ESTADO_MD, 'utf8');
