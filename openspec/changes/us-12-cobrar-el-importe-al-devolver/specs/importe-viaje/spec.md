@@ -35,7 +35,7 @@ Al devolver un vehículo, el sistema SHALL calcular `importeCent` del préstamo 
 - **THEN** el préstamo queda con `importeCent` 200 (50 + 15 × 10)
 
 ### Requirement: E3.R2 Ventajas del bono vigente en la tarifa
-Con un bono vigente al inicio, el sistema SHALL dar 60 minutos gratis en bici con `BONO_BASICO` o `BONO_PLUS`, y con `BONO_PLUS` un 50 % de descuento sobre el importe del patinete, redondeado al céntimo con `.5` hacia arriba. Sin bono vigente no hay ventaja. Los nombres de bono son los de los ejemplos de E3 y están pendientes de confirmar.
+Con un bono vigente al inicio, el sistema SHALL dar 60 minutos gratis en bici con `BONO_BASICO` o `BONO_PLUS`, y con `BONO_PLUS` un 50 % de descuento sobre el importe del patinete, redondeado al céntimo con `.5` hacia arriba. Sin bono vigente no hay ventaja.
 
 #### Scenario: CA6 BONO_PLUS vigente al inicio da 60 minutos gratis en bici
 - **GIVEN** el reloj en martes 1-dic-2026 a las 09:10, u2 con `BONO_PLUS` del 15-nov al 14-dic y un préstamo de la bici B-001 que dura 90 min
@@ -77,3 +77,8 @@ El sistema SHALL limitar lo que un usuario paga en tarifas a 600 céntimos por d
 - **GIVEN** u1 ya pagó 6,00 € el 30-nov y un préstamo de la bici B-001 iniciado el 30-nov a las 23:30
 - **WHEN** u1 devuelve B-001 el 1-dic a las 00:40 (70 min)
 - **THEN** el préstamo queda con `importeCent` 150 (los pagos del 30-nov no cuentan)
+
+#### Scenario: CA13 Los pagos del mismo día de la devolución sí cuentan (derivado de E3 R3, sin ejemplo en la épica)
+- **GIVEN** u1 tiene cobros de 5,00 € a las 08:00 del 1-dic y de 6,00 € el 30-nov a las 18:00
+- **WHEN** se calcula lo pagado en el día de devolución 1-dic a las 09:00
+- **THEN** el total es 500 céntimos (solo el cobro del 1-dic)

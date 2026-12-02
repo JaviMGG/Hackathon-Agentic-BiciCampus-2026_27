@@ -82,4 +82,12 @@ describe('E3 R3 · tope diario de 6,00 €', () => {
     const r = cobrarPrestamo({ tipo: 'BICI', inicio, fin, bonos: [], pagadoHoyCent: pagadoHoy });
     expect(r.importeCent).toBe(150);
   });
+
+  it('[US-12] CA13 Los pagos del mismo día de la devolución sí cuentan (derivado de E3 R3, sin ejemplo en la épica)', () => {
+    const cobros = [
+      { fin: madrid('2026-12-01T08:00:00'), importeCent: 500 },
+      { fin: madrid('2026-11-30T18:00:00'), importeCent: 600 },
+    ];
+    expect(pagadoEnDia(cobros, madrid('2026-12-01T09:00:00'))).toBe(500);
+  });
 });

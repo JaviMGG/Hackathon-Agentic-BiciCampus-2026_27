@@ -16,7 +16,7 @@ Hoy la devolución no calcula ningún importe: la historia de E2 cierra el prés
 - Tope diario: el usuario no paga más de 6,00 € por día natural. El importe se limita a lo que falte hasta el tope y el día es el de la devolución.
 - No se implementa el recargo por exceso (US-13) ni la contratación de bonos (US-14).
 
-**No es un cambio que rompa contratos ya aprobados en su forma**, pero **sí cambia el comportamiento de la devolución de US-7**: hoy cierra el préstamo sin importe. Esa modificación de US-7 queda **pendiente de decisión** (ver «Preguntas abiertas»).
+Esta historia **no cambia la forma de ningún contrato aprobado**, pero **sí cambia el comportamiento de la devolución de US-7**: hoy cierra el préstamo sin importe. Esa modificación de US-7 queda **pendiente de decisión** (ver «Preguntas abiertas»).
 
 ## Capabilities
 

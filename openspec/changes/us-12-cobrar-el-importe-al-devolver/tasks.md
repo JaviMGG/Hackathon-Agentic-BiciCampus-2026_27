@@ -14,12 +14,13 @@
 - [ ] 1.10 [US-12] CA10 El importe se limita a lo que falta para 6,00 € (E3 R3)
 - [ ] 1.11 [US-12] CA11 Con el tope diario ya alcanzado el viaje cobra 0 € (E3 R3)
 - [ ] 1.12 [US-12] CA12 El tope se cuenta por el día de la devolución (E3 R3)
+- [ ] 1.13 [US-12] CA13 Los pagos del mismo día de la devolución sí cuentan (E3 R3, derivado, sin ejemplo en la épica)
 
 ## 2. Implementación en el dominio
 
 - [ ] 2.1 [US-12] `cobrarPrestamo` en `apps/api/src/domain/cobro.ts`: compone `calcularTotal` de `tarifas.ts` y devuelve `importeCent`, `recargoCent`, `totalCent` y `bonoAplicado`
 - [ ] 2.2 [US-12] `pagadoEnDia` en `cobro.ts`: suma los cobros cuyo fin cae en el día natural de la devolución (Europe/Madrid), con la fecha como parámetro
-- [ ] 2.3 [US-12] Hacer pasar los tests 1.1 a 1.12 sin modificar los tests
+- [ ] 2.3 [US-12] Hacer pasar los tests 1.1 a 1.13 sin modificar los tests
 
 ## 3. Verificación
 
