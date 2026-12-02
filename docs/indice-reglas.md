@@ -4,13 +4,13 @@
 
 | Épica | Regla | Código | Historia | Spec | Test | Commit |
 |---|---|---|---|---|---|---|
-| E1 | R1 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones.test.ts | c6d8d0b |
-| E1 | R2 | — | US-1, US-2 | — | apps/api/src/http/estaciones.test.ts | c6d8d0b |
-| E1 | R3 | — | US-1, US-2 | — | apps/api/src/http/estaciones.test.ts | c6d8d0b |
-| E1 | R4 | — | US-1 | — | apps/api/src/http/estaciones.test.ts | c6d8d0b |
+| E1 | R1 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
+| E1 | R2 | — | US-1, US-2 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
+| E1 | R3 | — | US-1, US-2 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
+| E1 | R4 | — | US-1 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
 | E1 | R5 | — | US-3 | — | — | — |
 | E1 | R6 | — | US-2, US-3 | — | — | — |
-| E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones.test.ts | c6d8d0b |
+| E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
 | E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | — | — |
 | E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-18, US-4, US-5, US-6 | — | — | — |
 | E2 | R3 | `USUARIO_BLOQUEADO` | US-16, US-4, US-5, US-6 | — | — | — |
