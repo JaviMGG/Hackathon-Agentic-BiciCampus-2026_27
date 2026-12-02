@@ -12,7 +12,7 @@
 // Los ficheros escritos a mano (sistema-agentes.md, lecciones.md, coste.md de reflexión)
 // no se tocan: el script escribe solo dentro de docs/evidencias/generados/.
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const SALIDA_DIR = 'docs/evidencias/generados';
@@ -28,10 +28,18 @@ const avisos = [];
 const aviso = (m) => { avisos.push(m); console.warn(`Aviso: ${m}`); };
 
 // Lee la primera tabla markdown de un fichero y devuelve filas como objetos (cabecera en minúsculas).
-function leerTabla(texto) {
+// Si se pasa `seccion`, solo se lee la tabla bajo el encabezado "## <seccion>".
+function leerTabla(texto, seccion = null) {
   const filas = [];
   let cabecera = null;
-  for (const linea of texto.split('\n')) {
+  let lineas = texto.split('\n');
+  if (seccion) {
+    const i = lineas.findIndex((l) => l.trim() === `## ${seccion}`);
+    if (i < 0) return filas;
+    const fin = lineas.findIndex((l, j) => j > i && l.startsWith('## '));
+    lineas = lineas.slice(i + 1, fin < 0 ? undefined : fin);
+  }
+  for (const linea of lineas) {
     if (!linea.trim().startsWith('|')) { if (cabecera && filas.length) break; continue; }
     const celdas = linea.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
     if (celdas.every((c) => /^:?-+:?$/.test(c))) continue;
@@ -66,7 +74,8 @@ const cifras = {};
 let filasIndice = [];
 if (existsSync('docs/indice-reglas.md')) {
   filasIndice = leerTabla(leer('docs/indice-reglas.md'));
-  const completas = filasIndice.filter((f) => ['historia', 'spec', 'test', 'commit'].every((k) => col(f, k)));
+  const vacio = (v) => !v || v === '—';
+  const completas = filasIndice.filter((f) => ['historia', 'spec', 'test', 'commit'].every((k) => !vacio(col(f, k))));
   const ejemplo = completas[0];
   const out = [
     '# Trazabilidad (generado)', '',
@@ -74,11 +83,11 @@ if (existsSync('docs/indice-reglas.md')) {
     '## Ejemplo completo', '',
   ];
   if (ejemplo) {
-    const regla = col(ejemplo, 'regla');
-    const epica = regla.split('.')[0];
+    const epica = col(ejemplo, 'épica');
+    const regla = `${epica}.${col(ejemplo, 'regla')}`;
     out.push(
       `- **Épica:** \`${epica}\` (\`docs/epicas/${epica}.md\`)`,
-      `- **Regla:** \`${regla}\`${col(ejemplo, 'código') ? ` → \`${col(ejemplo, 'código')}\`` : ''}`,
+      `- **Regla:** \`${regla}\`${vacio(col(ejemplo, 'código')) ? '' : ` → ${col(ejemplo, 'código')}`}`,
       `- **Historia:** ${col(ejemplo, 'historia')}`,
       `- **Spec:** \`${col(ejemplo, 'spec')}\``,
       `- **Test:** \`${col(ejemplo, 'test')}\``,
@@ -88,7 +97,7 @@ if (existsSync('docs/indice-reglas.md')) {
   } else out.push('Ninguna regla tiene historia, spec, test y commit todavía.', '');
   out.push('## Todas las reglas', '', '| Regla | Código | Historia | Spec | Test | Commit |', '|---|---|---|---|---|---|');
   for (const f of filasIndice)
-    out.push(`| ${col(f, 'regla')} | ${col(f, 'código') || col(f, 'cod')} | ${col(f, 'historia')} | ${col(f, 'spec')} | ${col(f, 'test')} | ${col(f, 'commit')} |`);
+    out.push(`| ${col(f, 'épica')}.${col(f, 'regla')} | ${col(f, 'código') || col(f, 'cod')} | ${col(f, 'historia')} | ${col(f, 'spec')} | ${col(f, 'test')} | ${col(f, 'commit')} |`);
   writeFileSync(`${SALIDA_DIR}/trazabilidad.md`, out.join('\n') + '\n');
   cifras['reglas en el índice'] = filasIndice.length;
 } else aviso('no existe docs/indice-reglas.md (lo genera indices.js): se omite trazabilidad.md');
@@ -137,7 +146,7 @@ const costeTotal = porPersona.reduce((a, p) => a + p.total, 0);
 }
 
 // 4. Cifras de historias, tests y agentes
-const estado = existsSync('docs/plan/estado.md') ? leerTabla(leer('docs/plan/estado.md')) : [];
+const estado = existsSync('docs/plan/estado.md') ? leerTabla(leer('docs/plan/estado.md'), 'Historias') : [];
 const historias = estado.filter((f) => /^US-\d+$/i.test(col(f, 'historia')));
 const porEstado = {};
 for (const h of historias) porEstado[col(h, 'estado')] = (porEstado[col(h, 'estado')] || 0) + 1;
@@ -157,6 +166,18 @@ const agentes = existsSync('.claude/agents')
   ? readdirSync('.claude/agents').filter((n) => n.endsWith('.md') && n.toLowerCase() !== 'readme.md')
   : [];
 cifras['agentes (.claude/agents)'] = agentes.length;
+
+const skills = existsSync('.claude/skills')
+  ? readdirSync('.claude/skills').filter((n) => statSync(path.join('.claude/skills', n)).isDirectory())
+  : [];
+cifras['skills (.claude/skills)'] = skills.length;
+
+const scripts = existsSync('scripts') ? readdirSync('scripts').filter((n) => /\.(m?js|ts)$/.test(n)) : [];
+cifras['scripts (scripts/)'] = scripts.length;
+
+cifras['coste por historia ($)'] = historias.length && porPersona.length
+  ? (costeTotal / historias.length).toFixed(2)
+  : '— (sin informes de coste)';
 
 const out = [
   '# Cifras del pitch (generado)', '',

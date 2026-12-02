@@ -56,10 +56,11 @@ const afectadas = [];
 const reglasEnIndice = new Set();
 const codigosEnIndice = new Set();
 for (const f of filasIndice) {
-    const regla = col(f, 'regla');
-    const codigo = col(f, 'cód') || col(f, 'cod'); // "Código de error" / "Codigo"
+    // El índice separa épica y regla en dos columnas y pone el código entre comillas invertidas
+    const regla = `${col(f, 'épica')}.${col(f, 'regla')}`; // "E2.R5"
+    const codigo = (col(f, 'cód') || col(f, 'cod')).replace(/`/g, ''); // "`BATERIA_INSUFICIENTE`"
     const porRegla = reglas.includes(regla);
-    const porCodigo = codigos.includes(codigo);
+    const porCodigo = !!codigo && codigos.includes(codigo);
     if (porRegla || porCodigo) {
         afectadas.push({
             regla, codigo, historia: col(f, 'historia'), spec: col(f, 'spec'),
@@ -114,7 +115,7 @@ out.push('## Dónde aparecen en specs y tests', '');
 for (const x of porCodigo) out.push(`- \`${x.c}\`: ${x.ficheros.length ? x.ficheros.map((f) => `\`${f}\``).join(', ') : 'sin apariciones'}`);
 for (const x of porValor) out.push(`- \`${x.v}\`: ${x.ficheros.map((f) => `\`${f}\``).join(', ')} (revisar si es el valor que cambia)`);
 if (!porCodigo.length && !porValor.length) out.push('—');
-out.push('', '## Historias a reabrir', '', lista(unicos(afectadas.map((a) => a.historia).filter(Boolean))), '');
+out.push('', '## Historias a reabrir', '', lista(unicos(afectadas.flatMap((a) => a.historia.split(',').map((h) => h.trim())).filter((h) => h && h !== '—'))), '');
 
 fs.mkdirSync(path.dirname(salida), { recursive: true });
 fs.writeFileSync(salida, out.join('\n'));
