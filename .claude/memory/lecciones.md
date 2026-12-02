@@ -14,7 +14,7 @@
 
 ## LEC-002 · La idempotencia no puede apoyarse en la búsqueda de GitHub
 
-- **Qué se probó:** `scripts/publicar.js E1` (puerta 1, paso 5) ejecutado dos veces seguidas con el borrador en `ESTADO: APROBADO`, a 2026-12-02. La comprobación «¿ya existe el issue?» usaba `gh issue list --search "[US-n] in:title"`.
+- **Qué se probó:** `scripts/publicar.mjs E1` (entonces `publicar.js`, renombrado al integrar con `main`) (puerta 1, paso 5) ejecutado dos veces seguidas con el borrador en `ESTADO: APROBADO`, a 2026-12-02. La comprobación «¿ya existe el issue?» usaba `gh issue list --search "[US-n] in:title"`.
 - **Resultado:**
   - Primera ejecución: creó #9, #10 y #11. Segunda ejecución inmediata: creó otros tres (#12, #13, #14) en vez de omitirlos.
   - Causa: `--search` consulta el índice de búsqueda de GitHub, que se actualiza con retraso. Minutos después seguía devolviendo `[]` incluso para `Consultar in:title`, aunque los issues salían en la lista normal.

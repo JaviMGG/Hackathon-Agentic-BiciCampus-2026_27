@@ -6,12 +6,12 @@ Formato: `[ID] etiquetas | resumen en una línea | ruta`. Las ADR están en `doc
 [ADR-001] stack | Node 22, Express 5, SQLite, React + Vite, Vitest | docs/decisiones.md
 [ADR-002] dependencias | Lista cerrada de producción; nada global | docs/decisiones.md
 [ADR-003] presupuesto,iteraciones | 50 $ por persona, aviso al 70 %, confirmación al 90 %, 2–3 vueltas | docs/decisiones.md
-[ADR-004] errores,api | 422 = petición inválida; 409 = choca con el estado actual | docs/decisiones.md
+[ADR-004] errores,api | HTTP asignado por código (tabla en el ADR); la mayoría 409 o 422, pendiente de confirmar con coach | docs/decisiones.md
 [ADR-005] errores,agentes | Reintentos acotados, puerta humana, nunca auto-aprobación | docs/decisiones.md
 [ADR-006] modelos,coste | Haiku mecánico, Sonnet por defecto, Opus solo auditoría de seguridad | docs/decisiones.md
 [ADR-007] reloj,dominio | `now: Date` como parámetro en `domain/` | docs/decisiones.md
 [ADR-008] historias,requisitos | Una historia por acción de usuario; cada regla Rn es criterio | docs/decisiones.md
 [LEC-001] coste,haiku,analista | Haiku cubre R1–R7 y los ejemplos de E1 a la primera (22 criterios); reevaluar con E2/E3 | .claude/memory/lecciones.md
-[LEC-002] scripts,idempotencia,gh | gh --search tiene retraso y duplicó issues; publicar.js lee la lista real y filtra | .claude/memory/lecciones.md
+[LEC-002] scripts,idempotencia,gh | gh --search tiene retraso y duplicó issues; publicar.mjs lee la lista real y filtra | .claude/memory/lecciones.md
 
 Reglas de dominio: skill `reglas-dominio` (`.claude/skills/reglas-dominio/SKILL.md`). Épicas: `docs/epicas/`.

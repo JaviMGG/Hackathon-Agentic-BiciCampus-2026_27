@@ -5,30 +5,30 @@
 //
 // - Se niega si el borrador no empieza por "ESTADO: APROBADO".
 // - Idempotente: si ya existe un issue con título "[US-n] …", no lo recrea.
-// - Añade las filas nuevas a docs/plan/estado.md.
+// - Rellena docs/plan/estado.md: una fila por historia (estado `aprobada`) y la épica pasa a `publicada`.
 // Sin dependencias: solo Node y la CLI `gh`. Cero tokens.
+//
+// Códigos de salida: 0 ok · 1 uso incorrecto o puerta cerrada · 2 fallo de gh.
 
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { execFileSync } = require('node:child_process');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ESTADO_MD = path.join(ROOT, 'docs', 'plan', 'estado.md');
-const ESTADO_HEADER =
-  '# Estado de las historias\n\n| US | Épica | Título | Estimación | Estado | Issue |\n|---|---|---|---|---|---|\n';
 
-function fail(msg) {
+function fail(msg, code = 1) {
   console.error(`✗ ${msg}`);
-  process.exit(1);
+  process.exit(code);
 }
 
 /** Separa el borrador en historias por las cabeceras `## [US-n] Título`. */
-function parseHistorias(texto) {
-  const lineas = texto.split(/\r?\n/);
+export function parseHistorias(texto) {
   const historias = [];
   let actual = null;
-  for (const linea of lineas) {
+  for (const linea of texto.split(/\r?\n/)) {
     const m = /^## \[US-(\d+)\]\s*(.+?)\s*$/.exec(linea);
     if (m) {
       actual = { n: Number(m[1]), titulo: m[2], lineas: [] };
@@ -42,14 +42,27 @@ function parseHistorias(texto) {
   return historias.map((h) => ({ ...h, cuerpo: h.lineas.join('\n').trim() }));
 }
 
-function estimacion(cuerpo) {
+export function estimacion(cuerpo) {
   const m = /\*\*Estimaci[oó]n:?\*\*:?\s*([SML])\b/i.exec(cuerpo);
   return m ? m[1].toUpperCase() : null;
 }
 
-function cuerpoIssue(h, epica) {
+export function cuerpoIssue(h, epica) {
   const cabecera = `Parte de la épica ${epica} · fichero: docs/epicas/${epica}.md`;
   return h.cuerpo.includes(`Parte de la épica ${epica}`) ? h.cuerpo : `${cabecera}\n\n${h.cuerpo}`;
+}
+
+/** `Consultar estaciones con su disponibilidad` → `consultar-estaciones-con-su-disponibilidad`. */
+export function slug(titulo) {
+  return titulo
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .split('-')
+    .slice(0, 5)
+    .join('-');
 }
 
 function gh(args) {
@@ -57,14 +70,14 @@ function gh(args) {
     return execFileSync('gh', args, { encoding: 'utf8', cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
   } catch (e) {
     const motivo = e.code === 'ENOENT' ? 'La CLI `gh` no está instalada.' : String(e.stderr || e.message).trim().split('\n')[0];
-    return fail(`gh ${args.slice(0, 2).join(' ')} falló: ${motivo}  (¿has hecho \`gh auth login\`?)`);
+    return fail(`gh ${args.slice(0, 2).join(' ')} falló: ${motivo}  (¿has hecho \`gh auth login\`?)`, 2);
   }
 }
 
 /**
  * Número del issue ya existente con título "[US-n] …".
  * Se lee la lista real y se filtra aquí: la búsqueda de GitHub (--search) usa un índice que
- * tarda en actualizarse y no ve los issues recién creados, lo que provocaba duplicados.
+ * tarda en actualizarse y no ve los issues recién creados, lo que provocaba duplicados (LEC-002).
  * Si hay varios, se devuelve el más antiguo (el original).
  */
 function buscarIssue(n) {
@@ -84,14 +97,33 @@ function asegurarLabel(nombre, cache) {
   }
 }
 
-function anadirFila(h, epica, est, issue) {
-  const existente = fs.existsSync(ESTADO_MD) ? fs.readFileSync(ESTADO_MD, 'utf8') : ESTADO_HEADER;
-  if (new RegExp(`^\\| US-${h.n} \\|`, 'm').test(existente)) return false;
+/**
+ * Añade la fila de la historia a la tabla `## Historias` de estado.md (si no existe ya).
+ * Columnas: Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño.
+ */
+export function conFilaHistoria(md, h, epica, issue) {
+  if (new RegExp(`^\\| US-${h.n} \\|`, 'm').test(md)) return { md, cambiado: false };
   const titulo = h.titulo.replace(/\|/g, '\\|');
-  const fila = `| US-${h.n} | ${epica} | ${titulo} | ${est ?? '—'} | listo | #${issue} |\n`;
-  fs.mkdirSync(path.dirname(ESTADO_MD), { recursive: true });
-  fs.writeFileSync(ESTADO_MD, existente.endsWith('\n') ? existente + fila : existente + '\n' + fila);
-  return true;
+  const fila = `| US-${h.n} | #${issue} | ${epica} | aprobada | us-${h.n}-${slug(titulo)} | /spec US-${h.n} | — |`;
+  const lineas = md.split('\n');
+  const i = lineas.findIndex((l) => /^## Historias\b/.test(l));
+  if (i < 0) fail('docs/plan/estado.md no tiene la sección "## Historias".');
+  // Última línea de tabla de la sección (empieza por "|"); si no hay ninguna, tras la cabecera.
+  let fin = i;
+  for (let j = i + 1; j < lineas.length && !/^## /.test(lineas[j]); j++) if (lineas[j].startsWith('|')) fin = j;
+  lineas.splice(fin + 1, 0, fila);
+  return { md: lineas.join('\n'), cambiado: true };
+}
+
+/** Marca la épica como `publicada` y rellena su columna Historias (US-1–US-3). */
+export function conEpicaPublicada(md, epica, ids) {
+  const rango = ids.length === 1 ? `US-${ids[0]}` : `US-${Math.min(...ids)}–US-${Math.max(...ids)}`;
+  const re = new RegExp(`^\\| ${epica}\\s*\\|[^\\n]*$`, 'm');
+  const fila = (md.match(re) || [null])[0];
+  if (!fila) return md; // épica sin fila (p. ej. un CR): no se inventa
+  const celdas = fila.split('|').slice(1, -1).map((c) => c.trim());
+  const nueva = `| ${epica.padEnd(5)} | ${'publicada'.padEnd(10)} | ${rango.padEnd(17)} | ${celdas[3] ?? ''} |`;
+  return md.replace(re, nueva);
 }
 
 function main() {
@@ -105,6 +137,7 @@ function main() {
 
   const archivo = archivoOpt ? path.resolve(archivoOpt) : path.join(ROOT, 'docs', 'historias', `${epica}.md`);
   if (!fs.existsSync(archivo)) fail(`No existe ${path.relative(ROOT, archivo)}. Genera el borrador con el agente analista.`);
+  if (!fs.existsSync(ESTADO_MD)) fail('No existe docs/plan/estado.md.');
 
   const texto = fs.readFileSync(archivo, 'utf8');
   const primera = texto.replace(/^﻿/, '').split(/\r?\n/, 1)[0].trim();
@@ -118,6 +151,7 @@ function main() {
   if (new Set(ids).size !== ids.length) fail('Hay ids US-n repetidos en el borrador.');
 
   const labels = new Set();
+  let md = fs.readFileSync(ESTADO_MD, 'utf8');
   let creados = 0;
   let omitidos = 0;
 
@@ -128,7 +162,7 @@ function main() {
     if (existente) {
       console.log(`= ${titulo}: ya existe (#${existente}), se omite`);
       omitidos++;
-      if (!dryRun) anadirFila(h, epica, est, existente);
+      md = conFilaHistoria(md, h, epica, existente).md;
       continue;
     }
     if (dryRun) {
@@ -141,14 +175,17 @@ function main() {
     if (est) etiquetas.push(`estimacion:${est}`);
     etiquetas.forEach((l) => asegurarLabel(l, labels));
     const url = gh(['issue', 'create', '--title', titulo, '--body-file', tmp, ...etiquetas.flatMap((l) => ['--label', l])]);
-    const numero = Number(url.split('/').pop());
-    anadirFila(h, epica, est, numero);
+    md = conFilaHistoria(md, h, epica, Number(url.split('/').pop())).md;
     console.log(`+ ${titulo}: creado → ${url}`);
     creados++;
   }
 
+  if (!dryRun) {
+    md = conEpicaPublicada(md, epica, ids);
+    fs.writeFileSync(ESTADO_MD, md);
+  }
   console.log(`\n${dryRun ? '(simulacro) ' : ''}${historias.length} historias · ${creados} creadas · ${omitidos} ya existían`);
 }
 
-if (require.main === module) main();
-module.exports = { parseHistorias, estimacion, cuerpoIssue };
+// Solo se ejecuta como script (no al importarlo desde un test).
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

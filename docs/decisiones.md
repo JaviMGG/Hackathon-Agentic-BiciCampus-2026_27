@@ -46,15 +46,41 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 
 ## ADR-004 · Gestión de errores de la API
 
-- **Estado:** Propuesta
-- **Contexto:** el jurado y los tests comprueban los códigos de error, y las épicas los definen como contrato.
+- **Estado:** Propuesta (el HTTP de cada código está pendiente de confirmar con un coach)
+- **Contexto:** el jurado y los tests comprueban los códigos de error, y las épicas los definen como contrato. Las épicas solo dicen "409 o 422" en general, sin asignar un estado a cada código. Varios códigos distintos comparten un mismo estado HTTP, así que lo que identifica el error es `code`, no el número.
 - **Decisión:**
+  - **El HTTP se asigna por código**, no por categoría. La tabla de abajo es la única fuente: cada código tiene un estado y un motivo.
+  - El cuerpo es siempre `{ "code": "...", "message": "..." }`. Si fallan varias reglas, se devuelve la primera de la tabla de la épica.
+  - Los `code` salen de las épicas. No se inventan ni se renombran.
   - Validación de entrada con zod en cada endpoint. Un fallo de validación devuelve 422.
-  - `422` = petición inválida (validación o regla de negocio no cumplida); `409` = la petición choca con el estado actual del recurso. El cuerpo es `{ "code": "...", "message": "..." }`. Si fallan varias reglas, se devuelve la primera de la tabla de la épica.
-  - Los `code` salen de las épicas. No se inventan.
   - Errores no previstos: 500 con `{ "code": "INTERNAL_ERROR", "message": "..." }` sin detalles internos al cliente. El detalle va al log del servidor.
-- **Consecuencias:** todas las rutas usan el mismo formato, así que el frontend trata los errores de forma uniforme.
-- **Límites:** nada de stack traces en la respuesta.
+  - Cambiar el estado de un código es una línea en esta tabla y en el mapa de código (`apps/api/src/http/`, cuando exista). Los tests leen el estado de ese mapa, no un número escrito a mano.
+  - Los estados marcados como "pendiente" no son contrato hasta que un coach los confirme.
+
+| Código | Épica | Motivo de la asignación | HTTP propuesto |
+|---|---|---|---|
+| `FUERA_DE_SERVICIO` | E2 R1 | Depende de la hora de la petición | 422 |
+| `VEHICULO_NO_DISPONIBLE` | E2 R2 | Estado del vehículo | 409 |
+| `USUARIO_BLOQUEADO` | E2 R3 | Estado del usuario | 409 |
+| `PRESTAMO_ACTIVO` | E2 R4 | Estado del usuario | 409 |
+| `BATERIA_INSUFICIENTE` | E2 R5 | Estado del vehículo | 409 |
+| `RESERVA_CADUCADA` | E2 R6 | Estado de la reserva | 409 |
+| `NO_ES_TITULAR` | E2 R7, E3 R8 | Permiso sobre el préstamo o la cuenta. Alternativa: 403 | 409 |
+| `ESTACION_NO_OPERATIVA` | E2 R8 | Estado de la estación | 409 |
+| `ESTACION_LLENA` | E2 R9 | Estado de la estación | 409 |
+| `FECHA_NO_PERMITIDA` | E3 R6 | Fecha pasada: la petición es inválida en sí misma | 422 |
+| `BONO_YA_ACTIVO` | E3 R7 | Choca con un bono vigente | 409 |
+| `DESCRIPCION_INVALIDA` | E4 R1 | Petición mal formada | 422 |
+| `TIPO_NO_APLICABLE` | E4 R2 | Petición inválida para ese vehículo | 422 |
+| `INCIDENCIA_DUPLICADA` | E4 R3 | Choca con una incidencia abierta | 409 |
+| `LIMITE_INCIDENCIAS` | E4 R4 | Límite diario alcanzado: estado del usuario | 409 |
+| `TRANSICION_INVALIDA` | E4 R9 | Choca con el estado de la incidencia | 409 |
+| `ROL_NO_AUTORIZADO` | E4 R8, panel | Permiso según rol. Alternativa: 403 | 409 |
+
+Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (p. ej. `GET /estaciones/ST-09`, E1) y `500 INTERNAL_ERROR`.
+
+- **Consecuencias:** todas las rutas usan el mismo formato, así que el frontend trata los errores de forma uniforme. El frontend debe decidir según `code`, no según el estado HTTP, para que un cambio de estado no le rompa nada.
+- **Límites:** nada de stack traces en la respuesta. Los estados "Alternativa" (403) están fuera de la convención 409/422 y necesitan la decisión del coach.
 
 ---
 
