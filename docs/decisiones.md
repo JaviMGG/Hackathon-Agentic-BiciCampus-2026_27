@@ -104,8 +104,9 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 - **Decisión:**
   - **Haiku:** tareas mecánicas (clasificar, formatear, mover datos a issues, lint de specs).
   - **Sonnet (por defecto):** requisitos, specs, código y tests.
-  - **Opus:** solo decisiones difíciles. Uso actual justificado:
-    - **Agente `auditor-seguridad`** (una vez por épica, solo lectura + `npm audit`). Justificación: la seguridad es el criterio que más pesa en un producto que maneja pagos y desbloqueos de vehículos, y un fallo que se le escape no lo recupera ningún otro paso. Su consumo es acotado: una invocación por épica, sin escritura de código, así que el coste total es pequeño frente al presupuesto. Se mide con `node .claude/hooks/budget.js report`.
+  - **Opus:** solo decisiones difíciles. Uso actual: agente `auditor-seguridad` (una vez por épica, solo lectura + `npm audit`), porque un fallo de seguridad que se le escape no lo recupera ningún otro paso. Se mide con `node .claude/hooks/budget.js report`.
+  - **Revisión en Sonnet:** `revisor` (por historia), solo lectura, verifica contra listas concretas (contratos, spec, ADR, `docs/qa/us-n.json`). Sus decisiones pasan por la puerta humana (PUERTA 3).
+  - Justificación completa en `docs/sistema-agentes.md`.
   - Se define el modelo en el frontmatter de cada agente (`model: haiku|sonnet|opus`).
 - **Consecuencias:** cada agente declara su modelo; el coste por modelo se puede medir con el hook de presupuesto.
 - **Límites:** Fable no está disponible en este evento. Fuente: `.claude/hints/modelos-y-presupuesto.md`.

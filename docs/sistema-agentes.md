@@ -35,8 +35,13 @@ skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4
 ## Subagentes (3)
 
 - **analista** (haiku): Read, Grep, Write. Aísla la épica entera.
-- **revisor** (sonnet): Read, Grep, Glob, `git diff`. Sin Edit. Quien escribe el código no lo valida.
-- **auditor-seguridad** (opus): lectura + `npm audit`. Una vez por épica.
+- **revisor** (sonnet): `Read, Grep, Glob, Bash(git diff *)`. Sin Edit ni Write. Quien escribe el código no lo valida. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/us-n.md`.
+- **auditor-seguridad** (opus): `Read, Grep, Glob, Bash(npm audit *), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
+
+### Por qué Opus en `auditor-seguridad` y Sonnet en `revisor`
+
+- **`auditor-seguridad` (opus):** es la única decisión de seguridad final antes de cerrar una épica, y un fallo que se le escape no lo recupera ningún otro paso (ADR-006). Un fallo sutil de lógica (una validación que acepta lo que no debe, una concatenación SQL disfrazada, un detalle interno filtrado) necesita razonamiento de auditoría, no solo una lista de comprobaciones. Se invoca una vez por épica, así que el coste total es acotado. Es también la recomendación de los hints del evento para la revisión de seguridad final.
+- **`revisor` (sonnet):** se invoca una vez por historia y verifica contra listas concretas: contratos de la épica, la spec, los ADR y `docs/qa/us-n.json`. No decide arquitectura. Sus decisiones se reabren con la puerta humana (PUERTA 3), así que un falso negativo se corrige en revisión, y Sonnet cubre ese nivel con menos coste que Opus en una invocación que se repite por cada historia.
 
 ## Skills y comandos
 
