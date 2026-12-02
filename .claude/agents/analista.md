@@ -58,4 +58,12 @@ Escribe **nada** y responde `PARADO: <motivo>` si: falta la ruta o el fichero; l
 
 ## Si la entrada es un CR
 
-Las historias nuevas siguen la numeración global; las que modifican una existente reutilizan su `US-n` y empiezan con la línea `Modifica: US-n`. No renumeres nada.
+Las historias nuevas siguen la numeración global. Las que **modifican una existente** reutilizan su `US-n` y siguen estas reglas exactas (`scripts/publicar.mjs` las lee tal cual; ver LEC-004):
+
+1. **Marca:** una línea que sea solo `Modifica: US-n`, **justo antes** del encabezado `## [US-n] Título` de esa historia, con una línea en blanco entre ambos. Sin texto detrás en esa línea.
+2. **Criterios:** numera los `CAk` añadidos **a continuación de los que ya tiene la historia** (si tenía CA1–CA14, los nuevos son CA15, CA16…). Busca el último `CAk` de esa historia con Grep en `docs/historias/`. Nunca reinicies en CA1: `[US-n] CAk` ha de ser único.
+3. **Contenido:** solo los criterios añadidos; los anteriores se mantienen.
+4. Si la historia que modificas **aún no está publicada** (su épica sigue en borrador), dilo en las notas del final: no se podrá publicar el CR hasta entonces.
+5. Una nota sobre otra historia en una historia **nueva** va en la línea «Parte de la épica…», nunca como línea `Modifica:` suelta.
+
+No renumeres nada.

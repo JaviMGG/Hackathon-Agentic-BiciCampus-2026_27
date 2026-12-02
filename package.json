@@ -12,7 +12,7 @@
   },
   "scripts": {
     "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
-    "test": "npm run test --workspaces --if-present && node --test scripts/indices.test.mjs",
+    "test": "npm run test --workspaces --if-present && node --test scripts/indices.test.mjs scripts/publicar.test.mjs",
     "build": "npm run build --workspaces --if-present",
     "seed": "npm run seed -w apps/api",
     "epica": "node scripts/epica.mjs",

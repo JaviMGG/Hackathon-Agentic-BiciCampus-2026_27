@@ -26,9 +26,10 @@ function fail(msg, code = 1) {
 
 /**
  * Separa el borrador en historias por las cabeceras `## [US-n] Título`.
- * Una línea `Modifica: US-n` justo antes de la cabecera marca una historia que modifica otra ya
- * existente (cambio de requisitos): no pertenece al cuerpo de la historia anterior, y la cabecera
- * que la sigue lleva `modifica: true`. Los separadores `---` del final de cada historia se descartan.
+ * Una línea `Modifica: US-n` marca una historia que modifica otra ya existente (cambio de
+ * requisitos). Se acepta justo antes de la cabecera (no pertenece al cuerpo de la historia anterior)
+ * o justo después de ella, antes de cualquier otro contenido; en ambos casos la historia lleva
+ * `modifica: true`. Los separadores `---` del final de cada historia se descartan.
  */
 export function parseHistorias(texto) {
   const historias = [];
@@ -41,8 +42,12 @@ export function parseHistorias(texto) {
       modifica = false;
       historias.push(actual);
     } else if (/^Modifica:\s*US-\d+\s*$/.test(linea)) {
-      modifica = true;
-      actual = null; // corta la historia anterior: esta línea no es suya
+      if (actual && actual.lineas.every((l) => l.trim() === '')) {
+        actual.modifica = true; // tras el encabezado, antes de cualquier otro contenido
+      } else {
+        modifica = true; // antes del encabezado: va con la historia siguiente
+        actual = null; // corta la historia anterior: esta línea no es suya
+      }
     } else if (/^## /.test(linea)) {
       actual = null; // otra sección (p. ej. "## Cobertura"): fuera de las historias
       modifica = false;
@@ -179,6 +184,13 @@ function main() {
   if (historias.length === 0) fail('No hay historias con cabecera "## [US-n] Título" en el borrador.');
   const ids = historias.map((h) => h.n);
   if (new Set(ids).size !== ids.length) fail('Hay ids US-n repetidos en el borrador.');
+
+  // Antes de crear nada: toda historia «Modifica» necesita su issue. Si falta, no se publica ninguna
+  // (evita una publicación a medias que parara a mitad del bucle).
+  const sinIssue = historias.filter((h) => h.modifica && !buscarIssue(h.n)).map((h) => `US-${h.n}`);
+  if (sinIssue.length) {
+    fail(`${sinIssue.join(', ')} está marcada «Modifica» pero su issue no existe: publica antes la épica que la crea. No se ha publicado nada.`);
+  }
 
   const labels = new Set();
   let md = fs.readFileSync(ESTADO_MD, 'utf8');
