@@ -15,9 +15,15 @@
     "test": "npm run test --workspaces --if-present",
     "build": "npm run build --workspaces --if-present",
     "seed": "npm run seed -w apps/api",
-    "impacto": "node scripts/impacto.js"
+    "epica": "node scripts/epica.mjs",
+    "publicar": "node scripts/publicar.mjs",
+    "verificar": "node scripts/verificar.mjs",
+    "impacto": "node scripts/impacto.js",
+    "indices": "node scripts/indices.mjs",
+    "evidencias": "node scripts/evidencias.mjs"
   },
   "devDependencies": {
+    "@fission-ai/openspec": "^2.2.0",
     "concurrently": "^10.1.0"
   }
 }
