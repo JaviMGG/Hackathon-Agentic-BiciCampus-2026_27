@@ -21,7 +21,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 |----------|-------|-------|--------|------|----------------|-------|
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
 | US-2 | #10 | E1 | fusionada | us-2-ver-la-ficha-de-una | — | — |
-| US-3 | #11 | E1 | verificada | us-3-buscar-vehiculos-con-filtros-combinables | agente revisor | — |
+| US-3 | #11 | E1 | bloqueada | us-3-buscar-vehiculos-con-filtros-combinables | decidir code del 422 (ver Bloqueos) | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
@@ -39,3 +39,4 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 ## Bloqueos
 
 <!-- - US-n: motivo · quién decide -->
+- US-3: el revisor rechaza (docs/qa/us-3.md): el 422 por parámetros inválidos va sin `code` y ADR-004 exige `{ code, message }`. Ninguna épica define el código y no se inventa. Hace falta decidir el `code` (y su fila en ADR-004), añadir un test a la spec y volver a aprobar la puerta 2 · quién decide: Marcos o Brad.
