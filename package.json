@@ -23,7 +23,6 @@
     "evidencias": "node scripts/evidencias.mjs"
   },
   "devDependencies": {
-    "@fission-ai/openspec": "^2.2.0",
     "concurrently": "^10.1.0"
   }
 }
