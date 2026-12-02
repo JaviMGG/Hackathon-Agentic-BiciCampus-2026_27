@@ -39,7 +39,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
 | US-19 | #68 | E4 | aprobada | us-19-consultar-la-cola-de-incidencias | /spec US-19 | — |
 | US-20 | #69 | E4 | aprobada | us-20-avanzar-el-estado-de-una | /spec US-20 | — |
-| US-21 | #70 | E4 | aprobada | us-21-resolver-una-incidencia-y-devolver | /spec US-21 | — |
+| US-21 | #70 | E4 | spec | us-21-resolver-una-incidencia-y-devolver | puerta 2: revisar spec | — |
 | US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
 | US-23 | #75 | CR2 | aprobada | us-23-ejecutar-el-proceso-de-rebalanceo | /spec US-23 | — |
 | US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
