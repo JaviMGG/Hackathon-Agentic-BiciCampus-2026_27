@@ -10,7 +10,7 @@ import { abrirBaseDeDatos, sembrarE1, sembrarE2 } from '../infra/db.js';
 let db: Database;
 const dia = (hora: string) => `2026-12-01T${hora}+01:00`;
 
-const appA = (ahora: string) => createApp({ db, ahora: () => new Date(ahora), reloj: () => new Date(ahora) });
+const appA = (ahora: string) => createApp({ db, ahora: () => new Date(ahora) });
 
 const reportar = (ahora: string, vehiculoId: string, usuarioId: string, tipo: string, descripcion = 'Descripción válida') =>
   request(appA(ahora)).post(`/api/vehiculos/${vehiculoId}/incidencias`).send({ usuarioId, tipo, descripcion });
