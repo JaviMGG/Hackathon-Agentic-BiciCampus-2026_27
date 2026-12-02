@@ -78,8 +78,9 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 - **Decisión:**
   - **Haiku:** tareas mecánicas (clasificar, formatear, mover datos a issues, lint de specs).
   - **Sonnet (por defecto):** requisitos, specs, código y tests.
-  - **Opus:** solo decisiones difíciles. Ningún agente lo usa por ahora.
-  - **Revisión y auditoría de solo lectura en Sonnet:** `revisor` (por historia) y `auditor-seguridad` (por épica). Ambos verifican contra listas cerradas (contratos, spec, ADR, zod, SQL preparado, secretos, `npm audit`) y no deciden arquitectura. El auditor estaba previsto en Opus; se cambió a Sonnet por coste y porque su trabajo es una comprobación sistemática. Riesgo asumido: un fallo sutil de lógica puede pasar desapercibido; se mitiga con la puerta humana (PUERTA 3) y `npm audit`. Se revisa si el informe de presupuesto (`node .claude/hooks/budget.js report`) o un hallazgo posterior lo pide. Justificación completa en `docs/sistema-agentes.md`.
+  - **Opus:** solo decisiones difíciles. Uso actual: agente `auditor-seguridad` (una vez por épica, solo lectura + `npm audit`), porque un fallo de seguridad que se le escape no lo recupera ningún otro paso. Se mide con `node .claude/hooks/budget.js report`.
+  - **Revisión en Sonnet:** `revisor` (por historia), solo lectura, verifica contra listas concretas (contratos, spec, ADR, `docs/qa/us-n.json`). Sus decisiones pasan por la puerta humana (PUERTA 3).
+  - Justificación completa en `docs/sistema-agentes.md`.
   - Se define el modelo en el frontmatter de cada agente (`model: haiku|sonnet|opus`).
 - **Consecuencias:** cada agente declara su modelo; el coste por modelo se puede medir con el hook de presupuesto.
 - **Límites:** Fable no está disponible en este evento. Fuente: `.claude/hints/modelos-y-presupuesto.md`.

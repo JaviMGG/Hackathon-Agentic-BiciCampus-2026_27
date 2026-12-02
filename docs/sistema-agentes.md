@@ -24,7 +24,7 @@ Las piezas se pasan rutas de fichero, nunca contenido. Antes de decidir algo, le
    Si rechaza, vuelve al paso 5 (máx. 2 veces).
    **PUERTA 3:** una persona acepta y fusiona el PR (`Closes #n`, CI en verde)
 8. `scripts/indices.js` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
-9. Al cerrar la épica: agente auditor-seguridad (sonnet, solo lectura) → `docs/qa/seguridad-Ex.md`
+9. Al cerrar la épica: agente auditor-seguridad (opus, solo lectura) → `docs/qa/seguridad-Ex.md`
 10. `scripts/evidencias.js` + skill `entrega` → `docs/evidencias/`
 
 ## Cambios de requisitos (CR1, CR2)
@@ -36,14 +36,12 @@ skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4
 
 - **analista** (haiku): Read, Grep, Write. Aísla la épica entera.
 - **revisor** (sonnet): `Read, Grep, Glob, Bash(git diff *)`. Sin Edit ni Write. Quien escribe el código no lo valida. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/us-n.md`.
-- **auditor-seguridad** (sonnet): `Read, Grep, Glob, Bash(npm audit *), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
+- **auditor-seguridad** (opus): `Read, Grep, Glob, Bash(npm audit *), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
 
-### Por qué Sonnet en `revisor` y en `auditor-seguridad`
+### Por qué Opus en `auditor-seguridad` y Sonnet en `revisor`
 
-Ambos agentes son de solo lectura y verifican contra listas concretas: contratos de la épica, la spec, los ADR, `docs/qa/us-n.json`, o patrones conocidos (zod, SQL preparado, secretos, `npm audit`). No generan código ni deciden arquitectura, así que el razonamiento que hace falta es de verificación, no de diseño. Sonnet cubre ese nivel y cuesta menos que Opus por invocación.
-
-- **`revisor` (sonnet):** se invoca una vez por historia. Sus decisiones (APROBADO o RECHAZADO) se reabren con una puerta humana (PUERTA 3), así que un falso negativo se corrige en revisión.
-- **`auditor-seguridad` (sonnet):** se invoca una vez por épica. Se cambió desde Opus (ADR-006) porque su trabajo es una comprobación sistemática de una lista cerrada, y porque el coste de Opus no se justifica para una auditoría de solo lectura sobre un código de tamaño acotado. **Riesgo asumido:** un fallo sutil de lógica de seguridad puede pasar desapercibido. Se mitiga con la PUERTA 3 y con `npm audit` determinista, y se revisa si el informe de presupuesto (`node .claude/hooks/budget.js report`) o un hallazgo posterior lo pide.
+- **`auditor-seguridad` (opus):** es la única decisión de seguridad final antes de cerrar una épica, y un fallo que se le escape no lo recupera ningún otro paso (ADR-006). Un fallo sutil de lógica (una validación que acepta lo que no debe, una concatenación SQL disfrazada, un detalle interno filtrado) necesita razonamiento de auditoría, no solo una lista de comprobaciones. Se invoca una vez por épica, así que el coste total es acotado. Es también la recomendación de los hints del evento para la revisión de seguridad final.
+- **`revisor` (sonnet):** se invoca una vez por historia y verifica contra listas concretas: contratos de la épica, la spec, los ADR y `docs/qa/us-n.json`. No decide arquitectura. Sus decisiones se reabren con la puerta humana (PUERTA 3), así que un falso negativo se corrige en revisión, y Sonnet cubre ese nivel con menos coste que Opus en una invocación que se repite por cada historia.
 
 ## Skills y comandos
 
