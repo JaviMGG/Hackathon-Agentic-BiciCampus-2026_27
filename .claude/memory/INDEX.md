@@ -1,13 +1,18 @@
 # Índice de memoria
 
-Lee este índice y abre solo la entrada que necesites. Las decisiones completas están en `docs/decisiones.md`.
+Lee este índice y abre solo la entrada que necesites. Una entrada sin línea aquí no existe (skill `memoria`).
+Formato: `[ID] etiquetas | resumen en una línea | ruta`. Las ADR están en `docs/decisiones.md` (sección `## ADR-nnn`).
 
-- [ADR-001 · Stack fijado](../../docs/decisiones.md) — Node 22, Express 5, SQLite, React + Vite, Vitest.
-- [ADR-002 · Límites de dependencias](../../docs/decisiones.md) — lista cerrada de producción; nada global.
-- [ADR-003 · Presupuesto, iteraciones y tiempo](../../docs/decisiones.md) — 50 $ por persona, aviso al 70 %, confirmación al 90 %, 2–3 vueltas de corrección.
-- [ADR-004 · Errores de la API](../../docs/decisiones.md) — HTTP asignado por código (tabla en el ADR); la mayoría 409 o 422, pendiente de confirmar con coach.
-- [ADR-005 · Errores de los agentes](../../docs/decisiones.md) — reintentos acotados, puerta humana, nunca auto-aprobación.
-- [ADR-006 · Modelo por tarea](../../docs/decisiones.md) — Haiku mecánico, Sonnet por defecto, Opus solo auditoría de seguridad.
-- [ADR-007 · Hora inyectable](../../docs/decisiones.md) — `now: Date` como parámetro en `domain/`.
+[ADR-001] stack | Node 22, Express 5, SQLite, React + Vite, Vitest | docs/decisiones.md
+[ADR-002] dependencias | Lista cerrada de producción; nada global | docs/decisiones.md
+[ADR-003] presupuesto,iteraciones | 50 $ por persona, aviso al 70 %, confirmación al 90 %, 2–3 vueltas | docs/decisiones.md
+[ADR-004] errores,api | HTTP asignado por código (tabla en el ADR); la mayoría 409 o 422, pendiente de confirmar con coach | docs/decisiones.md
+[ADR-005] errores,agentes | Reintentos acotados, puerta humana, nunca auto-aprobación | docs/decisiones.md
+[ADR-006] modelos,coste | Haiku mecánico, Sonnet por defecto, Opus solo auditoría de seguridad | docs/decisiones.md
+[ADR-007] reloj,dominio | `now: Date` como parámetro en `domain/` | docs/decisiones.md
+[ADR-008] historias,requisitos | Una historia por acción de usuario; cada regla Rn es criterio | docs/decisiones.md
+[LEC-001] coste,haiku,analista | Haiku cubre R1–R7 y los ejemplos de E1 a la primera (22 criterios); E2 superada (LEC-003), reevaluar con E3 | .claude/memory/lecciones.md
+[LEC-002] scripts,idempotencia,gh | gh --search tiene retraso y duplicó issues; publicar.mjs lee la lista real y filtra | .claude/memory/lecciones.md
+[LEC-003] coste,haiku,analista,E2 | Analista real con haiku cubre E2 a la primera (48 criterios, 58 k tokens); sin sonnet; queda E3 | .claude/memory/lecciones.md
 
 Reglas de dominio: skill `reglas-dominio` (`.claude/skills/reglas-dominio/SKILL.md`). Épicas: `docs/epicas/`.
