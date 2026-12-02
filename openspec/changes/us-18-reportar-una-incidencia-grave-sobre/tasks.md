@@ -1,0 +1,9 @@
+## 1. Tests en rojo
+
+- [ ] 1.1 [US-18] Un test por criterio CA1–CA8 en `apps/api/src/http/incidencias-grave.test.ts`
+
+## 2. Implementación
+
+- [ ] 2.1 [US-18] `domain/incidencias.ts`: `efectoGrave` (E4 R5)
+- [ ] 2.2 [US-18] `application/incidencias.ts`: aplicar el efecto y anular la reserva (`reserva.estado = 'ANULADA'`)
+- [ ] 2.3 [US-18] `application/devolucion.ts` (US-7): vehículo `AVERIADO` y viaje a 0 tras GRAVE del titular (E4 R7)
