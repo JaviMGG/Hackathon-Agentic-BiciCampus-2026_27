@@ -17,7 +17,7 @@
     "seed": "npm run seed -w apps/api",
     "epica": "node scripts/epica.mjs",
     "publicar": "node scripts/publicar.mjs",
-    "verificar": "node scripts/verificar.mjs",
+    "verificar": "node verificar.js",
     "impacto": "node scripts/impacto.mjs",
     "indices": "node scripts/indices.mjs",
     "evidencias": "node scripts/evidencias.mjs"
