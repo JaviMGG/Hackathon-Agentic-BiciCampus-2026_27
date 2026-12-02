@@ -56,13 +56,20 @@ function criteriosDeHistoria(id) {
   }
 
   if (hallazgos.length === 0) throw new Error(`no encuentro ${id} en docs/historias/*.md`);
-  if (hallazgos.length > 1) {
-    throw new Error(`${id} aparece en varios sitios: ${hallazgos.map((h) => h.fichero).join(', ')}`);
+  // Una historia modificada por un CR aparece en varios ficheros (E1.md + CR1.md): los CA se suman.
+  // Si dos ficheros repiten el mismo CAn no se puede saber a cuál corresponde el test: error.
+  const ficheros = hallazgos.map((h) => h.fichero);
+  const vistos = new Set();
+  for (const h of hallazgos) {
+    for (const n of h.numeros) {
+      if (vistos.has(n)) throw new Error(`${id}: CA${n} repetido en ${ficheros.join(', ')}`);
+      vistos.add(n);
+    }
   }
-  if (hallazgos[0].numeros.length === 0) {
-    throw new Error(`${id} no tiene criterios "Escenario: CAn" en ${hallazgos[0].fichero}`);
+  if (vistos.size === 0) {
+    throw new Error(`${id} no tiene criterios "Escenario: CAn" en ${ficheros.join(', ')}`);
   }
-  return { fichero: hallazgos[0].fichero, numeros: hallazgos[0].numeros };
+  return { fichero: ficheros.join(', '), numeros: [...vistos].sort((a, b) => a - b) };
 }
 
 // ---------- 2. Tests Vitest por criterio ----------
