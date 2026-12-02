@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Crea el change de OpenSpec y los tests en rojo de una historia ya aprobada. Úsala con "/spec US-n" cuando su fila en docs/plan/estado.md esté en "aprobada". No escribe código de producción.
+description: Refina los criterios del issue y crea el change de OpenSpec y los tests en rojo de una historia publicada. Úsala con "/spec US-n" cuando su fila en docs/plan/estado.md esté en "aprobada" (= publicada, ADR-010). No escribe código de producción.
 ---
 
 # /spec $ARGUMENTS
