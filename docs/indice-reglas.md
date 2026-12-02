@@ -4,13 +4,13 @@
 
 | Épica | Regla | Código | Historia | Spec | Test | Commit |
 |---|---|---|---|---|---|---|
-| E1 | R1 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, daedc1f |
-| E1 | R2 | — | US-1, US-2 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, daedc1f |
-| E1 | R3 | — | US-1, US-2 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, daedc1f |
+| E1 | R1 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, 6db8d21 |
+| E1 | R2 | — | US-1, US-2 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, 6db8d21 |
+| E1 | R3 | — | US-1, US-2 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, 6db8d21 |
 | E1 | R4 | — | US-1 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
 | E1 | R5 | — | US-3 | — | — | — |
-| E1 | R6 | — | US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts | daedc1f |
-| E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, daedc1f |
+| E1 | R6 | — | US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts | 6db8d21 |
+| E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, 6db8d21 |
 | E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | — | — |
 | E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-18, US-4, US-5, US-6 | — | — | — |
 | E2 | R3 | `USUARIO_BLOQUEADO` | US-16, US-4, US-5, US-6 | — | — | — |
@@ -37,7 +37,7 @@
 | E4 | R3 | `INCIDENCIA_DUPLICADA` | US-17 | — | — | — |
 | E4 | R4 | `LIMITE_INCIDENCIAS` | US-17 | — | — | — |
 | E4 | R5 | — | US-18 | — | — | — |
-| E4 | R6 | — | US-17 | — | — | — |
+| E4 | R6 | — | US-17, US-18 | — | — | — |
 | E4 | R7 | — | US-18 | — | — | — |
 | E4 | R8 | `ROL_NO_AUTORIZADO` | US-19, US-20 | — | — | — |
 | E4 | R9 | `TRANSICION_INVALIDA` | US-20, US-21 | — | — | — |
