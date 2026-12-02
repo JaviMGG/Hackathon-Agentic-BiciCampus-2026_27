@@ -1,6 +1,6 @@
 schema: spec-driven
 
-context: 
+context: |
   Escribe todos los artefactos en español.
   Las épicas de docs/epicas/ son el contrato: no se reinterpretan ni se amplían. Si algo no está claro, se marca como pregunta abierta.
   Cada historia es [US-n] y cubre reglas con id de épica (p. ej. E2.R5). Trazabilidad: épica → historia → criterio → spec → test → commit.
