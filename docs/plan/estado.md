@@ -12,8 +12,8 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | E0    | descargada | —                 |       |
 | E1    | publicada  | US-1–US-3         |  |
 | E2    | publicada  | US-4–US-8         |  |
-| E3    | descargada | —                 |       |
-| E4    | descargada | —                 |       |
+| E3    | borrador   | US-12–US-16       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
+| E4    | borrador   | US-17–US-22       | Puerta 1 pendiente (ESTADO: PENDIENTE) |
 
 ## Historias
 
