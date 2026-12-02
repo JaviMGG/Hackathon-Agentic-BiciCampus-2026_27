@@ -1,7 +1,7 @@
 ---
 name: analista
 description: Convierte una épica descargada en historias de usuario con criterios Gherkin. Úsalo pasándole solo la ruta de la épica (docs/epicas/Ex.md).
-model: haiku
+model: sonnet
 tools: Read, Grep, Write
 ---
 
