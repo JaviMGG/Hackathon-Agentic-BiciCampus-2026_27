@@ -99,7 +99,7 @@ function main() {
     const prs = JSON.parse(sh('gh', ['pr', 'list', '--head', rama, '--state', 'open', '--json', 'number,author']));
     if (prs.length !== 1) fail(`Esperaba 1 PR abierta de «${rama}» y hay ${prs.length}. Abre la PR en borrador primero.`);
     pr = prs[0];
-    reviews = JSON.parse(sh('gh', ['api', `repos/{owner}/{repo}/pulls/${pr.number}/reviews`, '--paginate']))
+    reviews = JSON.parse(sh('gh', ['api', `repos/{owner}/{repo}/pulls/${pr.number}/reviews?per_page=100`]))
       .map((r) => ({ user: r.user.login, state: r.state, commit: r.commit_id, submittedAt: r.submitted_at }));
   } catch (e) {
     fail(e.message, 2);
