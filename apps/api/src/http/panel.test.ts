@@ -14,7 +14,7 @@ const RELOJ = new Date(Date.UTC(2026, 11, 1, 8, 10));
 const RELOJ_0900 = new Date(Date.UTC(2026, 11, 1, 8, 0));
 
 const panel = (usuarioId: string, ahora: Date = RELOJ) =>
-  request(createApp({ db, now: () => ahora })).get('/api/panel').query({ usuarioId });
+  request(createApp({ db, ahora: () => ahora })).get('/api/panel').query({ usuarioId });
 
 let seq = 0;
 function sembrarPrestamo(p: {
@@ -147,7 +147,7 @@ describe('[US-22] GET /api/panel', () => {
     ]);
   });
 
-  it('[US-22] CA7 tareas abiertas cuenta PENDIENTE y ASIGNADA', async () => {
+  it('[US-22] CA9 tareas abiertas cuenta PENDIENTE y ASIGNADA', async () => {
     sembrarTarea('T-1', 'PENDIENTE');
     sembrarTarea('T-2', 'PENDIENTE');
     sembrarTarea('T-3', 'ASIGNADA');
@@ -160,7 +160,7 @@ describe('[US-22] GET /api/panel', () => {
     expect(res.body.tareasAbiertas).toBe(3);
   });
 
-  it('[US-22] CA8 tiempo medio de resolución en minutos de las HECHA de los últimos 7 días', async () => {
+  it('[US-22] CA10 tiempo medio de resolución en minutos de las HECHA de los últimos 7 días', async () => {
     tareaHecha('T-1', '2026-11-29T08:30:00.000Z', 30);
     tareaHecha('T-2', '2026-11-29T10:45:00.000Z', 45);
 
@@ -170,7 +170,7 @@ describe('[US-22] GET /api/panel', () => {
     expect(res.body.tiempoMedioResolucionMin).toBe(38);
   });
 
-  it('[US-22] CA9 una tarea HECHA hace más de 7 días no cuenta', async () => {
+  it('[US-22] CA11 una tarea HECHA hace más de 7 días no cuenta', async () => {
     tareaHecha('T-1', '2026-11-23T10:00:00.000Z', 100);
     tareaHecha('T-2', '2026-11-29T08:30:00.000Z', 30);
 

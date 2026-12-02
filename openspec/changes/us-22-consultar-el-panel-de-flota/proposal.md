@@ -27,4 +27,4 @@ Reportar y atender incidencias (US-17 a US-21), préstamos (E2), generación y g
 - La épica no dice cómo se redondea la media del tiempo de resolución: se redondea hacia arriba (regla general de minutos), pendiente de confirmar.
 - Sin tareas HECHA en 7 días el tiempo medio no está definido: se devuelve `null`; ningún criterio lo ejercita.
 - Forma de la respuesta (importes en céntimos, la interfaz da formato): `{ disponibilidadPct, disponibles, flotaOperativa, viajesHoy, ingresosHoyCent, incidenciasAbiertas: { total, grave, leve }, topEstaciones: [{ estacionId, salidas }], tareasAbiertas, tiempoMedioResolucionMin }`.
-- Dependencias: tablas `prestamo` (E2/E3), `incidencia` (E4) y `tarea` (US-23), con columnas en snake_case según los diccionarios de datos, y reloj `createApp({ db, now })`.
+- Dependencias: tablas `prestamo` (E2/E3), `incidencia` (E4) y `tarea` (US-23), con columnas en snake_case según los diccionarios de datos, y reloj `createApp({ db, ahora })`.

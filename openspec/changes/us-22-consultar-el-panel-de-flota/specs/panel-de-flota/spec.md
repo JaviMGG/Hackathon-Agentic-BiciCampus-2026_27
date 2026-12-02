@@ -45,17 +45,17 @@ El panel SHALL calcular la disponibilidad (`DISPONIBLE` ÷ (vehículos − `AVER
 ### Requirement: CR2.W11 KPI de tareas
 El panel SHALL añadir «Tareas abiertas» (`PENDIENTE` + `ASIGNADA`) y «Tiempo medio de resolución» de las tareas `HECHA` en los últimos 7 días, en minutos (`hechaEn − creadaEn`, media redondeada hacia arriba).
 
-#### Scenario: CA7 Tareas abiertas cuenta PENDIENTE y ASIGNADA
+#### Scenario: CA9 Tareas abiertas cuenta PENDIENTE y ASIGNADA
 - **GIVEN** 2 tareas PENDIENTE, 1 ASIGNADA, 1 HECHA y 1 CANCELADA
 - **WHEN** u5 consulta GET /panel
 - **THEN** "Tareas abiertas" vale 3
 
-#### Scenario: CA8 Tiempo medio de resolución en minutos de las HECHA de los últimos 7 días
+#### Scenario: CA10 Tiempo medio de resolución en minutos de las HECHA de los últimos 7 días
 - **GIVEN** el reloj en martes 1-dic-2026, 09:00 y dos tareas HECHA hace 2 días con 30 y 45 minutos entre creadaEn y hechaEn
 - **WHEN** u5 consulta GET /panel
 - **THEN** "Tiempo medio de resolución" vale 38 minutos (37,5 redondeado hacia arriba)
 
-#### Scenario: CA9 Una tarea HECHA hace más de 7 días no cuenta
+#### Scenario: CA11 Una tarea HECHA hace más de 7 días no cuenta
 - **GIVEN** el reloj en martes 1-dic-2026, 09:00, una tarea HECHA el 23-nov-2026 de 100 minutos y otra HECHA hace 2 días de 30 minutos
 - **WHEN** u5 consulta GET /panel
 - **THEN** "Tiempo medio de resolución" vale 30 minutos
