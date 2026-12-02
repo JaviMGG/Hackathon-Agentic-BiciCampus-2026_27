@@ -1,4 +1,4 @@
-ESTADO: PENDIENTE
+ESTADO: APROBADO
 
 # Historias de CR2 · Rebalanceo y tareas del operario
 
