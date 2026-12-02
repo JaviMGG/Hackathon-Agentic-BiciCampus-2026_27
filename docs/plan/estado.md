@@ -21,7 +21,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 |----------|-------|-------|--------|------|----------------|-------|
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
 | US-2 | #10 | E1 | fusionada | us-2-ver-la-ficha-de-una | — | — |
-| US-3 | #11 | E1 | bloqueada | us-3-buscar-vehiculos-con-filtros-combinables | decidir code del 422 (ver Bloqueos) | — |
+| US-3 | #11 | E1 | spec | us-3-buscar-vehiculos-con-filtros-combinables | puerta 2: revisar spec (reabierta por ADR-009) | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
