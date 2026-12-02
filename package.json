@@ -18,7 +18,7 @@
     "epica": "node scripts/epica.mjs",
     "publicar": "node scripts/publicar.mjs",
     "verificar": "node verificar.js",
-    "impacto": "node scripts/impacto.mjs",
+    "impacto": "node scripts/impacto.js",
     "indices": "node scripts/indices.mjs",
     "evidencias": "node scripts/evidencias.mjs"
   },
