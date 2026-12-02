@@ -22,6 +22,6 @@ Horario, idempotencia y cancelación (US-23), RECOGER y RECARGAR (US-25), ordena
 
 ## Preguntas abiertas
 
-- Depende de US-23 (endpoint, reloj inyectado `createApp({ db, now })` y tabla `tarea`); los tests asumen esa interfaz.
+- Depende de US-23 (endpoint, reloj inyectado `createApp({ db, ahora })` y tabla `tarea`); los tests asumen esa interfaz.
 - «Reservables» se toma de E1 R3 y R6 (`DISPONIBLE` y, en patinetes, batería ≥ 20 %); «presentes» de E1 R2 (`DISPONIBLE`, `RESERVADO`, `AVERIADO`).
 - ST-20 (CA9) no existe en la semilla: el test la crea.

@@ -23,7 +23,7 @@ function poblar(estacionId: string, reservables: number, otros = 0) {
 }
 
 async function ejecutar() {
-  const res = await request(createApp({ db, now: () => RELOJ })).post('/api/rebalanceo');
+  const res = await request(createApp({ db, ahora: () => RELOJ })).post('/api/rebalanceo');
   expect(res.status).toBe(200);
 }
 
