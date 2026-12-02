@@ -182,8 +182,10 @@ function codigosContrato() {
     for (const linea of fs.readFileSync(path.join(DIR_EPICAS, f), 'utf8').split('\n')) {
       if (!linea.trim().startsWith('|')) continue;
       for (const celda of linea.split('|')) {
-        const m = /^`([A-Z][A-Z0-9_]+)`$/.exec(celda.trim());
-        if (m) set.add(m[1]);
+        // Una celda puede listar varios códigos separados por '/': `A` / `B` (p. ej. CR2 W7 y W8).
+        const t = celda.trim();
+        if (!/^`[A-Z][A-Z0-9_]+`(\s*\/\s*`[A-Z][A-Z0-9_]+`)*$/.test(t)) continue;
+        for (const m of t.matchAll(/`([A-Z][A-Z0-9_]+)`/g)) set.add(m[1]);
       }
     }
   }
