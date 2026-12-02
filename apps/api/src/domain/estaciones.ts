@@ -82,7 +82,7 @@ export interface FichaEstacion extends DisponibilidadEstacion {
 }
 
 /** E1 R6: un patinete con batería < 20 % se muestra, pero no es reservable y lleva la marca. */
-function vehiculoFicha(v: VehiculoConBateria): VehiculoFicha {
+export function vehiculoFicha(v: VehiculoConBateria): VehiculoFicha {
   const bateriaBaja = v.tipo === 'PATINETE' && v.bateria !== null && v.bateria < BATERIA_MINIMA;
   return {
     id: v.id,
