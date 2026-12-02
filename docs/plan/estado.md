@@ -2,7 +2,7 @@
 
 Fichero de estado de /ciclo. Una fila por épica y una por historia.
 Cada fila la modifica solo su dueño (o la pieza indicada en docs/sistema-agentes.md).
-Estados de épica: descargada → borrador → publicada → cerrada
+Estados de épica: descargada → publicada → cerrada (borrador ya no es una parada: ADR-010)
 Estados de historia: aprobada → spec → spec-aprobada → implementada → verificada → revisada → fusionada (o bloqueada)
 
 ## Épicas
@@ -20,7 +20,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño |
 |----------|-------|-------|--------|------|----------------|-------|
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
-| US-2 | #10 | E1 | fusionada | us-2-ver-la-ficha-de-una | — | — |
+| US-2 | #10 | E1 | spec | fix/us-2-no-encontrado | puerta 2: revisar spec (reabierta por ADR-009) | — |
 | US-3 | #11 | E1 | spec | us-3-buscar-vehiculos-con-filtros-combinables | puerta 2: revisar spec (reabierta por ADR-009) | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |

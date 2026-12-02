@@ -11,8 +11,11 @@ Formato: `[ID] etiquetas | resumen en una línea | ruta`. Las ADR están en `doc
 [ADR-006] modelos,coste | Haiku mecánico, Sonnet por defecto, Opus solo auditoría de seguridad | docs/decisiones.md
 [ADR-007] reloj,dominio | `now: Date` como parámetro en `domain/` | docs/decisiones.md
 [ADR-008] historias,requisitos | Una historia por acción de usuario; cada regla Rn es criterio | docs/decisiones.md
+[ADR-009] errores,api | 422 PETICION_INVALIDA y 404 NO_ENCONTRADO cuando la épica no define código | docs/decisiones.md
+[ADR-010] puertas,proceso | Sin puerta 1: publicar directo, /spec refina criterios (máx. 2 vueltas), quedan puertas 2 y 3 | docs/decisiones.md
 [LEC-001] coste,haiku,analista | Haiku cubre R1–R7 y los ejemplos de E1 a la primera (22 criterios); E2 superada (LEC-003), reevaluar con E3 | .claude/memory/lecciones.md
 [LEC-002] scripts,idempotencia,gh | gh --search tiene retraso y duplicó issues; publicar.mjs lee la lista real y filtra | .claude/memory/lecciones.md
 [LEC-003] coste,haiku,analista,E2 | Analista real con haiku cubre E2 a la primera (48 criterios, 58 k tokens); sin sonnet; queda E3 | .claude/memory/lecciones.md
+[LEC-004] coste,sonnet,haiku,analista,CR1 | Sonnet frente a haiku sobre CR1: 41 frente a 23 criterios y mejor contenido, peor formato; sonnet justificado para CR | .claude/memory/lecciones.md
 
 Reglas de dominio: skill `reglas-dominio` (`.claude/skills/reglas-dominio/SKILL.md`). Épicas: `docs/epicas/`.

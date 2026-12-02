@@ -26,6 +26,7 @@ Esta skill solo recoge lo que vale para todas las épicas. Las reglas concretas 
 ## Errores de negocio
 
 - Cuerpo siempre `{ "code": "...", "message": "..." }`, con el código literal de la épica. Los códigos son contrato: no se inventan ni se renombran.
+- **Códigos genéricos (ADR-009)**, solo cuando la épica no define uno para el caso: petición mal formada → `422 { "code": "PETICION_INVALIDA", ... }`; recurso inexistente → `404 { "code": "NO_ENCONTRADO", ... }`. Nunca respondas un error sin `code`.
 - **El HTTP se asigna por código**, no por categoría. La tabla completa está en ADR-004 de `docs/decisiones.md` (entrada en `.claude/memory/INDEX.md`). Ahí se consulta el estado de cada código; no lo deduzcas de esta skill.
 - El estado de cada código está **pendiente de confirmar con un coach**. Hasta entonces, tanto los tests como la implementación lo tratan como provisional y no lo dan por contrato.
 - Los tests comprueban siempre el `code`. El estado HTTP se lee del mapa de código, no de un número escrito a mano.

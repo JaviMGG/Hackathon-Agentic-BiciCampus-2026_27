@@ -77,7 +77,7 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 | `TRANSICION_INVALIDA` | E4 R9 | Choca con el estado de la incidencia | 409 |
 | `ROL_NO_AUTORIZADO` | E4 R8, panel | Permiso según rol. Alternativa: 403 | 409 |
 
-Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (p. ej. `GET /estaciones/ST-09`, E1) y `500 INTERNAL_ERROR`.
+Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (p. ej. `GET /estaciones/ST-09`, E1) y `500 INTERNAL_ERROR`. Sus `code` genéricos (`NO_ENCONTRADO`, `PETICION_INVALIDA`) los fija ADR-009.
 
 - **Consecuencias:** todas las rutas usan el mismo formato, así que el frontend trata los errores de forma uniforme. El frontend debe decidir según `code`, no según el estado HTTP, para que un cambio de estado no le rompa nada.
 - **Límites:** nada de stack traces en la respuesta. Los estados "Alternativa" (403) están fuera de la convención 409/422 y necesitan la decisión del coach.
@@ -139,5 +139,31 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
   - Ids `US-n` globales y estables entre épicas. Cabecera de cada historia: `## [US-n] Título`.
 - **Consecuencias:** la skill `gherkin` y el agente `analista` aplican esta regla; `scripts/publicar.js` separa las historias por esa cabecera.
 - **Límites:** un cambio de requisitos modifica historias existentes (mismo `US-n`) o añade nuevas; no renumera.
+
+---
+
+## ADR-009 · Códigos de error genéricos (petición inválida y no encontrado)
+
+- **Estado:** Aceptada
+- **Contexto:** ADR-004 exige siempre `{ code, message }` y que los `code` salgan de las épicas. Pero ninguna épica define un código para una petición mal formada (falla la validación de zod) ni para un recurso que no existe. El revisor rechazó US-3 por un 422 sin `code` (`docs/qa/us-3.md`), y US-2 ya devuelve un 404 sin `code`. Sin una decisión común, cada historia de E2–E4 tendría el mismo problema.
+- **Decisión:**
+  - Petición mal formada (validación de entrada) → **422** `{ "code": "PETICION_INVALIDA", "message": "..." }`.
+  - Recurso que no existe → **404** `{ "code": "NO_ENCONTRADO", "message": "..." }`.
+  - Son los únicos códigos que no salen de una épica. Los códigos de negocio siguen siendo los de la tabla de ADR-004: si una épica define un código para el caso, manda el de la épica (p. ej. `DESCRIPCION_INVALIDA` en E4 R1).
+- **Consecuencias:** US-3 vuelve a la puerta 2 con un test que fija `PETICION_INVALIDA`. US-2 se corrige con un change de OpenSpec propio (`us-2-no-encontrado`), no parcheando el código. La skill `reglas-dominio` los incluye para que `/implementar` los use desde la primera vuelta.
+- **Límites:** no se crean más códigos genéricos sin un ADR nuevo.
+
+---
+
+## ADR-010 · Se elimina la puerta 1 (aprobar historias)
+
+- **Estado:** Aceptada
+- **Contexto:** en la revisión con stakeholders del 02-dic (18:45) nos dijeron que aprobar las historias antes de publicarlas es innecesario si se refinan dentro de la spec con un bucle. En la práctica, la puerta 1 era el principal atasco: E3, E4 y CR2 esperaban a que una persona cambiara una línea, mientras las puertas 2 y 3 ya revisan lo importante.
+- **Decisión:**
+  - El agente `analista` genera las historias y `scripts/publicar.mjs` las publica directamente, sin exigir `ESTADO: APROBADO`.
+  - La skill `/spec` refina los criterios del issue frente a la épica (y al CR que la modifique) antes de escribir la spec: como máximo 2 vueltas; si sigue sin estar claro, para y avisa.
+  - En la **puerta 2** la persona revisa la spec **y** los criterios refinados. La **puerta 3** (fusionar el PR) no cambia.
+- **Consecuencias:** quedan 2 puertas humanas; ningún agente se aprueba a sí mismo (ADR-005). Se mantienen los nombres "puerta 2" y "puerta 3" para no romper el historial de `estado.md` ni de los commits.
+- **Límites:** la puerta 2 la aprueba una persona distinta de quien lanzó el ciclo.
 
 Índice de memoria: `.claude/memory/INDEX.md`. La numeración de la propuesta (reloj = ADR-002, 409/422 = ADR-003) no se usa aquí: en este documento la hora es ADR-007 y los errores son ADR-004.

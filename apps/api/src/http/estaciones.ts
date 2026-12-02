@@ -17,8 +17,8 @@ export function estacionesRouter(db: Db): Router {
     const id = IdEstacion.safeParse(req.params.id);
     const ficha = id.success ? obtenerFicha(db, id.data) : null;
     if (!ficha) {
-      // La épica solo fija el 404 (E1 R1, ejemplo «Inactiva»); no define un código de error.
-      res.status(404).json({ message: 'Estación no encontrada' });
+      // 404 para recurso inexistente o inactivo (E1 R1, ejemplo «Inactiva»). Código genérico de ADR-009.
+      res.status(404).json({ code: 'NO_ENCONTRADO', message: 'Estación no encontrada' });
       return;
     }
     res.status(200).json(ficha);
