@@ -18,8 +18,8 @@ export function vehiculosRouter(db: Db): Router {
   router.get('/vehiculos', (req, res) => {
     const consulta = Consulta.safeParse(req.query);
     if (!consulta.success) {
-      // 422 = petición inválida. La épica no asigna código de error a este caso (ver proposal.md).
-      res.status(422).json({ message: 'Parámetros de búsqueda no válidos' });
+      // 422 = petición inválida. Código genérico de ADR-009 (la épica no define uno para este caso).
+      res.status(422).json({ code: 'PETICION_INVALIDA', message: 'Parámetros de búsqueda no válidos' });
       return;
     }
     res.status(200).json(listarVehiculos(db, consulta.data));
