@@ -1,66 +1,57 @@
 # Auditoría de seguridad — Épica E1
 
-VEREDICTO: RECHAZADO
-Épica: E1 (US-1, US-2, US-3) · npm audit: 0 vulnerabilidades (info 0, low 0, moderate 0, high 0, critical 0; 76 dependencias de producción, 202 de desarrollo)
+VEREDICTO: APROBADO
+Épica: E1 (US-1, US-2, US-3) · npm audit: 0 vulnerabilidades (76 dependencias de producción, 202 de desarrollo)
 
-## Hallazgos
+## Historial
 
-1. **[alto]** `apps/api/src/app.ts:15` · ADR-004 (afecta a todos los endpoints de E1: R1–R7).
-   La app no tiene middleware de errores. Cualquier excepción cae en el manejador por defecto de
-   Express 5 (`finalhandler`), que toma `process.env.NODE_ENV || 'development'`
-   (`node_modules/finalhandler/index.js:73`) y, si no es `production`, responde con `err.stack` en HTML
-   (`:160-162`). Ni `apps/api/src/server.ts` ni los scripts `dev`/`start` de `apps/api/package.json:7,9`
-   fijan `NODE_ENV`.
-   Explotable sin autenticación: un `GET /api/vehiculos` o `GET /api/estaciones` con
-   `Content-Type: application/json` y cuerpo mal formado hace fallar `express.json()`; la respuesta es un
-   400 en HTML con la traza completa y las rutas absolutas del servidor. Un error de SQLite en
-   `application/estaciones.ts` o `vehiculos.ts` (base bloqueada o corrupta) devuelve un 500 con la misma
-   traza y el mensaje de SQL.
-   **Esperado:** `createApp()` registra al final un manejador de errores de 4 argumentos que escribe el
-   detalle en el log del servidor y responde siempre JSON `{ code, message }` sin stack, SQL ni rutas:
-   500 `INTERNAL_ERROR` para lo imprevisto y 422 `PETICION_INVALIDA` (ADR-009) para cuerpo JSON mal
-   formado, con cualquier valor de `NODE_ENV`.
+- **1.ª vuelta: RECHAZADO.** Cuatro hallazgos:
+  1. [alto] `app.ts` sin manejador global de errores: Express 5 devolvía la traza completa fuera de
+     `production` (JSON mal formado o error de SQLite). Incumplía ADR-004.
+  2. [bajo] El esquema de query de `GET /vehiculos` no decidía qué hacer con parámetros desconocidos.
+  3. [bajo] Cabecera `X-Powered-By: Express` activa.
+  4. [bajo] `listen(PORT)` en todas las interfaces.
+- **Correcciones** (rama `fix/e1-manejador-errores`, commits `9511042` y `848ffba`):
+  1. Manejador global: JSON mal formado -> 422 `PETICION_INVALIDA` (ADR-009); error imprevisto ->
+     500 `INTERNAL_ERROR` sin detalles, con el detalle en el log (ADR-004). Tests `[SEG-E1]` en `app.test.ts`.
+  2. Decisión documentada: se ignoran los parámetros desconocidos (`strip`).
+  3. `app.disable('x-powered-by')`, con test.
+  4. `HOST` por defecto `127.0.0.1`; el proxy de Vite apunta a `127.0.0.1:3001`.
+- **2.ª vuelta: APROBADO.**
 
-2. **[bajo]** `apps/api/src/http/vehiculos.ts:7` · E1 R5.
-   El esquema `Consulta` usa `z.object` sin `.strict()`: los parámetros de query desconocidos se
-   descartan en silencio. Sin impacto demostrable (`.strip()` impide que lleguen al dominio).
-   **Esperado:** decidir entre `.strict()` (422 `PETICION_INVALIDA`) y `strip`, y documentar la decisión.
+## Hallazgos (2.ª vuelta)
 
-3. **[bajo]** `apps/api/src/app.ts:13`.
-   No se desactiva la cabecera `X-Powered-By: Express`.
-   **Esperado:** `app.disable('x-powered-by')`.
-
-4. **[bajo]** `apps/api/src/server.ts:14`.
-   `listen(PORT)` no indica host: la API escucha en todas las interfaces aunque solo se use en local
-   a través del proxy de Vite.
-   **Esperado:** enlazar a `127.0.0.1` salvo necesidad documentada.
+1. **[bajo]** `apps/api/src/app.ts:40` — el manejador solo distingue `entity.parse.failed`. Otros errores
+   de `express.json()` que ya traen su estado (`entity.too.large` 413, `encoding.unsupported` 415,
+   `charset.unsupported` 415) acaban en 500 `INTERNAL_ERROR` y se registran en el log como fallo del
+   servidor. No filtran nada, pero el código de estado engaña al cliente y ensucia el log.
+   **Esperado:** si `err.status` es un 4xx de body-parser, devolver ese estado (o 422 `PETICION_INVALIDA`)
+   con `{ code, message }`; reservar 500 y `console.error` para lo imprevisto.
+   *No bloquea la aprobación. Pendiente.*
 
 ## Revisado
 
-- **Validación zod:** `GET /api/estaciones/:id` valida `params.id` (`http/estaciones.ts:7,17`); formato
-  inválido da 404 `NO_ENCONTRADO` (ADR-009). `GET /api/vehiculos` valida toda la query
-  (`http/vehiculos.ts:7-13`): `tipo` y `estado` enums cerrados, `estacionId` con regex acotada,
-  `soloDisponibles` solo `true`/`false`, `bateriaMin` entero 0–100. Valor repetido o array falla con 422
-  `PETICION_INVALIDA`. `GET /api/estaciones` no recibe entrada. Sin `any` ni `as` sobre entrada del
-  cliente; los `as` de `application/*.ts` tipan filas de BD.
-- **SQL preparado:** todas las consultas de `application/estaciones.ts` y `vehiculos.ts` usan
-  `db.prepare`; la única con dato del cliente (`WHERE id = ?`, `estaciones.ts:33,39`) va parametrizada.
-  Los `db.exec` de `infra/db.ts:9,67` solo contienen SQL estático. El seed inserta con `?`.
-- **Secretos y .env:** ningún `.env*`, `*.pem`, `*.key`, `credentials*` ni `*.db` rastreado
-  (`git ls-files`). `apps/api/data/bicicampus.db` existe en local, fuera del control de versiones.
-  Sin patrones de token (`sk-`, `ghp_`, `AKIA`) ni literales `password|secret|token`.
-- **npm audit:** ejecutado en la raíz, limpio.
-- **Errores sin detalles internos:** en las rutas de E1 no aparecen `stack`, `err.message` ni
-  `res.json(err)`; los cuerpos de error son literales `{ code, message }`. El fallo es la falta de
-  manejador global (hallazgo 1).
-- **Permisos de `.claude/`:** `git diff main` y `git diff HEAD` sobre `.claude/settings.json`,
-  `.claude/hooks/` y `.github/workflows/` sin cambios. `settings.json` tiene `permissions.deny` que
-  cubre Edit sobre settings, hooks, workflows y `.git`. `revisor` y `auditor-seguridad` tienen Bash
-  restringido (`git diff *`, `npm audit *`) y sin Edit ni Write. `analista` tiene `Write`, justificado
-  en `docs/sistema-agentes.md:40`. Ningún agente tiene `Bash` sin restringir ni `NotebookEdit`.
-- **Frontend:** `apps/web/src/App.tsx` es una shell estática, sin llamadas a la API ni entrada de
-  usuario.
+- **Hallazgos de la 1.ª vuelta:** H1 corregido (`app.ts:28` registra el manejador tras las rutas; mensaje
+  fijo, sin traza, SQL ni rutas; no depende de `NODE_ENV`; si ya se enviaron cabeceras, `next(err)`),
+  cubierto por `app.test.ts:16` y `:28`. H2 resuelto con decisión documentada
+  (`http/vehiculos.ts:7-8`). H3 corregido (`app.ts:14`, test `app.test.ts:42`). H4 corregido
+  (`server.ts:9,16`; `vite.config.ts` coherente).
+- **Validación zod:** sin cambios. Enums cerrados, `estacionId` con regex acotada, `bateriaMin` entero
+  0–100; fallo -> 422 `PETICION_INVALIDA`. `estaciones.ts:7` valida el id y responde 404
+  `NO_ENCONTRADO` (ADR-009). Sin `any` ni `as` sobre entrada del cliente.
+- **SQL preparado:** todo con `db.prepare`; el único dato del cliente va con `?`
+  (`estaciones.ts:33,39`). Los `db.exec` de `infra/db.ts:9,67` son SQL estático. El diff no toca SQL.
+- **Secretos y .env:** ningún `.env*`, `*.pem`, `*.key`, `credentials*` ni `*.db` rastreado; sin patrones
+  `sk-`, `ghp_`, `AKIA` ni literales `password|secret|token`.
+- **npm audit:** limpio.
+- **Errores sin detalles internos:** sin `.stack`, `err.message`, `e.message` ni `res.json(err)` en
+  `apps/`. Las rutas inexistentes siguen en el 404 por defecto de Express («Cannot GET …»), sin traza.
+- **Permisos de `.claude/`:** `settings.json`, `hooks/` y `.github/workflows/` sin cambios;
+  `permissions.deny` presente (`settings.json:148`). `revisor` y `auditor-seguridad` con Bash restringido
+  y sin Edit ni Write; `analista` con `Write` justificado en `docs/sistema-agentes.md`.
+- **Alcance del diff** (`origin/main..HEAD`): `app.ts`, `app.test.ts`, `http/vehiculos.ts`, `server.ts`,
+  `vite.config.ts` y este informe. Sin riesgos nuevos.
 
 ## No verificable
 
-- El hallazgo 1 se deduce del código de `finalhandler`; no se arrancó la API para reproducirlo.
+- El auditor no ejecutó los tests `[SEG-E1]` (fuera de su papel); verificó el manejador leyendo el código.
