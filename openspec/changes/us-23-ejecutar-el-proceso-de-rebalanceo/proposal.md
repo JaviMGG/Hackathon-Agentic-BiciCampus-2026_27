@@ -26,5 +26,5 @@ Cálculo de qué tareas se crean y con qué cantidad y prioridad (W2–W4, W6: U
 ## Preguntas abiertas
 
 - La épica no define la respuesta fuera de horario: se devuelve 200 `{ ejecutado: false, creadas: 0, canceladas: 0 }`, sin código de error (W1 no lo asigna). Fijado en la spec delta y en los tests CA2 y CA4.
-- La épica no dice cómo se inyecta el reloj en HTTP: `createApp({ db, now })` con `now: () => Date` (ADR-007).
+- La épica no dice cómo se inyecta el reloj en HTTP: `createApp({ db, ahora })` con `ahora: () => Date` (ADR-007).
 - La épica no dice si fuera de horario también se cancelan tareas: no se hace nada (el proceso no se ejecuta).

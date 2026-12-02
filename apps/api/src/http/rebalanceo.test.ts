@@ -39,7 +39,7 @@ const reponerSt07 = (estados: string[] = ['PENDIENTE', 'ASIGNADA']) =>
   tareas("tipo = 'REPONER' AND estacion_id = 'ST-07'").filter((t) => estados.includes(t.estado));
 
 async function ejecutar() {
-  const res = await request(createApp({ db, now: () => reloj })).post('/api/rebalanceo');
+  const res = await request(createApp({ db, ahora: () => reloj })).post('/api/rebalanceo');
   expect(res.status).toBe(200);
   return res.body;
 }

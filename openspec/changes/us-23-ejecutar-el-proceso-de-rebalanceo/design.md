@@ -9,7 +9,7 @@ Primera historia de CR2. Capas http → application → domain → infra (ADR-00
 - **Cancelación (W10)**: una `PENDIENTE` cuya condición ya no se cumple pasa a `CANCELADA`; `ASIGNADA` intacta.
 - **Tabla `tarea`** (creada en `infra/db.ts`): `id, tipo, estacion_id, vehiculo_id, cantidad, prioridad, estado, asignada_a, creada_en, hecha_en`; columnas en snake_case según el diccionario de CR2. Los tests la consultan directamente porque la cola es US-26.
 - **`http/rebalanceo.ts`**: `POST /rebalanceo` sin cuerpo; responde 200 `{ ejecutado, creadas, canceladas }`.
-- **Reloj**: `createApp({ db, now })`, con `now` por defecto `() => new Date()` solo en `server.ts`.
+- **Reloj**: `createApp({ db, ahora })`, con `ahora` por defecto `() => new Date()` solo en `server.ts`.
 
 ## Riesgos
 
