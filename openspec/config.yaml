@@ -1,32 +1,21 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: 
+  Escribe todos los artefactos en español.
+  Las épicas de docs/epicas/ son el contrato: no se reinterpretan ni se amplían. Si algo no está claro, se marca como pregunta abierta.
+  Cada historia es [US-n] y cubre reglas con id de épica (p. ej. E2.R5). Trazabilidad: épica → historia → criterio → spec → test → commit.
+  Importes en céntimos enteros. Hora inyectada (now: Date), zona Europe/Madrid.
+  Errores {code, message} con el código literal de la épica. 422 = petición inválida; 409 = choca con el estado actual.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
-
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+rules:
+  proposal:
+    - Cita la historia [US-n] y el issue de GitHub
+    - Indica qué queda fuera del alcance
+  specs:
+    - Un requisito por regla de la épica, con su id en el título (p. ej. "E2.R5 Batería mínima")
+    - Un escenario por criterio de aceptación, con el mismo texto Gherkin del issue
+  design:
+    - Breve, máximo una página; capas http → application → domain → infra
+  tasks:
+    - Cada tarea referencia [US-n]
+    - La primera tarea son los tests en rojo, uno por criterio
