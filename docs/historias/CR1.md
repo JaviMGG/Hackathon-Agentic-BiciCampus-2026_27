@@ -183,6 +183,43 @@ Escenario: CA15 (CR1.C2, E2.R10) Devolver con estacionId sigue funcionando tras 
 
 ---
 
+Modifica: US-12
+
+## [US-12] Cobrar el importe al devolver un vehículo
+
+Parte de la épica E3 · fichero: docs/epicas/E3.md · Cambio: CR1 (recargo de la devolución libre, CR1 C5)
+
+**Historia.** Como **USUARIO** quiero **saber cuánto me cobran al devolver, incluido el recargo de la devolución libre** para **entender el importe de mi viaje**.
+
+**Criterios de aceptación** (se añaden a CA1–CA12, que se mantienen)
+```gherkin
+Escenario: CA14 (CR1.C5) Devolución libre sin bono añade 1,00 € de recargo
+  Dado el reloj en martes 1-dic-2026, 09:50 y un préstamo del patinete P-017 de 10 min (2,00 €), sin bono, que se devuelve en la zona libre Z-01
+  Cuando se calcula el cobro
+  Entonces importeCent = 200, recargoCent = 100 y totalCent = 300
+
+Escenario: CA15 (CR1.C5) El recargo de devolución libre no se descuenta con el bono
+  Dado u2 con BONO_PLUS vigente y un préstamo de patinete de 10 min que se devuelve en la zona libre Z-03
+  Cuando se calcula el cobro
+  Entonces importeCent = 100 (50 % de 200), recargoCent = 100 y totalCent = 200
+
+Escenario: CA16 (CR1.C5, E3.R3) El recargo se cobra aunque el tope diario esté alcanzado
+  Dado u1 ya pagó 6,00 € hoy y un préstamo de patinete de 10 min que se devuelve en la zona libre Z-01
+  Cuando se calcula el cobro
+  Entonces importeCent = 0, recargoCent = 100 y totalCent = 100
+
+Escenario: CA17 (CR1.C5, E3.R3) El recargo no cuenta para el tope diario
+  Dado u1 ya pagó 5,00 € hoy y un préstamo de patinete de 10 min que se devuelve en la zona libre Z-01
+  Cuando se calcula el cobro
+  Entonces importeCent = 100 (lo que falta para 6,00 €), recargoCent = 100 y totalCent = 200
+```
+
+**Reglas de la épica que cubre:** CR1 C5 (sobre E3 R2 y E3 R3)
+
+**Estimación:** S
+
+---
+
 ## [US-10] Crear zonas de devolución libre
 
 Parte de la épica CR1 · fichero: docs/epicas/CR1.md
@@ -261,7 +298,7 @@ Escenario: CA5 (CR1.C7, E2.R8) Recoger en una estación inactiva se rechaza
 | CR1 C2 | US-9, US-7 | US-9 CA1, CA3, CA4, CA5 · US-7 CA15 |
 | CR1 C3 | US-9 | CA2, CA4 |
 | CR1 C4 | US-9, US-1, US-3, US-4, US-6 | US-9 CA1 · US-1 CA9 · US-3 CA11 · US-4 CA13 · US-6 CA11 |
-| CR1 C5 | US-9 | CA1, CA6, CA7 |
+| CR1 C5 | US-9, US-12 | US-9 CA1, CA6, CA7 · US-12 CA14, CA15, CA16, CA17 |
 | CR1 C6 | US-9 | CA8, CA9 |
 | CR1 C7 | US-11 | CA1, CA2, CA3, CA4, CA5 |
 | CR1 C8 | US-3 | CA10, CA11 |
