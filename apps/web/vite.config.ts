@@ -8,7 +8,7 @@ export default defineConfig({
     port: 5173,
     proxy: {
       // Todo lo que empiece por /api va a la API de Express (puerto 3001)
-      '/api': 'http://localhost:3001',
+      '/api': 'http://127.0.0.1:3001',
     },
   },
   test: {
