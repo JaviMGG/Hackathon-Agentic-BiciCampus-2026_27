@@ -4,15 +4,10 @@ import { consultarColaTareas } from '../application/tareas.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
-// Sin autenticación real (E0): quien consulta llega en la query como usuarioId.
+// Sin autenticación real (E0): quien consulta llega en la query como usuarioId, validado con zod (design).
 const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
 
 const ConsultaCola = z.object({ usuarioId: Id });
-
-const MENSAJES_COLA = {
-  ROL_NO_AUTORIZADO: 'Solo el operario puede ver la cola de tareas',
-  PETICION_INVALIDA: 'Falta un usuario válido',
-} as const;
 
 export function tareasRouter(db: Db): Router {
   const router = Router();
@@ -21,15 +16,10 @@ export function tareasRouter(db: Db): Router {
   router.get('/tareas', (req, res) => {
     const consulta = ConsultaCola.safeParse(req.query);
     if (!consulta.success) {
-      enviarError(res, 'PETICION_INVALIDA', MENSAJES_COLA.PETICION_INVALIDA);
+      enviarError(res, 'PETICION_INVALIDA', 'Falta un usuario válido');
       return;
     }
-    const resultado = consultarColaTareas(db, consulta.data.usuarioId);
-    if (!resultado.ok) {
-      enviarError(res, resultado.code, MENSAJES_COLA[resultado.code]);
-      return;
-    }
-    res.status(200).json(resultado.tareas);
+    res.status(200).json(consultarColaTareas(db));
   });
 
   return router;

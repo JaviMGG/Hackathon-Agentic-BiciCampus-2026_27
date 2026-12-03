@@ -1,6 +1,6 @@
 {
   "historia": "US-26",
-  "generadoEn": "2026-12-03T12:44:21.455Z",
+  "generadoEn": "2026-12-03T12:47:14.354Z",
   "fuenteCriterios": "docs\\historias\\CR2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -53,7 +53,7 @@
       },
       {
         "fichero": "apps/api/src/http/bloqueo.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/bonos.test.ts",
@@ -167,7 +167,6 @@
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\recogida.ts",
-        "apps\\api\\src\\application\\tareas.ts",
         "apps\\api\\src\\application\\zonas.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
       ]
@@ -178,7 +177,6 @@
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\recogida.ts",
-        "apps\\api\\src\\application\\tareas.ts",
         "apps\\api\\src\\application\\zonas.ts"
       ]
     },
