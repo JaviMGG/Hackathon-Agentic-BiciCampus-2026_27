@@ -278,7 +278,7 @@ const diapositivas = [
   {
     tag: 'E · Eficiencia · F · Producto',
     html: `
-      <h2>Cifras <small>(todas salen de <code>docs/evidencias/generados/cifras.md</code>)</small></h2>
+      <h2>Cifras</h2>
       <div class="kpis">
         <div class="kpi"><div class="big">${esc(cifra('historias fusionadas'))}/${esc(cifra('historias'))}</div><p>historias fusionadas</p></div>
         <div class="kpi"><div class="big">${esc(cifra('tests con [US-n]'))}</div><p>tests con <code>[US-n]</code></p></div>
