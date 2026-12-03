@@ -12,6 +12,14 @@ const IdTarea = z.string().regex(/^[A-Za-z0-9-]{1,64}$/);
 const ConsultaCola = z.object({ usuarioId: Id });
 const CuerpoTomar = z.object({ usuarioId: Id });
 
+const MENSAJES_COLA = {
+  ROL_NO_AUTORIZADO: 'Solo el operario puede consultar la cola de tareas',
+  PETICION_INVALIDA: 'Falta un usuario válido',
+} as const;
+
+// Tope de vehículos por tarea completada (auditoría E4 #4): cada id cuesta una lectura antes de validar.
+const MAX_VEHICULOS_TAREA = 16;
+
 const MENSAJES_TOMAR = {
   ROL_NO_AUTORIZADO: 'Solo el operario puede tomar tareas',
   CUPO_OPERARIO: 'Ya tienes 3 tareas asignadas',
@@ -28,6 +36,7 @@ const CuerpoCompletar = z.object({
   destinoId: Id.optional(),
   vehiculoIds: z
     .array(Id)
+    .max(MAX_VEHICULOS_TAREA)
     .refine((ids) => new Set(ids).size === ids.length)
     .optional(),
   estacionId: Id.optional(),
@@ -40,20 +49,27 @@ const MENSAJES_COMPLETAR = {
   ESTACION_NO_OPERATIVA: 'La estación de destino no existe o no está activa',
   ESTACION_LLENA: 'La estación de destino no tiene docks libres para todos los vehículos',
   NO_ENCONTRADO: 'No tienes ninguna tarea asignada con ese id, o su vehículo no existe',
-  PETICION_INVALIDA: 'Faltan un usuario válido, la estación que pide el tipo de tarea o una lista de vehículos sin repetir',
+  PETICION_INVALIDA:
+    'Faltan un usuario válido, la estación que pide el tipo de tarea o una lista de hasta 16 vehículos sin repetir',
 } as const;
 
 export function tareasRouter(db: Db): Router {
   const router = Router();
 
   // US-26: GET /api/tareas?usuarioId=… → 200 [tarea] abiertas, por prioridad y antigüedad (CR2 W6).
+  // Solo para el OPERARIO (ADR-014).
   router.get('/tareas', (req, res) => {
     const consulta = ConsultaCola.safeParse(req.query);
     if (!consulta.success) {
-      enviarError(res, 'PETICION_INVALIDA', 'Falta un usuario válido');
+      enviarError(res, 'PETICION_INVALIDA', MENSAJES_COLA.PETICION_INVALIDA);
       return;
     }
-    res.status(200).json(consultarColaTareas(db));
+    const resultado = consultarColaTareas(db, consulta.data.usuarioId);
+    if (!resultado.ok) {
+      enviarError(res, resultado.code, MENSAJES_COLA[resultado.code]);
+      return;
+    }
+    res.status(200).json(resultado.tareas);
   });
 
   // US-27: POST /api/tareas/:id/tomar { usuarioId } → 200 { tarea } ASIGNADA al operario (CR2 W7).

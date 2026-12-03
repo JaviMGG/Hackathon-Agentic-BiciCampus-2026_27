@@ -14,6 +14,7 @@ import {
   tomarTarea,
   validarMovimiento,
   type ErrorMovimiento,
+  puedeVerColaTareas,
   type ErrorToma,
   type TareaOperario,
 } from '../domain/tareas.js';
@@ -49,16 +50,25 @@ function aTarea(f: FilaTarea): TareaOperario {
   };
 }
 
+export type ResultadoColaTareas =
+  | { ok: true; tareas: TareaOperario[] }
+  | { ok: false; code: 'PETICION_INVALIDA' | 'ROL_NO_AUTORIZADO' };
+
 /**
  * US-26: la cola de tareas abiertas, ordenada por prioridad y antigüedad (CR2 W6).
- * La épica no define quién puede consultarla ni con qué error (CR2.md, notas): no se filtra por rol.
+ * CR2 no define quién puede consultarla; ADR-014 (tras la auditoría de seguridad de E4): usuario inexistente → 422
+ * PETICION_INVALIDA (ADR-009) y rol distinto de OPERARIO → 409 ROL_NO_AUTORIZADO, como E4 R8.
  */
-export function consultarColaTareas(db: Db): TareaOperario[] {
+export function consultarColaTareas(db: Db, usuarioId: string): ResultadoColaTareas {
+  const usuario = db.prepare('SELECT rol FROM usuario WHERE id = ?').get(usuarioId) as { rol: Rol } | undefined;
+  if (!usuario) return { ok: false, code: 'PETICION_INVALIDA' };
+  if (!puedeVerColaTareas(usuario.rol)) return { ok: false, code: 'ROL_NO_AUTORIZADO' };
+
   const huecos = ESTADOS_EN_COLA.map(() => '?').join(', ');
   const filas = db
     .prepare(`SELECT ${COLUMNAS_TAREA} FROM tarea WHERE estado IN (${huecos})`)
     .all(...ESTADOS_EN_COLA) as FilaTarea[];
-  return ordenarCola(filas.map(aTarea));
+  return { ok: true, tareas: ordenarCola(filas.map(aTarea)) };
 }
 
 export type ResultadoTomarTarea = { ok: true; tarea: TareaOperario } | { ok: false; code: ErrorToma | 'PETICION_INVALIDA' };

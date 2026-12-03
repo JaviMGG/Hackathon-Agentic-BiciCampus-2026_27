@@ -40,6 +40,11 @@ export function puedeTomarTareas(rol: Rol): boolean {
   return rol === 'OPERARIO';
 }
 
+/** ADR-014: solo el OPERARIO consulta la cola de tareas (mismo criterio que la cola de incidencias, E4 R8). */
+export function puedeVerColaTareas(rol: Rol): boolean {
+  return rol === 'OPERARIO';
+}
+
 export type ErrorToma = 'ROL_NO_AUTORIZADO' | 'NO_ENCONTRADO' | 'CUPO_OPERARIO';
 
 export type ResultadoToma = { ok: true; tarea: TareaOperario } | { ok: false; code: ErrorToma };
