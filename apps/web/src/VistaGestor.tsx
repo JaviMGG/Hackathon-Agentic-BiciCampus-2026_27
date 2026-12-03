@@ -18,6 +18,7 @@ export function VistaGestor({ usuario }: { usuario: UsuarioDemo }) {
         <EstadoCarga carga={panel} />
         {p && (
           <>
+            <div className="tablero-flota">
             <dl className="kpis">
               <div className="kpi kpi-disponibilidad">
                 <dt>Disponibilidad</dt>
@@ -38,6 +39,9 @@ export function VistaGestor({ usuario }: { usuario: UsuarioDemo }) {
                   ))}
                 </div>
               </div>
+            </dl>
+            {/* Marcador: las cifras del día como el panel de vueltas del velódromo. */}
+            <dl className="marcador">
               <div className="kpi">
                 <dt>Viajes hoy</dt>
                 <dd>{p.viajesHoy}</dd>
@@ -67,9 +71,12 @@ export function VistaGestor({ usuario }: { usuario: UsuarioDemo }) {
               </div>
               <div className="kpi">
                 <dt>Tiempo medio de resolución</dt>
-                <dd>{p.tiempoMedioResolucionMin === null ? '—' : `${p.tiempoMedioResolucionMin} min`}</dd>
+                <dd className={p.tiempoMedioResolucionMin === null ? 'sin-dato' : undefined}>
+                  {p.tiempoMedioResolucionMin === null ? '—' : `${p.tiempoMedioResolucionMin} min`}
+                </dd>
               </div>
             </dl>
+            </div>
             <h3>Estaciones con más salidas (últimos 7 días)</h3>
             {p.topEstaciones.length === 0 ? (
               <p className="nota">No hay salidas en los últimos 7 días.</p>

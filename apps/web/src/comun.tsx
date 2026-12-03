@@ -2,7 +2,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { pista, type ErrorApi, type Estacion } from './api';
 import { etiqueta } from './formato';
-import { Icono, IconoBici, IconoDock, IconoPatinete } from './iconos';
+import { Icono, IconoBici, IconoDock, IconoPatinete, Imperdible } from './iconos';
 
 export function Seccion({
   id,
@@ -97,9 +97,21 @@ export function BotonActualizar({ onClick, que }: { onClick: () => void; que: st
   );
 }
 
-/** Dorsal de carrera: el código de un vehículo o de un préstamo. */
+/** Dorsal de carrera: el código de un vehículo o de un préstamo. El grande es de papel, con cuatro imperdibles. */
 export function Dorsal({ texto, grande, clase }: { texto: string; grande?: boolean; clase?: string }) {
-  return <span className={`dorsal ${grande ? 'dorsal-grande' : ''} ${clase ?? ''}`}>{texto}</span>;
+  if (!grande) return <span className={`dorsal ${clase ?? ''}`}>{texto}</span>;
+  return (
+    <span className={`dorsal dorsal-grande ${clase ?? ''}`}>
+      <Imperdible clase="imperdible imperdible-1" />
+      <Imperdible clase="imperdible imperdible-2" />
+      <Imperdible clase="imperdible imperdible-3" />
+      <Imperdible clase="imperdible imperdible-4" />
+      <span className="dorsal-marca" aria-hidden="true">
+        BiciCampus
+      </span>
+      <span className="dorsal-numero">{texto}</span>
+    </span>
+  );
 }
 
 export function DibujoVehiculo({ tipo, clase }: { tipo: string; clase?: string }) {
@@ -107,14 +119,32 @@ export function DibujoVehiculo({ tipo, clase }: { tipo: string; clase?: string }
 }
 
 /** Calle de docks de una estación: bicis, patinetes y docks libres, uno a uno. Ruedan hasta su sitio al aparecer. */
-export function CalleDocks({ bicis, patinetes, libres, nombre }: { bicis: number; patinetes: number; libres: number; nombre: string }) {
+export function CalleDocks({
+  bicis,
+  patinetes,
+  libres,
+  nombre,
+  escala,
+}: {
+  bicis: number;
+  patinetes: number;
+  libres: number;
+  nombre: string;
+  /** Plazas de la calle más larga: todas las calles comparten escala y se comparan a simple vista. */
+  escala?: number;
+}) {
   const plazas: Array<{ clave: string; tipo: 'bici' | 'patinete' | 'libre' }> = [
     ...Array.from({ length: bicis }, (_, i) => ({ clave: `b${i}`, tipo: 'bici' as const })),
     ...Array.from({ length: patinetes }, (_, i) => ({ clave: `p${i}`, tipo: 'patinete' as const })),
     ...Array.from({ length: libres }, (_, i) => ({ clave: `l${i}`, tipo: 'libre' as const })),
   ];
   return (
-    <div className="calle" role="img" aria-label={`${nombre}: ${bicis} bicis, ${patinetes} patinetes y ${libres} docks libres`}>
+    <div
+      className="calle"
+      role="img"
+      aria-label={`${nombre}: ${bicis} bicis, ${patinetes} patinetes y ${libres} docks libres`}
+      style={{ '--capacidad': Math.max(1, escala ?? 0, plazas.length) } as CSSProperties}
+    >
       {plazas.map((p, i) => (
         <span key={p.clave} className={`plaza plaza-${p.tipo}`} style={{ '--i': i } as CSSProperties}>
           {p.tipo === 'bici' && <IconoBici />}

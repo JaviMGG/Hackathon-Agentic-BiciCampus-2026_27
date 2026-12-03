@@ -10,7 +10,7 @@
 .cabecera-interior {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 18px 24px 16px;
+  padding: 14px 24px 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -31,7 +31,7 @@
 .cabecera h1 {
   margin: 0;
   color: #fff;
-  font-size: 2.6rem;
+  font-size: 2.4rem;
   font-weight: 900;
   font-stretch: 72%;
   letter-spacing: -0.01em;
@@ -58,10 +58,10 @@
 
 .velodromo {
   position: relative;
-  height: 44px;
+  height: 52px;
   overflow: hidden;
   /* Banda côte d'azur y, debajo, la madera de la pista. */
-  background: linear-gradient(var(--azul-cielo) 0 16px, var(--madera) 16px);
+  background: linear-gradient(var(--azul-cielo) 0 22px, var(--madera) 22px);
 }
 .velodromo-linea {
   position: absolute;
@@ -70,28 +70,29 @@
   height: 3px;
 }
 .velodromo-negra {
-  top: 16px;
+  top: 22px;
   background: var(--linea-negra);
 }
 .velodromo-roja {
-  top: 26px;
+  top: 37px;
   background: var(--linea-roja);
 }
 .velodromo-azul {
-  top: 37px;
+  top: 47px;
   background: var(--linea-azul);
 }
+/* La bici acaba su vuelta dentro del ancho del contenido, entre la marca y el selector. */
 .velodromo-ciclista {
   position: absolute;
-  right: max(24px, calc((100% - 1200px) / 2 + 24px));
-  top: 0;
-  width: 40px;
-  color: var(--linea-negra);
+  top: 1px;
+  left: min(calc(100% - 88px), calc(50% + 220px));
+  width: 56px;
 }
 .velodromo-ciclista svg {
   display: block;
-  width: 40px;
-  height: 28px;
+  width: 56px;
+  height: 39px;
+  color: var(--linea-negra);
 }
 
 /* ---------- Contenido y tableros por rol ---------- */
@@ -99,14 +100,14 @@
 .contenido {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 18px 24px 168px;
+  padding: 14px 24px 168px;
 }
 .rol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   color: var(--tinta-suave);
 }
 .rol strong {
@@ -180,8 +181,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  margin-bottom: 16px;
-  padding-bottom: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 13px;
   /* Las tres líneas de la pista bajo cada título. */
   background:
     linear-gradient(var(--linea-negra), var(--linea-negra)) left bottom 8px / 100% 2px no-repeat,
@@ -465,14 +466,15 @@ input[type='radio'] {
   --pin: #a3967b;
   display: inline-block;
   padding: 3px 13px 2px;
-  border: 1.5px solid var(--tinta);
-  border-radius: 5px;
+  border: 1px solid rgb(29 26 20 / 0.5);
+  border-radius: 3px;
   background:
-    radial-gradient(circle at 5px 5px, var(--pin) 1.4px, transparent 1.9px),
-    radial-gradient(circle at calc(100% - 5px) 5px, var(--pin) 1.4px, transparent 1.9px),
-    radial-gradient(circle at 5px calc(100% - 5px), var(--pin) 1.4px, transparent 1.9px),
-    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--pin) 1.4px, transparent 1.9px),
+    radial-gradient(circle at 5px 5px, var(--pin) 1.3px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--pin) 1.3px, transparent 1.8px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--pin) 1.3px, transparent 1.8px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--pin) 1.3px, transparent 1.8px),
     #fff;
+  box-shadow: 0 1px 2px rgb(29 26 20 / 0.12);
   color: var(--tinta);
   font-size: 1.05rem;
   font-weight: 800;
@@ -482,20 +484,61 @@ input[type='radio'] {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+/* Dorsal de papel del préstamo: fino, con sombra suave y cuatro imperdibles en las esquinas. */
 .dorsal-grande {
-  --pin: #8d8167;
-  padding: 7px 22px 5px;
-  border-width: 2px;
-  border-radius: 7px;
-  font-size: 2.3rem;
+  position: relative;
+  display: inline-grid;
+  justify-items: center;
+  min-width: 264px;
+  padding: 14px 30px 12px;
+  border: 1px solid rgb(29 26 20 / 0.22);
+  border-radius: 3px;
+  background: #fff;
+  box-shadow:
+    0 1px 1px rgb(29 26 20 / 0.08),
+    0 10px 22px -12px rgb(29 26 20 / 0.45);
+  transform: rotate(-1.2deg);
+}
+.dorsal-marca {
+  color: var(--azul);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.dorsal-numero {
+  font-size: 3.1rem;
+  font-weight: 900;
+  font-stretch: 68%;
   line-height: 1;
-  background:
-    radial-gradient(circle at 7px 7px, var(--pin) 2px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 7px) 7px, var(--pin) 2px, transparent 2.6px),
-    radial-gradient(circle at 7px calc(100% - 7px), var(--pin) 2px, transparent 2.6px),
-    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--pin) 2px, transparent 2.6px),
-    #fff;
-  box-shadow: 0 8px 18px -12px rgb(29 26 20 / 0.6);
+  letter-spacing: 0.02em;
+}
+.imperdible {
+  position: absolute;
+  width: 26px;
+  height: 10px;
+  color: #8a8f96;
+}
+.imperdible-1 {
+  top: 5px;
+  left: 4px;
+  transform: rotate(-24deg);
+}
+.imperdible-2 {
+  top: 5px;
+  right: 4px;
+  transform: rotate(24deg) scaleX(-1);
+}
+.imperdible-3 {
+  bottom: 5px;
+  left: 4px;
+  transform: rotate(24deg);
+}
+.imperdible-4 {
+  bottom: 5px;
+  right: 4px;
+  transform: rotate(-24deg) scaleX(-1);
 }
 
 /* ---------- Dibujos ---------- */
@@ -614,7 +657,7 @@ input[type='radio'] {
   height: 36px;
 }
 
-/* ---------- Estaciones: cada una es una calle de docks ---------- */
+/* ---------- Estaciones: un solo panel; cada estación es una calle separada por una línea de pista ---------- */
 
 .lista,
 .vehiculos {
@@ -624,97 +667,111 @@ input[type='radio'] {
   display: grid;
   gap: 12px;
 }
-.estacion {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'nombre boton'
-    'calle calle'
-    'cifras cifras'
-    'ficha ficha';
-  align-items: center;
-  gap: 10px 16px;
-  padding: 14px 18px 16px;
+.calles {
+  gap: 0;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--papel);
   box-shadow: var(--sombra);
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+}
+.estacion {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  grid-template-areas:
+    'nombre calle'
+    'boton cifras'
+    'ficha ficha';
+  align-items: center;
+  gap: 3px 18px;
+  padding: 7px 16px;
+  border-top: 1px solid var(--linea-negra);
+  transition: background-color 0.2s ease;
+}
+.calles > .estacion:first-child {
+  border-top: 0;
+  border-radius: var(--radio) var(--radio) 0 0;
+}
+.calles > .estacion:last-child {
+  border-radius: 0 0 var(--radio) var(--radio);
 }
 .estacion:hover {
-  border-color: rgb(11 95 165 / 0.45);
+  background: #fdf7ea;
 }
-.estacion-abierta {
-  border-color: var(--azul);
-  box-shadow:
-    0 0 0 1px var(--azul),
-    0 18px 36px -20px rgb(11 95 165 / 0.6);
+.estacion-abierta,
+.estacion-abierta:hover {
+  background: #f1f7fc;
 }
 .estacion-nombre {
   grid-area: nombre;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 4px 8px;
+  min-width: 0;
 }
 .estacion h3 {
-  font-size: 1.4rem;
-  font-stretch: 80%;
+  font-size: 1.18rem;
+  font-stretch: 76%;
+  line-height: 1.05;
 }
 .boton-desplegar {
   grid-area: boton;
-  align-self: start;
+  justify-self: start;
+  align-self: center;
+  min-height: 32px;
+  padding: 3px 10px 3px 12px;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
+/* La calle: una plaza por dock disponible o libre, en una sola fila; las plazas encogen para caber. */
 .calle {
   grid-area: calle;
-  display: flex;
-  flex-wrap: wrap;
-  row-gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(var(--capacidad, 16), minmax(0, 40px));
+  align-items: end;
 }
 .plaza {
   display: grid;
   place-items: end center;
-  width: 42px;
-  height: 32px;
+  height: 29px;
+  padding: 0 1px;
   border-bottom: 3px solid var(--tinta);
 }
-.plaza-bici svg {
-  width: 40px;
-  height: 28px;
+.plaza svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .plaza-patinete svg {
-  width: 31px;
-  height: 27px;
+  width: 80%;
 }
 .plaza-libre svg {
-  width: 19px;
-  height: 27px;
+  width: 48%;
 }
 
 .estacion .cifras {
   grid-area: cifras;
+  justify-self: end;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 2px 18px;
   margin: 0;
 }
 .estacion .cifras div {
   display: flex;
   flex-direction: row-reverse;
   align-items: baseline;
-  gap: 6px;
+  gap: 5px;
 }
 .cifras dt {
   color: var(--tinta-suave);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
 }
 .cifras dd {
   margin: 0;
-  font-size: 1.7rem;
+  font-size: 1.25rem;
   font-weight: 800;
   font-stretch: 72%;
   line-height: 1;
@@ -734,7 +791,8 @@ input[type='radio'] {
   grid-area: ficha;
   display: grid;
   gap: 4px;
-  padding-top: 12px;
+  margin-top: 6px;
+  padding-top: 10px;
   border-top: 1.5px dashed var(--borde);
 }
 
@@ -1041,31 +1099,30 @@ input[type='radio'] {
   margin-bottom: 0;
 }
 
-/* ---------- Gestor: panel de flota ---------- */
+/* ---------- Gestor: panel de flota (disponibilidad por unidades y marcador del día) ---------- */
 
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
+.tablero-flota {
   margin: 0 0 32px;
-}
-.kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px 18px;
+  overflow: hidden;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--papel);
   box-shadow: var(--sombra);
 }
+.kpis {
+  margin: 0;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+}
 .kpi dt {
-  color: var(--tinta-suave);
   font-weight: 700;
 }
 .kpi dd {
   margin: 0;
-  font-size: 2.6rem;
   font-weight: 850;
   font-stretch: 72%;
   line-height: 1;
@@ -1074,14 +1131,17 @@ input[type='radio'] {
 .kpi .detalle {
   display: block;
   margin-top: 8px;
-  color: var(--tinta-suave);
   font-size: 0.93rem;
   font-weight: 500;
   font-stretch: 100%;
   line-height: 1.35;
 }
 .kpi-disponibilidad {
-  grid-column: 1 / -1;
+  padding: 18px 20px 20px;
+}
+.kpi-disponibilidad dt,
+.kpi-disponibilidad .detalle {
+  color: var(--tinta-suave);
 }
 .kpi-disponibilidad dd {
   font-size: 3.4rem;
@@ -1103,6 +1163,33 @@ input[type='radio'] {
   border-color: var(--bici);
   background: var(--bici);
 }
+
+/* Marcador: tira oscura con las cifras separadas por reglas verticales, como el panel de vueltas. */
+.marcador {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  background: var(--tinta);
+  color: #fff;
+}
+.marcador .kpi + .kpi {
+  border-left: 1px solid rgb(255 255 255 / 0.22);
+}
+.marcador dt {
+  color: #e3d6bb;
+}
+.marcador dd {
+  font-size: 2.6rem;
+  color: #fff;
+}
+.marcador .detalle {
+  color: #e3d6bb;
+}
+.marcador dd.sin-dato {
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: 100%;
+}
 .reparto {
   display: flex;
   gap: 3px;
@@ -1112,10 +1199,10 @@ input[type='radio'] {
   border-radius: 4px;
 }
 .reparto-grave {
-  background: var(--linea-roja);
+  background: #ff5a5f;
 }
 .reparto-leve {
-  background: var(--aviso-barra);
+  background: #f2b632;
 }
 
 .seccion-panel h3 {
@@ -1293,28 +1380,22 @@ input[type='radio'] {
     padding: 16px 14px 18px;
   }
   .estacion {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      'nombre'
-      'calle'
-      'cifras'
-      'boton'
-      'ficha';
-    padding: 12px 12px 14px;
+      'nombre boton'
+      'calle calle'
+      'cifras cifras'
+      'ficha ficha';
+    padding: 10px 12px 12px;
   }
-  .boton-desplegar {
+  .estacion .cifras {
     justify-self: start;
   }
+  .calle {
+    grid-template-columns: repeat(var(--capacidad, 16), minmax(0, 32px));
+  }
   .plaza {
-    width: 32px;
-  }
-  .plaza-bici svg {
-    width: 31px;
-    height: 22px;
-  }
-  .plaza-patinete svg {
-    width: 25px;
-    height: 22px;
+    height: 26px;
   }
   .vehiculo {
     grid-template-columns: auto minmax(0, 1fr);
@@ -1323,16 +1404,29 @@ input[type='radio'] {
     grid-column: 1 / -1;
   }
   .dorsal-grande {
-    font-size: 2rem;
+    min-width: 230px;
   }
-  .kpis {
+  .dorsal-numero {
+    font-size: 2.6rem;
+  }
+  .marcador {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
   }
-  .kpi {
+  .marcador .kpi {
     padding: 14px;
+    border-top: 1px solid rgb(255 255 255 / 0.22);
   }
-  .kpi dd {
+  .marcador .kpi:nth-child(odd) {
+    border-left: 0;
+  }
+  .marcador .kpi:nth-child(-n + 2) {
+    border-top: 0;
+  }
+  .marcador .kpi:last-child {
+    grid-column: 1 / -1;
+    border-left: 0;
+  }
+  .marcador dd {
     font-size: 2.2rem;
   }
   .kpi-disponibilidad dd {
@@ -1389,7 +1483,7 @@ input[type='radio'] {
     animation-duration: 0.58s;
   }
   .en-ruta-vehiculo {
-    animation: traqueteo 0.5s ease-in-out infinite alternate;
+    animation: traqueteo 0.5s ease-in-out 6 alternate;
   }
 
   .ficha {
@@ -1399,7 +1493,7 @@ input[type='radio'] {
     animation: aviso-entra 0.32s var(--ease-salida) both;
   }
   .recorrido-actual:not(.tono-ok)::before {
-    animation: latido 1.8s ease-out infinite;
+    animation: latido 1.8s ease-out 3;
   }
   .bateria-pila > span {
     animation: llenar 0.7s var(--ease-salida) 0.1s both;
@@ -1453,7 +1547,7 @@ input[type='radio'] {
 }
 @keyframes girar-cabecera {
   from {
-    transform: rotate(-3600deg);
+    transform: rotate(-5000deg);
   }
 }
 @keyframes rodar-a-dock {

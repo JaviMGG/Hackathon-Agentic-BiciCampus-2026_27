@@ -255,17 +255,24 @@ function textoDevolucion(codigo: string, p: PrestamoDevuelto, estaciones: Estaci
 
 function Estaciones({ estaciones, acciones, version }: { estaciones: Carga<Estacion[]>; acciones: Acciones; version: number }) {
   const [abierta, setAbierta] = useState<string | null>(null);
+  const escala = Math.max(0, ...(estaciones.datos ?? []).map((e) => e.bicisDisponibles + e.patinetesDisponibles + e.docksLibres));
   return (
     <Seccion id="estaciones" titulo="Estaciones" extra={<BotonActualizar onClick={estaciones.recargar} que="estaciones" />}>
       <EstadoCarga carga={estaciones} />
-      <ul className="lista">
+      <ul className="lista calles">
         {estaciones.datos?.map((e, n) => (
           <li key={e.id} className={`estacion ${abierta === e.id ? 'estacion-abierta' : ''}`} style={{ '--e': n } as CSSProperties}>
             <div className="estacion-nombre">
               <h3>{e.nombre}</h3>
-              <Etiqueta valor={e.semaforo} />
+              {e.semaforo !== 'NORMAL' && <Etiqueta valor={e.semaforo} />}
             </div>
-            <CalleDocks bicis={e.bicisDisponibles} patinetes={e.patinetesDisponibles} libres={e.docksLibres} nombre={e.nombre} />
+            <CalleDocks
+              bicis={e.bicisDisponibles}
+              patinetes={e.patinetesDisponibles}
+              libres={e.docksLibres}
+              nombre={e.nombre}
+              escala={escala}
+            />
             <dl className="cifras">
               <div className="cifra-bici">
                 <dt>Bicis</dt>

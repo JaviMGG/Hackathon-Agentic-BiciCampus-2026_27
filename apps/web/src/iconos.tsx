@@ -49,6 +49,17 @@ export function IconoDock({ clase }: { clase?: string }) {
   );
 }
 
+/** Imperdible de dorsal: la cabeza, el cierre y la aguja. */
+export function Imperdible({ clase }: { clase?: string }) {
+  return (
+    <svg className={clase} viewBox="0 0 28 10" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 3h17.5a2 2 0 0 1 0 4H6" strokeWidth="1.4" />
+      <circle cx="4" cy="5" r="2.6" strokeWidth="1.4" />
+      <path d="M20 2.2h5.2v5.6H20z" fill="currentColor" strokeWidth="1" />
+    </svg>
+  );
+}
+
 /** Marca: una rueda de radios. */
 export function Marca() {
   return (

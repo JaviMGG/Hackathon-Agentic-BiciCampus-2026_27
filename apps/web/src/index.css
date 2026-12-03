@@ -25,7 +25,6 @@
   --tinta: #1d1a14;
   --tinta-suave: #5b4a2c;
   --madera: #efd9ab;
-  --madera-veta: rgb(122 82 28 / 0.11);
   --papel: #fffdf8;
   --papel-2: #f8f0df;
   --borde: rgb(74 52 18 / 0.2);
@@ -84,8 +83,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--madera);
-  /* Tablones de la pista: vetas horizontales muy suaves. */
-  background-image: repeating-linear-gradient(180deg, transparent 0 39px, var(--madera-veta) 39px 40px);
+  /* Tablones de la pista: filas de 40 px con juntas verticales escalonadas y vetas muy suaves. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='540' height='120'%3E%3Cg fill='%237a521c'%3E%3Crect y='40' width='540' height='40' fill-opacity='.028'/%3E%3Crect y='0' width='180' height='40' fill-opacity='.018'/%3E%3Crect x='360' y='80' width='180' height='40' fill-opacity='.022'/%3E%3C/g%3E%3Cg stroke='%237a521c' stroke-opacity='.07'%3E%3Cpath d='M0 39.5h540M0 79.5h540M0 119.5h540'/%3E%3C/g%3E%3Cg stroke='%237a521c' stroke-opacity='.12'%3E%3Cpath d='M.5 0v40M270.5 0v40M135.5 40v40M405.5 40v40M45.5 80v40M315.5 80v40'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 h1,
