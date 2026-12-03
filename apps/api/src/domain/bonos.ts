@@ -41,6 +41,11 @@ export function bonoVigente(bonos: Bono[], instante: Date): TipoBono | null {
   return bono ? bono.tipo : null;
 }
 
+/** E3 R8: solo el propio usuario contrata su bono y consulta su cuenta. */
+export function esTitular(solicitanteId: string, titularId: string): boolean {
+  return solicitanteId === titularId;
+}
+
 /**
  * E3 R6 y R7. Primero se comprueba la fecha (FECHA_NO_PERMITIDA) y después el solapamiento
  * con cualquier bono existente, vigente o no (BONO_YA_ACTIVO).

@@ -28,7 +28,7 @@ export interface DisponibilidadEstacion {
 }
 
 // E1 R2: ocupan dock los DISPONIBLE, RESERVADO y AVERIADO. EN_USO y FUERA_DE_ESTACION (CR1 C4) no.
-const OCUPAN_DOCK: ReadonlySet<EstadoVehiculo> = new Set<EstadoVehiculo>(['DISPONIBLE', 'RESERVADO', 'AVERIADO']);
+export const OCUPAN_DOCK: ReadonlySet<EstadoVehiculo> = new Set<EstadoVehiculo>(['DISPONIBLE', 'RESERVADO', 'AVERIADO']);
 
 /** E1 R4: LLENA gana a VACIA cuando se cumplen las dos. */
 export function semaforo(docksLibres: number, disponibles: number): Semaforo {
