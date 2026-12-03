@@ -29,7 +29,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-8 | #22 | E2 | aprobada | us-8-caducar-reservas-y-marcar-prestamos | /spec US-8 | — |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
-| US-11 | #27 | CR1 | spec-aprobada | us-11-recoger-un-vehiculo-fuera-de | /implementar US-11 | — |
+| US-11 | #27 | CR1 | bloqueada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11: criterio VEHICULO_NO_DISPONIBLE al recoger (docs/qa/us-11.md) | — |
 | US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
 | US-13 | #41 | E3 | aprobada | us-13-cobrar-el-recargo-por-exceso | /spec US-13 | — |
 | US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
@@ -52,3 +52,4 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 ## Bloqueos
 
 <!-- - US-n: motivo · quién decide -->
+- US-11: el revisor rechaza (2 vueltas) porque recoger un vehículo que no está FUERA_DE_ESTACION no tiene criterio: el código ya responde 409 VEHICULO_NO_DISPONIBLE, falta añadir el escenario y su test a la spec y aprobarlo en la puerta 2 · equipo (coach para el código)
