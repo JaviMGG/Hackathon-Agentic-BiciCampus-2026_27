@@ -1,5 +1,6 @@
 // Caso de uso: desbloquear un vehículo (US-6). Lee el estado, llama al dominio y guarda en una transacción.
 import { randomInt, randomUUID } from 'node:crypto';
+import { excesosDeUsuario } from './bloqueo.js';
 import { validarDesbloqueo, type ErrorDesbloqueo } from '../domain/desbloqueo.js';
 import type { EstadoVehiculo, TipoVehiculo } from '../domain/estaciones.js';
 import type { Db } from '../infra/db.js';
@@ -40,12 +41,8 @@ export function desbloquearVehiculo(db: Db, vehiculoId: string, usuarioId: strin
     | undefined;
   if (!vehiculo) return { ok: false, code: 'NO_ENCONTRADO' };
 
-  // E3 R5: los excesos son el fin de los préstamos del usuario marcados como excedidos.
-  const excesos = (
-    db.prepare('SELECT fin FROM prestamo WHERE usuario_id = ? AND excedido = 1 AND fin IS NOT NULL').all(usuarioId) as Array<{
-      fin: string;
-    }>
-  ).map((f) => new Date(f.fin));
+  // E3 R5 (US-16): los excesos son el fin de los préstamos finalizados del usuario marcados como excedidos.
+  const excesos = excesosDeUsuario(db, usuarioId);
 
   // E2 R4: un préstamo EN_CURSO o una reserva ACTIVA que aún no ha caducado (E2 R6).
   const ocupado = Boolean(
