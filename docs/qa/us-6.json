@@ -1,0 +1,251 @@
+{
+  "historia": "US-6",
+  "generadoEn": "2026-12-03T09:14:26.159Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA1 desbloquear B-001 disponible inicia el préstamo",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA2 desbloquear a las 06:59 se rechaza con FUERA_DE_SERVICIO",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA3 desbloquear a las 22:05 se rechaza con FUERA_DE_SERVICIO",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA4 desbloquear un vehículo averiado se rechaza con VEHICULO_NO_DISPONIBLE",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA5 un usuario bloqueado no puede desbloquear (USUARIO_BLOQUEADO)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA6 con B-001 en curso no se puede desbloquear B-002 (PRESTAMO_ACTIVO)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA7 desbloquear P-018 con 19 % se rechaza con BATERIA_INSUFICIENTE",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA8 desbloquear P-017 con 20 % se acepta (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA9 una bici sin batería no se ve afectada por la regla de batería",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA10 si fallan R2 y R3 se devuelve la primera de la tabla (VEHICULO_NO_DISPONIBLE)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA11 desbloquear un patinete FUERA_DE_ESTACION se rechaza (VEHICULO_NO_DISPONIBLE)",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA12 desbloquear a las 07:00 se acepta (valor límite)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA13 con una reserva en curso no se puede desbloquear otro vehículo (PRESTAMO_ACTIVO)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA14 desbloquear un vehículo que no existe devuelve 404 NO_ENCONTRADO",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-6] POST /api/vehiculos/:id/desbloquear [US-6] CA15 una petición sin usuario válido se rechaza con PETICION_INVALIDA",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "c36dfcf9ce4d8d0135fa51fce1e7561ed51f74a8",
+    "ok": true,
+    "modificados": []
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 77,
+      "pasados": 77,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
