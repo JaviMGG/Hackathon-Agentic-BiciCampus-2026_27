@@ -12,14 +12,14 @@
 | E1 | R6 | — | US-2, US-25, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/vehiculos.test.ts | 6a2bf35, 6e86899 |
 | E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts, apps/api/src/http/vehiculos.test.ts | 98de6f3, 6a2bf35, 6e86899 |
 | E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | fadb0a9 |
-| E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-18, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | fadb0a9 |
+| E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-11, US-18, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, fadb0a9 |
 | E2 | R3 | `USUARIO_BLOQUEADO` | US-16, US-4, US-5, US-6 | — | apps/api/src/http/bloqueo.test.ts, apps/api/src/http/desbloqueo.test.ts | dcbc753, fadb0a9 |
 | E2 | R4 | `PRESTAMO_ACTIVO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | fadb0a9 |
-| E2 | R5 | `BATERIA_INSUFICIENTE` | US-11, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | fadb0a9 |
+| E2 | R5 | `BATERIA_INSUFICIENTE` | US-11, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, fadb0a9 |
 | E2 | R6 | `RESERVA_CADUCADA` | US-4, US-5, US-8 | — | apps/api/src/domain/reserva.test.ts, apps/api/src/http/mantenimiento.test.ts | aa89e4c |
 | E2 | R7 | `NO_ES_TITULAR` | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
-| E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
-| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
+| E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, 637bed4 |
+| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, 637bed4 |
 | E2 | R10 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
 | E2 | R11 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
 | E2 | R12 | — | US-7, US-8 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/mantenimiento.test.ts | 637bed4, aa89e4c |
