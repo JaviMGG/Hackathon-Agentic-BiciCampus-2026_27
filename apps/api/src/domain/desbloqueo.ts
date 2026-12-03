@@ -21,8 +21,8 @@ export interface DatosDesbloqueo {
 /** E2 R1: de 07:00 a 22:00, ambos incluidos, en hora de Europe/Madrid. */
 const APERTURA_S = 7 * 3600;
 const CIERRE_S = 22 * 3600;
-/** E2 R5: batería mínima de un patinete. */
-const BATERIA_MINIMA = 20;
+/** E2 R5: batería mínima de un patinete (también para reservar, US-4). */
+export const BATERIA_MINIMA = 20;
 
 const horaMadrid = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Madrid',
