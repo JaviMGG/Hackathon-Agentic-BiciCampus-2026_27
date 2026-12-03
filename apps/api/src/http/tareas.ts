@@ -1,13 +1,23 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { consultarColaTareas } from '../application/tareas.js';
+import { asignarTarea, consultarColaTareas } from '../application/tareas.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
-// Sin autenticación real (E0): quien consulta llega en la query como usuarioId, validado con zod (design).
+// Sin autenticación real (E0): el usuario llega como usuarioId (en la query o en el cuerpo), validado con zod (design).
 const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
+// Las tareas del proceso de rebalanceo tienen id `T-<uuid>` (US-23).
+const IdTarea = z.string().regex(/^[A-Za-z0-9-]{1,64}$/);
 
 const ConsultaCola = z.object({ usuarioId: Id });
+const CuerpoTomar = z.object({ usuarioId: Id });
+
+const MENSAJES_TOMAR = {
+  ROL_NO_AUTORIZADO: 'Solo el operario puede tomar tareas',
+  CUPO_OPERARIO: 'Ya tienes 3 tareas asignadas',
+  NO_ENCONTRADO: 'No hay ninguna tarea pendiente con ese id',
+  PETICION_INVALIDA: 'Falta un usuario válido',
+} as const;
 
 export function tareasRouter(db: Db): Router {
   const router = Router();
@@ -20,6 +30,26 @@ export function tareasRouter(db: Db): Router {
       return;
     }
     res.status(200).json(consultarColaTareas(db));
+  });
+
+  // US-27: POST /api/tareas/:id/tomar { usuarioId } → 200 { tarea } ASIGNADA al operario (CR2 W7).
+  router.post('/tareas/:id/tomar', (req, res) => {
+    const cuerpo = CuerpoTomar.safeParse(req.body);
+    if (!cuerpo.success) {
+      enviarError(res, 'PETICION_INVALIDA', MENSAJES_TOMAR.PETICION_INVALIDA);
+      return;
+    }
+    const id = IdTarea.safeParse(req.params.id);
+    if (!id.success) {
+      enviarError(res, 'NO_ENCONTRADO', MENSAJES_TOMAR.NO_ENCONTRADO);
+      return;
+    }
+    const resultado = asignarTarea(db, id.data, cuerpo.data.usuarioId);
+    if (!resultado.ok) {
+      enviarError(res, resultado.code, MENSAJES_TOMAR[resultado.code]);
+      return;
+    }
+    res.status(200).json({ tarea: resultado.tarea });
   });
 
   return router;
