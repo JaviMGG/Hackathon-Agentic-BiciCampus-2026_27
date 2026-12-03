@@ -38,7 +38,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-17 | #66 | E4 | implementada | us-17-reportar-una-incidencia-sobre-un | verificar oficial tras #102 (revisor APROBADO, docs/qa/us-17.md) | — |
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
 | US-19 | #68 | E4 | implementada | us-19-consultar-la-cola-de-incidencias | verificar oficial tras #102 (revisor APROBADO, docs/qa/us-19.md; apilada sobre US-17) | — |
-| US-20 | #69 | E4 | spec-aprobada | us-20-avanzar-el-estado-de-una | /implementar US-20 | — |
+| US-20 | #69 | E4 | implementada | us-20-avanzar-el-estado-de-una | verificar oficial tras #102 (revisor APROBADO, docs/qa/us-20.md) | — |
 | US-21 | #70 | E4 | spec-aprobada | us-21-resolver-una-incidencia-y-devolver | /implementar US-21 | — |
 | US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
 | US-23 | #75 | CR2 | aprobada | us-23-ejecutar-el-proceso-de-rebalanceo | /spec US-23 | — |
