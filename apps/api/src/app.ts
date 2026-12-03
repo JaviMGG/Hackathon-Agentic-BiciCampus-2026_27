@@ -8,6 +8,7 @@ import { mantenimientoRouter } from './http/mantenimiento.js';
 import { panelRouter } from './http/panel.js';
 import { rebalanceoRouter } from './http/rebalanceo.js';
 import { vehiculosRouter } from './http/vehiculos.js';
+import { zonasRouter } from './http/zonas.js';
 import type { Db } from './infra/db.js';
 
 export interface AppDeps {
@@ -32,6 +33,7 @@ export function createApp(deps?: AppDeps) {
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
+    app.use('/api', zonasRouter(deps.db));
     // Rutas que dependen de la hora: solo con reloj inyectado (ADR-007). server.ts pasa relojReal.
     if (deps.ahora) {
       app.use('/api', desbloqueoRouter(deps.db, deps.ahora));
