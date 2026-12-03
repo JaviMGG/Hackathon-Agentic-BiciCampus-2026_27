@@ -4,12 +4,12 @@ import { recogerVehiculo } from '../application/recogida.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
-const ID = /^[A-Za-z0-9-]{1,20}$/;
+const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
 
 // Sin autenticación real (E0): quien recoge llega en el cuerpo como usuarioId.
 const Cuerpo = z.object({
-  usuarioId: z.string().regex(ID),
-  estacionId: z.string().regex(ID),
+  usuarioId: Id,
+  estacionId: Id,
 });
 
 const MENSAJES = {
@@ -31,9 +31,10 @@ export function recogerRouter(db: Db): Router {
       enviarError(res, 'PETICION_INVALIDA', MENSAJES.PETICION_INVALIDA);
       return;
     }
-    // El rol se comprueba antes que la existencia del vehículo (design): un id imposible llega al caso de uso
-    // y no se encuentra (404) solo si quien recoge es OPERARIO.
-    const resultado = recogerVehiculo(db, req.params.id, cuerpo.data.usuarioId, cuerpo.data.estacionId);
+    // El rol se comprueba antes que la existencia del vehículo (design): un id con formato imposible llega al caso
+    // de uso como null y da 404 solo si quien recoge es OPERARIO; a cualquier otro rol, ROL_NO_AUTORIZADO.
+    const id = Id.safeParse(req.params.id);
+    const resultado = recogerVehiculo(db, id.success ? id.data : null, cuerpo.data.usuarioId, cuerpo.data.estacionId);
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES[resultado.code]);
       return;
