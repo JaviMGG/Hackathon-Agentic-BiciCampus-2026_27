@@ -76,6 +76,9 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 | `LIMITE_INCIDENCIAS` | E4 R4 | Límite diario alcanzado: estado del usuario | 409 |
 | `TRANSICION_INVALIDA` | E4 R9 | Choca con el estado de la incidencia | 409 |
 | `ROL_NO_AUTORIZADO` | E4 R8, panel | Permiso según rol. Alternativa: 403 | 409 |
+| `DEVOLUCION_LIBRE_NO_PERMITIDA` | CR1 C2 | Petición inválida para ese vehículo (como `TIPO_NO_APLICABLE`). Propuesto en la spec de US-9, pendiente | 422 |
+| `ZONA_PROHIBIDA` | CR1 C3 | Estado de la zona. Propuesto en la spec de US-9, pendiente | 409 |
+| `DEVOLUCION_LIBRE_BLOQUEADA` | CR1 C6 | Límite de devoluciones libres: estado del usuario. Propuesto en la spec de US-9, pendiente | 409 |
 
 Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (p. ej. `GET /estaciones/ST-09`, E1) y `500 INTERNAL_ERROR`. Sus `code` genéricos (`NO_ENCONTRADO`, `PETICION_INVALIDA`) los fija ADR-009.
 
