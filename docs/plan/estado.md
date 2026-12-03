@@ -27,7 +27,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
-| US-9 | #25 | CR1 | implementada | us-9-devolver-un-patinete-en-zona | verificar oficial tras #102 | — |
+| US-9 | #25 | CR1 | revisada | us-9-devolver-un-patinete-en-zona | puerta 3: fusionar PR #64 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-10 | #26 | CR1 | revisada | us-10-crear-zonas-de-devolucion-libre | puerta 3: fusionar PR #62 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-11 | #27 | CR1 | revisada | us-11-recoger-un-vehiculo-fuera-de | puerta 3: fusionar PR #63 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-12 | #40 | E3 | revisada | cr-1-cambio-requisitos | puerta 3: fusionar PR #65 | — |
