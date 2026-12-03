@@ -40,6 +40,6 @@
 | E4 | R6 | — | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | — |
 | E4 | R7 | — | US-18 | — | — | — |
 | E4 | R8 | `ROL_NO_AUTORIZADO` | US-19, US-20 | — | apps/api/src/http/incidencias-cola.test.ts, apps/api/src/http/incidencias-estado.test.ts | ad255f9, e982be3 |
-| E4 | R9 | `TRANSICION_INVALIDA` | US-20, US-21 | — | apps/api/src/http/incidencias-estado.test.ts | e982be3 |
+| E4 | R9 | `TRANSICION_INVALIDA` | US-20, US-21 | — | apps/api/src/http/incidencias-estado.test.ts, apps/api/src/http/incidencias-resolver.test.ts | 8b35a51, 91cd063 |
 | E4 | R10 | — | US-19 | — | apps/api/src/http/incidencias-cola.test.ts | 00a4a1b |
-| E4 | R11 | — | US-21 | — | — | — |
+| E4 | R11 | — | US-21 | — | apps/api/src/http/incidencias-resolver.test.ts | 91cd063 |
