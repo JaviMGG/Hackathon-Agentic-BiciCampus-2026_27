@@ -1,5 +1,6 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { desbloqueoRouter } from './http/desbloqueo.js';
+import { devolucionRouter } from './http/devolucion.js';
 import { estacionesRouter } from './http/estaciones.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import type { Db } from './infra/db.js';
@@ -27,6 +28,7 @@ export function createApp(deps?: AppDeps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
     app.use('/api', desbloqueoRouter(deps.db, deps.ahora ?? (() => new Date())));
+    app.use('/api', devolucionRouter(deps.db, deps.ahora ?? (() => new Date())));
   }
 
   app.use(manejadorDeErrores);
