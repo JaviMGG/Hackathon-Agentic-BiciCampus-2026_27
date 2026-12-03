@@ -1,0 +1,307 @@
+{
+  "historia": "US-7",
+  "generadoEn": "2026-12-03T11:41:27.690Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11",
+    "CA12",
+    "CA13",
+    "CA14",
+    "CA15"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA1 solo el titular puede devolver (NO_ES_TITULAR)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA2 devolver en una estación inactiva se rechaza (ESTACION_NO_OPERATIVA)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA3 devolver en una estación inexistente se rechaza (ESTACION_NO_OPERATIVA)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA4 devolver en una estación sin docks libres se rechaza (ESTACION_LLENA)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA5 si fallan R7 y R8 se devuelve la primera de la tabla (NO_ES_TITULAR)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA6 devolver B-001 en ST-05 a las 09:50",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA7 los minutos se redondean hacia arriba",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA8 un patinete devuelto tras 10 minutos pierde 3 puntos de batería",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA9 la batería de un patinete no baja de 0",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA10 una bici no cambia al devolverla",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA11 un préstamo de más de 4 h se marca excedido",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA12": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA12 exactamente 4 h no es exceso (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA13": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA13 pasadas 4 h 01 min sí es exceso",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA14": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA14 devolver después de las 22:00 es posible",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA15": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA15 devolver con estacionId sigue funcionando tras el cambio de contrato (CR1 C2)",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA16 un patinete devuelto en menos de 3 minutos no pierde batería",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA17 la batería se calcula con los minutos redondeados hacia arriba",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA18 devolver un préstamo que no existe devuelve 404 NO_ENCONTRADO",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA19 una petición sin usuario válido, o sin estación ni zona, se rechaza con PETICION_INVALIDA",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "c4d44ece9b3f6599b36b70771580d97be9c63ac8",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 100,
+      "pasados": 100,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
