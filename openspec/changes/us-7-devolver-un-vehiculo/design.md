@@ -18,4 +18,4 @@ Segunda historia de E2 que escribe estado. Comparte con US-6 el esquema (`usuari
 ## Riesgos
 
 - Si US-6 se fusiona con un esquema distinto, hay que alinear nombres de columnas antes de implementar.
-- Un préstamo ya `FINALIZADO` no tiene código de error en la épica (ver propuesta).
+- Un préstamo ya `FINALIZADO`: la guarda va antes de R8–R9 y fuera de la transacción. Si no estuviera, una segunda devolución recalcularía `fin` y `minutos` y movería un vehículo que quizá ya usa otra persona. El código es 404 `NO_ENCONTRADO` (ADR-011, CA20).

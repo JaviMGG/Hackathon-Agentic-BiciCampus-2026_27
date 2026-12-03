@@ -1,6 +1,6 @@
 ## 1. Tests en rojo
 
-- [ ] 1.1 [US-7] Un test por criterio CA1–CA19 en `apps/api/src/http/devolucion.test.ts`
+- [ ] 1.1 [US-7] Un test por criterio CA1–CA20 en `apps/api/src/http/devolucion.test.ts`
 
 ## 2. Implementación
 
