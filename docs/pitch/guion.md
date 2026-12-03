@@ -27,7 +27,7 @@ Frase de cierre: «Lo que se puede calcular, no lo pagamos en tokens».
 
 ## 3 · Cómo entró CR1 (1 min)
 
-- CR1 es «Zonas y devolución libre»: un patinete devuelto en una zona libre pasa al estado `FUERA_DE_ESTACION`, no ocupa dock y lleva un recargo. Se publicó el día 2 a las 17:45.
+- CR1 es «Zonas y devolución libre»: un patinete devuelto en una zona libre pasa al estado `FUERA_DE_ESTACION`, no ocupa dock y lleva un recargo. Lo descargamos el día 2 a las 17:25 (la épica anuncia las 17:45) y a las 17:34 sus historias ya estaban publicadas.
 - `npm run epica -- CR1` descarga el CR; `npm run impacto -- CR1` lista qué reglas, specs, tests e historias toca (`docs/plan/impacto-CR1.md`).
 - `/cambio` crea el change de OpenSpec `cr-1-zonas-devolucion-libre`, reabre las historias en `estado.md` y deja los tests en rojo.
 - Qué aprendimos (decirlo, suma credibilidad): el informe de impacto sobrestimó, porque lista historias que solo comparten un código de error con el CR. El alcance real (US-12 y US-7, más las nuevas US-9, US-10 y US-11) lo acotó una persona. Además, CR1 nos hizo tocar un agente: el analista pasó a Sonnet y se corrigió su formato de `Modifica: US-n` (LEC-004).
