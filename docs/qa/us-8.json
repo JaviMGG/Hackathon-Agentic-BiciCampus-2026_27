@@ -1,6 +1,6 @@
 {
   "historia": "US-8",
-  "generadoEn": "2026-12-03T11:42:03.674Z",
+  "generadoEn": "2026-12-03T11:49:05.604Z",
   "fuenteCriterios": "docs\\historias\\E2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -85,7 +85,15 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/domain/recargo.test.ts",
+        "de": "origin/main"
+      },
+      {
         "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
         "de": "origin/main"
       }
     ]
@@ -168,8 +176,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 89,
-      "pasados": 89,
+      "total": 105,
+      "pasados": 105,
       "fallidos": 0
     },
     {
