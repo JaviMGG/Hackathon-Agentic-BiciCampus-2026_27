@@ -50,9 +50,9 @@ export function VistaGestor({ usuario }: { usuario: UsuarioDemo }) {
               <dd>{p.tiempoMedioResolucionMin === null ? '—' : `${p.tiempoMedioResolucionMin} min`}</dd>
             </div>
           </dl>
-          <h3>Estaciones con más salidas hoy</h3>
+          <h3>Estaciones con más salidas (últimos 7 días)</h3>
           {p.topEstaciones.length === 0 ? (
-            <p className="nota">Hoy todavía no hay salidas.</p>
+            <p className="nota">No hay salidas en los últimos 7 días.</p>
           ) : (
             <ol className="ranking">
               {p.topEstaciones.map((t) => (
