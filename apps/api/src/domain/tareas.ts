@@ -73,6 +73,9 @@ export function completarTarea(tarea: TareaOperario, now: Date): TareaOperario {
   return { ...tarea, estado: 'HECHA', hechaEn: now.toISOString() };
 }
 
+/** CR2 W8: completar RECARGAR pone la batería del patinete al 100 %. */
+export const BATERIA_RECARGADA = 100;
+
 /**
  * CR2 W8: REPONER trae los vehículos desde `origenId` a la estación de la tarea; RETIRAR los saca de la estación de
  * la tarea hacia `destinoId`. Sin la estación que pide su tipo, la petición está incompleta (null → 422, ADR-009).

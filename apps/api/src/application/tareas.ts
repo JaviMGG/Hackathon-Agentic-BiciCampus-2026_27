@@ -3,7 +3,9 @@
 import { OCUPAN_DOCK, type EstadoVehiculo } from '../domain/estaciones.js';
 import type { Rol } from '../domain/incidencias.js';
 import type { EstadoTarea, Prioridad, TipoTarea } from '../domain/rebalanceo.js';
+import { esRecogible, validarEstacionDestino } from '../domain/recogida.js';
 import {
+  BATERIA_RECARGADA,
   ESTADOS_EN_COLA,
   completarTarea,
   esCompletablePor,
@@ -88,12 +90,16 @@ export function asignarTarea(db: Db, tareaId: string, usuarioId: string): Result
   })();
 }
 
-/** Datos del cuerpo al completar: REPONER usa origenId y RETIRAR destinoId, los dos con vehiculoIds (CR2 W8). */
+/**
+ * Datos del cuerpo al completar (CR2 W8): REPONER usa origenId y RETIRAR destinoId, los dos con vehiculoIds; RECOGER
+ * usa estacionId; RECARGAR no usa ninguno.
+ */
 export interface DatosCompletar {
   origenId?: string;
   destinoId?: string;
   /** Sin repetir (lo valida la ruta). Si falta, son 0 vehículos (W9). */
   vehiculoIds?: string[];
+  estacionId?: string;
 }
 
 export type ResultadoCompletar =
@@ -101,9 +107,9 @@ export type ResultadoCompletar =
   | { ok: false; code: ErrorMovimiento | 'NO_ENCONTRADO' | 'PETICION_INVALIDA' };
 
 /**
- * US-28: el operario completa una tarea que tiene ASIGNADA (CR2 W8–W9). Usuario inexistente → 422 (ADR-009); tarea
- * inexistente, no ASIGNADA o ajena → 404. Todo se lee, se valida y se guarda en una transacción: o se mueven todos los
- * vehículos y la tarea pasa a HECHA, o no cambia nada.
+ * US-28 y US-29: el operario completa una tarea que tiene ASIGNADA (CR2 W8–W9). Usuario inexistente → 422 (ADR-009);
+ * tarea inexistente, no ASIGNADA o ajena → 404. Todo se lee, se valida y se guarda en una transacción: o se aplican
+ * todos los cambios de los vehículos y la tarea pasa a HECHA, o no cambia nada.
  */
 export function completarTareaOperario(
   db: Db,
@@ -120,10 +126,65 @@ export function completarTareaOperario(
     const tarea = fila ? aTarea(fila) : null;
     if (!esCompletablePor(tarea, usuarioId)) return { ok: false, code: 'NO_ENCONTRADO' };
 
-    if (tarea.tipo === 'REPONER' || tarea.tipo === 'RETIRAR') return completarMovimiento(db, tarea, datos, now);
-    // RECOGER y RECARGAR se completan en US-29 (fuera de alcance aquí).
-    return { ok: false, code: 'NO_ENCONTRADO' };
+    switch (tarea.tipo) {
+      case 'REPONER':
+      case 'RETIRAR':
+        return completarMovimiento(db, tarea, datos, now);
+      case 'RECOGER':
+        return completarRecogida(db, tarea, datos, now);
+      case 'RECARGAR':
+        return completarRecarga(db, tarea, now);
+    }
   })();
+}
+
+/** Vehículos presentes en una estación (E1 R2: DISPONIBLE, RESERVADO y AVERIADO ocupan dock). */
+function presentesEn(db: Db, estacionId: string): number {
+  const ocupan = [...OCUPAN_DOCK];
+  const { n } = db
+    .prepare(`SELECT COUNT(*) AS n FROM vehiculo WHERE estacion_id = ? AND estado IN (${ocupan.map(() => '?').join(', ')})`)
+    .get(estacionId, ...ocupan) as { n: number };
+  return n;
+}
+
+/** El vehículo de una tarea RECOGER o RECARGAR, o undefined si no existe (404, ADR-009). */
+function vehiculoDe(db: Db, tarea: TareaOperario): { estado: EstadoVehiculo } | undefined {
+  if (tarea.vehiculoId === null) return undefined;
+  return db.prepare('SELECT estado FROM vehiculo WHERE id = ?').get(tarea.vehiculoId) as { estado: EstadoVehiculo } | undefined;
+}
+
+/**
+ * US-29, RECOGER con { estacionId }: aplica la regla de recoger de CR1 C7 (US-11) con sus mismas funciones de dominio.
+ * Solo se recoge un vehículo FUERA_DE_ESTACION (VEHICULO_NO_DISPONIBLE); la estación debe existir y estar activa
+ * (E2 R8) y tener un dock libre (E2 R9, ESTACION_LLENA). El vehículo queda DISPONIBLE en la estación y sin zona.
+ */
+function completarRecogida(db: Db, tarea: TareaOperario, datos: DatosCompletar, now: Date): ResultadoCompletar {
+  if (!datos.estacionId) return { ok: false, code: 'PETICION_INVALIDA' };
+  const vehiculo = vehiculoDe(db, tarea);
+  if (!vehiculo) return { ok: false, code: 'NO_ENCONTRADO' };
+  if (!esRecogible(vehiculo.estado)) return { ok: false, code: 'VEHICULO_NO_DISPONIBLE' };
+
+  const estacion = db.prepare('SELECT capacidad, activa FROM estacion WHERE id = ?').get(datos.estacionId) as
+    | { capacidad: number; activa: number }
+    | undefined;
+  const error = validarEstacionDestino({
+    estacion: estacion ? { capacidad: estacion.capacidad, activa: estacion.activa === 1 } : null,
+    ocupados: presentesEn(db, datos.estacionId),
+  });
+  if (error) return { ok: false, code: error };
+
+  db.prepare("UPDATE vehiculo SET estado = 'DISPONIBLE', estacion_id = ?, zona_id = NULL WHERE id = ?").run(
+    datos.estacionId,
+    tarea.vehiculoId,
+  );
+  return cerrarTarea(db, tarea, now);
+}
+
+/** US-29, RECARGAR (sin datos): la batería del patinete pasa al 100 % (CR2 W8). */
+function completarRecarga(db: Db, tarea: TareaOperario, now: Date): ResultadoCompletar {
+  if (!vehiculoDe(db, tarea)) return { ok: false, code: 'NO_ENCONTRADO' };
+  db.prepare('UPDATE vehiculo SET bateria = ? WHERE id = ?').run(BATERIA_RECARGADA, tarea.vehiculoId);
+  return cerrarTarea(db, tarea, now);
 }
 
 /** REPONER y RETIRAR: mueve los vehículos de origen a destino y cierra la tarea. Se llama dentro de la transacción. */
@@ -140,17 +201,13 @@ function completarMovimiento(db: Db, tarea: TareaOperario, datos: DatosCompletar
   const destino = db.prepare('SELECT capacidad, activa FROM estacion WHERE id = ?').get(extremos.destinoId) as
     | { capacidad: number; activa: number }
     | undefined;
-  const ocupan = [...OCUPAN_DOCK];
-  const { n: presentesDestino } = db
-    .prepare(`SELECT COUNT(*) AS n FROM vehiculo WHERE estacion_id = ? AND estado IN (${ocupan.map(() => '?').join(', ')})`)
-    .get(extremos.destinoId, ...ocupan) as { n: number };
 
   const error = validarMovimiento({
     vehiculoIds,
     vehiculos,
     origenId: extremos.origenId,
     destino: destino ? { capacidad: destino.capacidad, activa: destino.activa === 1 } : null,
-    presentesDestino,
+    presentesDestino: presentesEn(db, extremos.destinoId),
   });
   if (error) return { ok: false, code: error };
 
