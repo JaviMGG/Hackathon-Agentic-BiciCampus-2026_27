@@ -22,7 +22,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
 | US-2 | #10 | E1 | fusionada | us-2-impl-no-encontrado | — | — |
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
-| US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
+| US-4 | #18 | E2 | revisada | us-4-reservar-un-vehiculo | puerta 3: fusionar PR #104 (otra persona, --merge) | 2026-12-03 |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
@@ -42,14 +42,15 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-21 | #70 | E4 | revisada | us-21-resolver-una-incidencia-y-devolver | puerta 3: fusionar PR #99 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-22 | #71 | E4 | revisada | us-22-consultar-el-panel-de-flota | puerta 3: fusionar PR #90 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |
-| US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
-| US-25 | #77 | CR2 | aprobada | us-25-generar-tareas-de-recogida-y | /spec US-25 | — |
+| US-24 | #76 | CR2 | revisada | us-24-generar-tareas-de-reposicion-y | puerta 3: fusionar PR #84 (otra persona, --merge, en orden del tren) | 2026-12-03 |
+| US-25 | #77 | CR2 | revisada | us-25-generar-tareas-de-recogida-y | puerta 3: fusionar PR #85 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-26 | #78 | CR2 | revisada | us-26-consultar-la-cola-de-tareas | puerta 3: fusionar PR #86 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-27 | #79 | CR2 | aprobada | us-27-tomar-una-tarea | /spec US-27 | — |
 | US-28 | #80 | CR2 | aprobada | us-28-completar-una-tarea-de-reposicion | /spec US-28 | — |
 | US-29 | #81 | CR2 | aprobada | us-29-completar-una-tarea-de-recogida | /spec US-29 | — |
 
 ## Bloqueos
+
 
 <!-- - US-n: motivo · quién decide -->
 - US-11: el revisor rechaza (2 vueltas) porque recoger un vehículo que no está FUERA_DE_ESTACION no tiene criterio: el código ya responde 409 VEHICULO_NO_DISPONIBLE, falta añadir el escenario y su test a la spec y aprobarlo en la puerta 2 · equipo (coach para el código)
