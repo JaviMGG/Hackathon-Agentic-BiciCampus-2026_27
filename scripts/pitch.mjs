@@ -6,19 +6,24 @@
 // Las cifras NO se escriben a mano: salen del repo en el momento de generar.
 //   docs/evidencias/generados/cifras.md          → diapositiva de cifras
 //   docs/evidencias/coste-<nombre>.md             → cuántos informes de coste hay (si faltan, el coste sale como parcial)
-//   docs/evidencias/diagrama_agentes_final.drawio → diagrama (se convierte a SVG aquí mismo)
-//   docs/qa/seguridad-E*.md                       → veredicto de cada auditoría
-//   docs/plan/cambios-log.md                      → horas de los CR
-//   openspec/changes/archive/                     → changes archivados
-//   docs/pitch/capturas/*.png                     → capturas de respaldo (se incrustan en base64)
+//   docs/evidencias/diagramas/flujo-v1.drawio     → diagrama v1, primer diseño (se convierte a SVG aquí mismo)
+//   docs/evidencias/diagramas/flujo-v2.drawio     → diagrama v2, sin la puerta 1 (ADR-010)
+//   docs/evidencias/diagrama_agentes_final.drawio → diagrama v3, el flujo final (ADR-013)
+//   docs/pitch/video-demo.mp4                     → vídeo de la app (se incrusta en base64)
+//
+// Diapositivas: portada, contexto, arquitectura en números, diagramas v1, v2 y v3, vídeo, cifras y despedida.
 //
 // Navegación: ← → o espacio · F pantalla completa · N notas del orador · Inicio/Fin.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
-import path from 'node:path';
 
 const SALIDA = 'docs/pitch/presentacion.html';
-const DIAGRAMA = 'docs/evidencias/diagrama_agentes_final.drawio';
+const DIAGRAMAS = {
+  v1: 'docs/evidencias/diagramas/flujo-v1.drawio',
+  v2: 'docs/evidencias/diagramas/flujo-v2.drawio',
+  v3: 'docs/evidencias/diagrama_agentes_final.drawio',
+};
+const VIDEO = 'docs/pitch/video-demo.mp4';
 const MIEMBROS = ['nacho', 'marcos', 'brad', 'javier', 'hector'];
 
 const avisos = [];
@@ -31,7 +36,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function tablaClaveValor(texto) {
   const datos = {};
-  for (const l of texto.split('\n')) {
+  for (const l of texto.split(/\r?\n/)) {
     const m = l.match(/^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|$/);
     if (m && !/^-+$/.test(m[1]) && m[1] !== 'Cifra') datos[m[1]] = m[2];
   }
@@ -47,33 +52,6 @@ const informesCoste = existsSync('docs/evidencias')
 const faltanCoste = MIEMBROS.filter((m) => !informesCoste.includes(m));
 const costeCompleto = faltanCoste.length === 0;
 if (!costeCompleto) aviso(`faltan informes de coste: ${faltanCoste.join(', ')} (el coste sale como parcial)`);
-
-const auditorias = ['E1', 'E2', 'E3', 'E4'].map((e) => {
-  const t = leer(`docs/qa/seguridad-${e}.md`);
-  const m = t.match(/VEREDICTO:\s*([A-ZÁÉÍÓÚ]+)/);
-  return { epica: e, veredicto: m ? m[1] : 'SIN INFORME' };
-});
-
-const changesArchivados = existsSync('openspec/changes/archive')
-  ? readdirSync('openspec/changes/archive').filter((n) => !n.startsWith('.')).length
-  : 0;
-
-const filasCR = leer('docs/plan/cambios-log.md')
-  .split('\n')
-  .filter((l) => /^\|\s*CR\d/.test(l))
-  .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
-const hora = (s) => (s.match(/\d{1,2}:\d{2}/) || ['—'])[0];
-const horas = (s) => s.match(/\d{1,2}:\d{2}/g) || [];
-const crs = Object.fromEntries(filasCR.map((f) => [f[0], { descarga: hora(f[1]), entrada: horas(f[2]), change: f[3], historias: f[4] }]));
-
-function capturas() {
-  const dir = 'docs/pitch/capturas';
-  if (!existsSync(dir)) return (aviso('no hay docs/pitch/capturas'), []);
-  return readdirSync(dir)
-    .filter((n) => n.endsWith('.png'))
-    .sort()
-    .map((n) => ({ nombre: n, src: `data:image/png;base64,${readFileSync(path.join(dir, n)).toString('base64')}` }));
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // 2. drawio → SVG (subconjunto que usa el diagrama: rectángulos, elipses, texto y flechas ortogonales)
@@ -95,6 +73,19 @@ function estilo(s = '') {
   }
   return e;
 }
+
+// Paleta oscura para proyectar: los drawio se editan en claro y al convertirlos se pasan a oscuro.
+const OSCURO = {
+  '#d5e8d4': '#10281a', '#82b366': '#5cc27a', // script
+  '#dae8fc': '#11243d', '#6c8ebf': '#6ea6f0', // skill
+  '#e1d5e7': '#2c1c50', '#9673a6': '#bb96f2', // subagente
+  '#f8cecc': '#3a1412', '#b85450': '#f07f78', // persona y vueltas atrás
+  '#fff2cc': '#33290b', '#d6b656': '#e8c160', // CR
+  '#f5f5f5': '#1a2531', '#666666': '#93a4b5', // inicio, fin y «siguiente historia»
+  '#999999': '#5f6c79', '#888888': '#7d8a98',
+  '#333333': '#c6d1db', '#1a1a1a': '#eef2f6',
+};
+const oscuro = (c) => OSCURO[String(c).toLowerCase()] ?? c;
 
 function drawioASvg(xml) {
   const celdas = [];
@@ -131,17 +122,18 @@ function drawioASvg(xml) {
 
   for (const v of vertices) {
     const { e } = v;
-    const relleno = e.fillColor && e.fillColor !== 'none' ? e.fillColor : 'none';
-    const trazo = e.strokeColor || '#333333';
+    const relleno = e.fillColor && e.fillColor !== 'none' ? oscuro(e.fillColor) : 'none';
+    const trazo = oscuro(e.strokeColor || '#333333');
+    const sombra = relleno === 'none' ? '' : ' filter="url(#sombra)"';
     const grosor = e.strokeWidth || 1;
     const discontinua = e.dashed === '1' ? ' stroke-dasharray="6 4"' : '';
     if (e.ellipse) {
-      out.push(`<ellipse cx="${v.x + v.w / 2}" cy="${v.y + v.h / 2}" rx="${v.w / 2}" ry="${v.h / 2}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor}"${discontinua}/>`);
+      out.push(`<ellipse cx="${v.x + v.w / 2}" cy="${v.y + v.h / 2}" rx="${v.w / 2}" ry="${v.h / 2}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor * 1.4}"${discontinua}${sombra}/>`);
     } else if (!e.text) {
-      const r = e.rounded === '1' ? Math.min(10, v.h * 0.15) : 0;
-      out.push(`<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" rx="${r}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor}"${discontinua}/>`);
+      const r = e.rounded === '1' ? Math.min(12, v.h * 0.22) : 0;
+      out.push(`<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" rx="${r}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor * 1.4}"${discontinua}${sombra}/>`);
     }
-    const color = e.fontColor || '#1a1a1a';
+    const color = oscuro(e.fontColor || '#1a1a1a');
     const tam = e.fontSize || 12;
     out.push(
       `<foreignObject x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt" style="color:${color};font-size:${tam}px"><div>${v.valor}</div></div></foreignObject>`,
@@ -181,11 +173,11 @@ function drawioASvg(xml) {
       const sale = e.exitX === '0' || e.exitX === '1' ? 'h' : 'v';
       pts = [p0, sale === 'h' ? { x: p1.x, y: p0.y } : { x: p0.x, y: p1.y }, p1];
     }
-    const trazo = e.strokeColor || '#333333';
+    const trazo = oscuro(e.strokeColor || '#333333');
     colores.add(trazo);
     const flecha = e.endArrow === 'none' ? '' : ` marker-end="url(#fl-${trazo.slice(1)})"`;
     const discontinua = e.dashed === '1' ? ' stroke-dasharray="6 4"' : '';
-    out.push(`<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="${trazo}" stroke-width="1.3"${discontinua}${flecha}/>`);
+    out.push(`<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="${trazo}" stroke-width="1.7"${discontinua}${flecha}/>`);
 
     if (a.valor) {
       // Etiqueta en el punto medio del recorrido, como hace drawio.
@@ -199,7 +191,7 @@ function drawioASvg(xml) {
       const w = 130;
       const h = 30;
       out.push(
-        `<foreignObject x="${m.x - w / 2}" y="${m.y - h / 2}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt"><span class="dio-etq" style="color:${e.fontColor || '#333'};font-size:${e.fontSize || 11}px">${a.valor}</span></div></foreignObject>`,
+        `<foreignObject x="${m.x - w / 2}" y="${m.y - h / 2}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt"><span class="dio-etq" style="color:${oscuro(e.fontColor || '#333333')};font-size:${e.fontSize || 11}px">${a.valor}</span></div></foreignObject>`,
       );
     }
   }
@@ -207,10 +199,12 @@ function drawioASvg(xml) {
   const marcadores = [...colores]
     .map((c) => `<marker id="fl-${c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`)
     .join('');
-  return `<svg class="dio" viewBox="${minX} ${minY} ${maxX - minX} ${maxY - minY}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del flujo /ciclo"><defs>${marcadores}</defs>${out.join('')}</svg>`;
+  return `<svg class="dio" viewBox="${minX} ${minY} ${maxX - minX} ${maxY - minY}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del flujo /ciclo"><defs>${marcadores}<filter id="sombra" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".55"/></filter></defs>${out.join('')}</svg>`;
 }
 
-const diagrama = existsSync(DIAGRAMA) ? drawioASvg(readFileSync(DIAGRAMA, 'utf8')) : (aviso(`no existe ${DIAGRAMA}`), '<p>Sin diagrama</p>');
+const svg = (f) => (existsSync(f) ? drawioASvg(readFileSync(f, 'utf8')) : (aviso(`no existe ${f}`), '<p>Sin diagrama</p>'));
+const diagramas = Object.fromEntries(Object.entries(DIAGRAMAS).map(([v, f]) => [v, svg(f)]));
+const video = existsSync(VIDEO) ? `data:video/mp4;base64,${readFileSync(VIDEO).toString('base64')}` : (aviso(`no existe ${VIDEO}`), '');
 
 // ---------------------------------------------------------------------------------------------------------------
 // 3. Diapositivas. Cada una: { tag (criterio de la rúbrica), html, notas (orador y tiempo) }
@@ -219,7 +213,28 @@ const coma = (v) => String(v).replace('.', ',');
 const costeTotal = coma(cifra('coste total ($)'));
 const costeHist = coma(cifra('coste por historia ($)'));
 const etiquetaCoste = costeCompleto ? '' : `<span class="parcial">parcial: faltan ${faltanCoste.length} de ${MIEMBROS.length} informes</span>`;
-const imgs = capturas();
+
+
+const diapoDiagrama = (v, titulo, notas) => ({
+  tag: 'A · Diseño del sistema',
+  clase: 'diagrama',
+  html: `
+      <h2>${titulo}</h2>
+      <div class="dio-marco">${diagramas[v]}</div>`,
+  notas,
+});
+
+// Inventario de la arquitectura, contado desde el repo: subagentes, skills propias (las openspec-* las instala OpenSpec) y scripts del flujo.
+const enOrden = (nombres, orden) => [...nombres].sort((a, b) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(b) + 1 || 99) || a.localeCompare(b));
+const subagentes = enOrden(readdirSync('.claude/agents').filter((n) => n.endsWith('.md') && n !== 'README.md').map((n) => n.replace(/\.md$/, '')), ['analista', 'revisor', 'auditor-seguridad']);
+const todasSkills = readdirSync('.claude/skills', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`.claude/skills/${d.name}/SKILL.md`)).map((d) => d.name);
+const skills = enOrden(todasSkills.filter((n) => !n.startsWith('openspec')), ['spec', 'implementar', 'aprobar', 'cambio', 'gherkin', 'reglas-dominio', 'memoria']);
+const skillsOpenspec = todasSkills.filter((n) => n.startsWith('openspec')).length;
+const scripts = enOrden(
+  [...readdirSync('scripts').filter((n) => /\.m?js$/.test(n) && !n.includes('.test.') && n !== 'pitch.mjs'), ...(existsSync('verificar.js') ? ['verificar.js'] : [])].map((n) => n.replace(/\.m?js$/, '')),
+  ['epica', 'publicar', 'impacto', 'aprobar', 'verificar', 'indices', 'evidencias'],
+);
+const fichas = (nombres) => nombres.map((n) => `<code>${esc(n)}</code>`).join('');
 
 const diapositivas = [
   {
@@ -234,190 +249,74 @@ const diapositivas = [
     notas: 'Tramo 1 · 30 s · Nacho. Problema: BiciCampus tiene reservas, desbloqueos, tarifas, incidencias y rebalanceo; las reglas de negocio son lo que se evalúa. Idea: cada regla tiene criterio, spec y test antes de tocar código.',
   },
   {
-    tag: 'A · Diseño del sistema',
-    clase: 'diagrama',
+    tag: 'Contexto',
     html: `
-      <h2>El flujo <code>/ciclo</code>: una épica de principio a fin</h2>
-      <div class="dio-marco">${diagrama}</div>
-      <p class="fuente">Fuente: <code>docs/evidencias/diagrama_agentes_final.drawio</code> (renderizado desde el fichero del repo)</p>`,
-    notas: 'Nacho. Recorrer de arriba abajo: verde = script (0 $), azul = IA, rojo = persona. Dos puertas humanas: la spec y el merge. La puerta 1 la quitamos por feedback del stakeholder (ADR-010). Las flechas rojas discontinuas son las vueltas atrás, todas con tope: si se agota, para y decide una persona.',
-  },
-  {
-    tag: 'A · Diseño del sistema',
-    html: `
-      <h2>Cada tarea, a la pieza más barata que la haga bien</h2>
-      <div class="cols3">
-        <div class="col verde"><div class="col-tit">Scripts <span>0 $</span></div><div class="big">${esc(cifra('scripts (scripts/)'))}</div>
-          <p>Todo lo determinista: descargar épicas, publicar issues, comprobar la puerta 2, verificar tests, índices, impacto de un CR, evidencias.</p></div>
-        <div class="col azul"><div class="col-tit">Skills <span>sesión</span></div><div class="big">${esc(cifra('skills (.claude/skills)'))}</div>
-          <p><code>/spec</code>, <code>/implementar</code>, <code>/cambio</code>, <code>/aprobar</code>, <code>gherkin</code>, <code>reglas-dominio</code>, <code>memoria</code> y las de OpenSpec.</p></div>
-        <div class="col morado"><div class="col-tit">Subagentes <span>aislados</span></div><div class="big">${esc(cifra('agentes (.claude/agents)'))}</div>
-          <p><code>analista</code> (Sonnet), <code>revisor</code> (Sonnet, solo lectura) y <code>auditor-seguridad</code> (Opus, solo lectura). Solo donde hace falta aislar contexto o independencia.</p></div>
+      <h2>Contexto: la aplicación</h2>
+      <p class="sub">BiciCampus · bicis y patinetes compartidos del campus de Vera (UPV)</p>
+      <div class="roles">
+        <div class="rol-c"><b>Usuario</b><p>Busca, reserva y desbloquea un vehículo, lo devuelve en una estación o en una zona libre, paga y reporta incidencias.</p></div>
+        <div class="rol-c operario"><b>Operario</b><p>Repara incidencias, ejecuta el rebalanceo, toma tareas y recoge los vehículos que quedan fuera de estación.</p></div>
+        <div class="rol-c gestor"><b>Gestor</b><p>Ve el panel de flota: disponibilidad, viajes, ingresos, incidencias y tareas abiertas.</p></div>
       </div>
-      <ul class="claves">
-        <li><b>Contratos por ruta, nunca por contenido:</b> el analista recibe <code>docs/epicas/E2.md</code> y devuelve una línea.</li>
-        <li><b>Estado en fichero:</b> <code>/ciclo</code> retoma desde <code>docs/plan/estado.md</code>; cualquiera continúa donde otro lo dejó.</li>
-        <li><b>Memoria compartida:</b> <code>.claude/memory/INDEX.md</code>, una línea por ADR, convención o lección; se abre solo la entrada necesaria.</li>
-      </ul>`,
-    notas: 'Nacho. Principio script > skill > subagente. /ciclo es un comando y no un subagente porque un subagente no lanza subagentes. Los revisores no tienen Edit ni Write: devuelven el informe y quien los invoca lo guarda.',
-  },
-  {
-    tag: 'A · Contratos de entrada y salida',
-    html: `
-      <h2>Contratos: qué entra y qué sale de cada paso</h2>
-      <table class="tabla">
-        <tr><th>Paso</th><th>Pieza</th><th>Entrada</th><th>Salida</th></tr>
-        <tr><td>1</td><td class="s">epica.mjs</td><td>id de épica o CR</td><td><code>docs/epicas/Ex.md</code></td></tr>
-        <tr><td>2</td><td class="a">analista + gherkin</td><td>ruta de la épica</td><td><code>docs/historias/Ex.md</code></td></tr>
-        <tr><td>3</td><td class="s">publicar.mjs</td><td>historias</td><td>issues <code>[US-n]</code> + filas en <code>estado.md</code></td></tr>
-        <tr><td>4</td><td class="a">/spec US-n</td><td>issue</td><td>change OpenSpec + tests en rojo <code>[US-n] CAk</code></td></tr>
-        <tr class="puerta"><td>P2</td><td>/aprobar + persona</td><td>PR de la spec</td><td>Approve de <b>otra</b> persona</td></tr>
-        <tr><td>5</td><td class="a">/implementar US-n</td><td>change + tests</td><td>código en verde, sin tocar tests (máx. 3 vueltas)</td></tr>
-        <tr><td>6</td><td class="s">verificar.js</td><td>US-n</td><td><code>docs/qa/us-n.json</code></td></tr>
-        <tr><td>7</td><td class="a">revisor</td><td>US-n + informe</td><td><code>docs/qa/us-n.md</code> con VEREDICTO</td></tr>
-        <tr class="puerta"><td>P3</td><td>persona</td><td>PR con CI en verde</td><td>fusión a <code>main</code></td></tr>
-        <tr><td>9</td><td class="a">auditor-seguridad</td><td>épica cerrada</td><td><code>docs/qa/seguridad-Ex.md</code></td></tr>
-      </table>`,
-    notas: 'Nacho. Lo importante: cada salida es un fichero con formato fijo que lee el siguiente paso. Por eso el sistema se puede retomar y auditar.',
-  },
-  {
-    tag: 'B · SDD real',
-    html: `
-      <h2>Trazabilidad: de la épica al commit</h2>
-      <p class="sub">Una regla real, seguida hasta el código. Mismo recorrido para las ${esc(cifra('reglas en el índice'))} reglas de <code>docs/indice-reglas.md</code> (generado por script).</p>
-      <div class="cadena">
-        <div class="eslabon"><span>Épica</span><b>E2 R5</b><small>patinete con batería ≥ 20 %<br><code>BATERIA_INSUFICIENTE</code></small></div>
-        <div class="eslabon"><span>Historia</span><b>US-6 · issue #20</b><small>desbloquear un vehículo disponible</small></div>
-        <div class="eslabon"><span>Criterio</span><b>CA7</b><small>P-018 con 19 % → 409<br><code>docs/historias/E2.md:177</code></small></div>
-        <div class="eslabon"><span>Spec</span><b>desbloqueo-vehiculos</b><small><code>openspec/specs/…/spec.md:62</code></small></div>
-        <div class="eslabon"><span>Test</span><b>[US-6] CA7</b><small><code>http/desbloqueo.test.ts:113</code></small></div>
-        <div class="eslabon"><span>Commit</span><b>3760efb</b><small>dominio <code>validarDesbloqueo</code><br>PR #58 · revisor APROBADO</small></div>
-      </div>
-      <div class="cols2 mt">
-        <div><div class="big">${esc(cifra('tests con [US-n]'))}</div><p>tests con el id de su historia en el nombre</p></div>
-        <div><div class="big">${changesArchivados}</div><p>changes de OpenSpec archivados en <code>openspec/specs/</code>, la fuente de verdad</p></div>
+      <div class="epicas">
+        <span>E1 · Estaciones y flota</span><span>E2 · Préstamo y devolución</span><span>E3 · Tarifas, bonos y penalizaciones</span><span>E4 · Incidencias, mantenimiento y panel</span>
+        <span class="cr">CR1 · Zonas y devolución libre</span><span class="cr">CR2 · Rebalanceo y tareas del operario</span>
       </div>`,
-    notas: 'Brad o Nacho. La spec va antes que el código: /spec deja los tests en rojo y /implementar no puede tocarlos. verificar.js comprueba que cada CA tiene su test y que ningún test cambió desde la spec.',
+    notas: 'Nacho · 20 s. Qué es BiciCampus: tres roles (usuario, operario y gestor) y el alcance: cuatro épicas y dos cambios de requisitos que llegaron a mitad del hackathon. Reglas de negocio muy precisas (batería mínima, importes en céntimos, orden de los errores). La app no lleva IA.',
   },
   {
-    tag: 'C · Guardarraíles y calidad',
+    tag: 'A · Diseño del sistema',
     html: `
-      <h2>Nadie aprueba su propio trabajo</h2>
-      <div class="cols2">
-        <ul class="checks">
-          <li><b>2 puertas humanas:</b> la spec (otra persona aprueba) y el merge (otra persona fusiona).</li>
-          <li><b>Tests intactos:</b> <code>verificar.js</code> compara árboles spec↔HEAD; un test tocado bloquea la historia.</li>
-          <li><b>Revisor independiente:</b> subagente solo lectura; quien escribe el código no lo valida (ADR-005).</li>
-          <li><b>Topes de reintento:</b> 2 al refinar, 3 al implementar, 2 tras un rechazo. Después, decide una persona.</li>
-          <li><b>Permisos y presupuesto:</b> reglas <code>deny</code> en <code>settings.json</code>; el hook <code>budget.js</code> avisa al 70&nbsp;% y pide confirmación al 90&nbsp;% antes de lanzar subagentes.</li>
-        </ul>
-        <div>
-          <div class="col-tit">Auditoría de seguridad por épica <span>Opus</span></div>
-          <div class="auditorias">${auditorias.map((a) => `<div class="aud ${a.veredicto === 'APROBADO' ? 'ok' : 'ko'}"><b>${a.epica}</b>${esc(a.veredicto)}</div>`).join('')}</div>
-          <p class="nota">Sus hallazgos se corrigieron con tests nuevos y tres ADR (014–016), sin editar ningún test existente.</p>
-        </div>
+      <h2>La arquitectura en números</h2>
+      <p class="sub">Todo lo orquesta un único comando, <code>/ciclo</code>, que se para en 2 puertas humanas</p>
+      <div class="piezas">
+        <div class="pieza subagente"><div class="big">${subagentes.length}</div><b>subagentes</b><p>Contexto aislado. Solo donde hace falta independencia</p><div class="fichas">${fichas(subagentes)}</div></div>
+        <div class="pieza skill"><div class="big">${skills.length}</div><b>skills</b><p>En la propia sesión${skillsOpenspec ? `, más ${skillsOpenspec} de OpenSpec` : ''}</p><div class="fichas">${fichas(skills)}</div></div>
+        <div class="pieza script"><div class="big">${scripts.length}</div><b>scripts</b><p>Lo mecánico, sin IA: 0 $</p><div class="fichas">${fichas(scripts)}</div></div>
       </div>`,
-    notas: 'Javier. Cómo se verifica la seguridad: un subagente Opus de solo lectura por épica (zod, SQL preparado, secretos, npm audit, errores sin detalles internos). Ejemplo: encontró una devolución sin transacción y GET /tareas abierto a cualquier rol.',
+    notas: `Nacho · 20 s. Regla de diseño: script > skill > subagente. ${scripts.length} scripts hacen lo mecánico gratis; ${skills.length} skills trabajan en la sesión; solo ${subagentes.length} subagentes, donde hace falta aislar contexto o independencia (el revisor y el auditor no pueden editar). /ciclo es un comando porque un subagente no lanza subagentes.`,
   },
-  {
-    tag: 'D · Adaptabilidad',
-    html: `
-      <h2>Los CR entran por el mismo flujo</h2>
-      <p class="sub">Nunca se parchea código: el CR modifica las specs y deja los tests en rojo antes de tocar código.</p>
-      <div class="cols2">
-        <div class="cr">
-          <div class="col-tit">CR1 · Zonas y devolución libre</div>
-          <div class="linea"><span>${esc(crs.CR1?.descarga ?? '—')}</span>descargado</div>
-          <div class="linea"><span>${esc(crs.CR1?.entrada[0] ?? '—')}</span>historias publicadas</div>
-          <div class="linea"><span>${esc(crs.CR1?.entrada[1] ?? '—')}</span><code>/cambio</code> sobre la spec ya aprobada de US-12</div>
-          <p>Nuevas US-9, US-10 y US-11; 10 criterios nuevos en 6 historias existentes; change <code>${esc(crs.CR1?.change ?? '—')}</code>.</p>
-        </div>
-        <div class="cr">
-          <div class="col-tit">CR2 · Rebalanceo y tareas del operario</div>
-          <div class="linea"><span>${esc(crs.CR2?.descarga ?? '—')}</span>descargado</div>
-          <div class="linea"><span>${esc(crs.CR2?.entrada[0] ?? '—')}</span>borrador del analista</div>
-          <div class="linea"><span>${esc(crs.CR2?.entrada[1] ?? '—')}</span>publicado con informe de impacto (esperó a E4)</div>
-          <p>Cruza E1, E2, E4 y CR1. Añade US-23 a US-29 y modifica US-22 dentro de su propia spec, sin change aparte.</p>
-        </div>
-      </div>
-      <div class="flujo-cr"><code>epica.mjs CRn</code> → <code>impacto.js</code> (qué reglas, specs y tests toca) → <code>/cambio</code> (change + historias reabiertas + tests en rojo) → paso 4</div>
-      <p class="honesto"><b>Lo que aprendimos:</b> el informe de impacto sobrestima (lista historias que solo comparten un código de error); el alcance real lo acota una persona. Y CR1 nos hizo mejorar un agente: el analista pasó a Sonnet con evidencia (LEC-004).</p>`,
-    notas: 'Héctor. Tramo 3 · 1 min. No decir «ningún agente se tocó»: el git log de .claude/agents lo desmiente. Mensaje: los cambios entran por el mismo flujo y las lecciones vuelven al sistema como commits con su test.',
-  },
+  diapoDiagrama(
+    'v1',
+    'v1 · El primer diseño: tres puertas humanas',
+    'Nacho. El primer /ciclo: aprobar historias (puerta 1), aprobar la spec (puerta 2) y fusionar (puerta 3). Verificar y revisar iban juntos, con una sola vuelta atrás. Verde = script (0 $), azul = IA, rojo = persona.',
+  ),
+  diapoDiagrama(
+    'v2',
+    'v2 · Quitamos la aprobación de historias (ADR-010)',
+    'Nacho. El stakeholder pidió quitar la aprobación de historias, que era el principal atasco: el refinado de criterios pasó a /spec. Cada paso tiene responsable y cada vuelta atrás tiene tope; si se agota, para y decide una persona.',
+  ),
+  diapoDiagrama(
+    'v3',
+    'v3 · El flujo final: 2 puertas humanas, 3 subagentes',
+    'Nacho. Por historia: el analista escribe las historias, /spec deja la spec y los tests en rojo, otra persona la aprueba (puerta 1), /implementar las pone en verde, verificar.js comprueba que ningún test se tocó, el revisor da su veredicto sin poder editar y otra persona fusiona (puerta 2). Al cerrar la épica, el auditor de seguridad en Opus. Los pasos mecánicos (descargar la épica, publicar issues, archivar la spec, índice de trazabilidad) son scripts de 0 $ y no salen en el diagrama.',
+  ),
   {
     tag: 'F · Producto',
-    clase: 'demo',
+    clase: 'video',
     html: `
-      <h2>Demo en vivo</h2>
-      <p class="sub"><code>/ciclo</code> avanza una historia y <b>se para</b> en la puerta humana · test en rojo → verde</p>
-      <div class="galeria">${imgs.map((i) => `<figure><img src="${i.src}" alt="${esc(i.nombre)}"><figcaption>${esc(i.nombre.replace(/^\d+-|\.png$/g, '').replace(/-/g, ' '))}</figcaption></figure>`).join('')}</div>
-      <p class="fuente">Capturas de respaldo de <code>main</code> (USUARIO · OPERARIO · GESTOR). E1–E4, CR1 y CR2 funcionando.</p>`,
-    notas: 'Nacho · 2 min. Si la demo falla, enseñar estas capturas y decirlo sin disculparse. Parar en la puerta 2 y enseñar el test en rojo y después en verde.',
+      <h2>La app funcionando: usuario, operario y gestor</h2>
+      <div class="video-marco">${video ? `<video src="${video}" muted playsinline controls preload="auto"></video>` : '<p>Sin vídeo</p>'}</div>`,
+    notas: 'Nacho. Usuario: reserva y desbloquea P-001, lo devuelve en una zona libre (0,65 € + 1,00 € de recargo), busca, reporta una incidencia y contrata un bono. Operario: pasa la incidencia a reparación, ejecuta el rebalanceo, toma una tarea y recoge el patinete. Gestor: el panel de flota con el viaje y los ingresos.',
   },
   {
     tag: 'E · Eficiencia · F · Producto',
     html: `
-      <h2>Cifras <small>(todas salen de <code>docs/evidencias/generados/cifras.md</code>)</small></h2>
+      <h2>Cifras</h2>
       <div class="kpis">
         <div class="kpi"><div class="big">${esc(cifra('historias fusionadas'))}/${esc(cifra('historias'))}</div><p>historias fusionadas</p></div>
-        <div class="kpi"><div class="big">${esc(cifra('tests con [US-n]'))}</div><p>tests con <code>[US-n]</code></p></div>
         <div class="kpi"><div class="big">${esc(cifra('reglas en el índice'))}</div><p>reglas trazadas</p></div>
-        <div class="kpi"><div class="big">${esc(cifra('CR absorbidos'))}</div><p>CR absorbidos</p></div>
         <div class="kpi"><div class="big">${esc(costeTotal)} $</div><p>coste total ${etiquetaCoste}</p></div>
         <div class="kpi"><div class="big">${esc(costeHist)} $</div><p>por historia ${etiquetaCoste}</p></div>
-      </div>
-      <p class="fuente">Presupuesto: 50 $ por persona. Si una cifra no está en <code>cifras.md</code>, no se dice.</p>`,
+      </div>`,
     notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar.',
   },
   {
-    tag: 'E · Eficiencia',
+    tag: '',
+    clase: 'despedida',
     html: `
-      <h2>El modelo adecuado a cada tarea, con medida</h2>
-      <table class="tabla">
-        <tr><th>Modelo</th><th>Para qué</th><th>Piezas</th></tr>
-        <tr><td class="s">ninguno · 0 $</td><td>Todo lo determinista</td><td>epica, publicar, aprobar, verificar, indices, impacto, evidencias, pitch</td></tr>
-        <tr><td class="a">Sonnet</td><td>Requisitos, specs, código, revisión</td><td>analista, revisor y las skills</td></tr>
-        <tr><td class="m">Opus</td><td>Solo donde un fallo no lo recupera nadie</td><td>auditor-seguridad, una vez por épica (coste acotado)</td></tr>
-      </table>
-      <div class="cols2 mt">
-        <div class="cmp"><div class="col-tit">Analista sobre CR1 (LEC-004)</div>
-          <table class="tabla mini"><tr><th></th><th>Haiku</th><th>Sonnet</th></tr>
-          <tr><td>criterios</td><td>23</td><td><b>41</b></td></tr>
-          <tr><td>tokens</td><td>63.444</td><td><b>46.486</b></td></tr></table>
-          <p class="nota">Sonnet cubrió los valores de E3 y el orden de validación con menos tokens: subimos el analista con evidencia, no por intuición.</p></div>
-        <div><div class="col-tit">Lo que fue caro</div>
-          <p>El coste se concentra en pocas sesiones, no en las piezas automatizadas: los scripts cuestan 0 $. Detalle por persona y reflexión en <code>docs/evidencias/coste.md</code>.</p></div>
-      </div>`,
-    notas: 'Héctor. «Lo que se puede calcular, no lo pagamos en tokens». Haiku bastó en E1 y E2 (LEC-001, LEC-003); en CR, que cruza épicas, Sonnet fue claramente mejor.',
-  },
-  {
-    tag: 'Lecciones',
-    html: `
-      <h2>Qué aprendimos y qué cambiaríamos</h2>
-      <div class="lecciones">
-        <div><b>Quitamos la puerta 1</b><p>Aprobar historias antes de publicarlas era el principal atasco. El refinado pasó a <code>/spec</code> (ADR-010).</p></div>
-        <div><b>La puerta 2 se aprueba, no se fusiona</b><p>Fusionar una spec con tests en rojo puso <code>main</code> en rojo. Por eso <code>/aprobar</code> mira el Approve y no toca <code>main</code>.</p></div>
-        <div><b>Convención no basta</b><p>Hubo autofusiones sin review. Cambiaríamos: protección de rama en GitHub, no solo la regla escrita.</p></div>
-        <div><b>Los scripts también se revisan</b><p><code>verificar.js</code> tenía dos agujeros que encontró una persona; hoy cada uno tiene su test.</p></div>
-      </div>
-      <p class="honesto"><b>Qué no automatizamos, a propósito:</b> decidir qué requisito cambia y aprobar cada puerta. Eso lo decide siempre una persona.</p>`,
-    notas: 'Brad o Javier · tramo 5 · 30 s. Fuente: docs/evidencias/lecciones.md y .claude/memory/lecciones.md.',
-  },
-  {
-    tag: 'G · Equipo',
-    clase: 'cierre',
-    html: `
-      <h2>Quién diseñó qué</h2>
-      <div class="reparto">
-        <div><b>Nacho</b><span>Orquestación</span><small><code>/ciclo</code>, <code>epica</code>, <code>/spec</code></small></div>
-        <div><b>Marcos</b><span>Requisitos</span><small><code>analista</code>, <code>publicar</code></small></div>
-        <div><b>Brad</b><span>Implementación</span><small><code>/implementar</code>, <code>indices</code></small></div>
-        <div><b>Javier</b><span>Calidad</span><small><code>verificar</code>, <code>revisor</code>, <code>auditor-seguridad</code></small></div>
-        <div><b>Héctor</b><span>Cambio y entrega</span><small><code>impacto</code>, <code>/cambio</code>, <code>evidencias</code></small></div>
-      </div>
-      <p class="lema final">«Lo que se puede calcular, no lo pagamos en tokens.»</p>
-      <p class="fuente">Preguntas: cada persona responde de su pieza.</p>`,
-    notas: 'Preguntas probables: ¿por qué /ciclo es un comando? (Nacho) · ¿cómo sabe el analista qué historias tocar? (Marcos) · ¿por qué indices es determinista? (Brad) · ¿qué pasa si impacto.js no encuentra la regla? (Héctor) · ¿cómo se verifica la seguridad? (Javier).',
+      <blockquote class="cita-final">«Creo que la mayoría de la gente subestima lo radical que puede llegar a ser el lado positivo de la IA, igual que subestima lo graves que pueden ser los riesgos.»<cite>Dario Amodei · <i>Machines of Loving Grace</i>, 2024</cite></blockquote>`,
+    notas: 'Despedida. Leer la cita despacio y cerrar: por eso el sistema tiene puertas humanas y topes; el potencial es enorme y los riesgos también. Gracias.',
   },
 ];
 
@@ -441,10 +340,12 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .evento{color:var(--ocre);letter-spacing:.1em;text-transform:uppercase;font-size:15px}
 .lema{font-size:26px;line-height:1.4;color:#cfd8e1;max-width:900px}.equipo{margin-top:36px;font-size:20px;color:var(--suave)}
 .pie-portada{position:absolute;bottom:40px;font-size:15px;color:var(--suave)}
-.dio-marco{flex:1;min-height:0;background:#fff;border-radius:12px;padding:8px;display:flex;justify-content:center}
+.dio-marco{flex:1;min-height:0;background:radial-gradient(ellipse at 50% -10%,#16273a 0,#0b1219 62%);border:1px solid #ffffff17;border-radius:14px;padding:10px;display:flex;justify-content:center;box-shadow:0 18px 40px #0008}
 .dio{height:100%;width:auto;max-width:100%}
+.video{padding:30px 40px 34px}.video h2{font-size:26px;margin-bottom:8px}.video .fuente{margin-top:6px}
+.video-marco{flex:1;min-height:0;display:flex;justify-content:center}.video-marco video{height:100%;max-width:100%;border-radius:12px;background:#000}
 .dio-txt{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;font-family:system-ui,sans-serif;padding:2px 4px}
-.dio-etq{background:#fff;padding:0 3px;line-height:1.15}
+.dio-etq{background:#0d1620;padding:0 4px;border-radius:4px;line-height:1.15}
 .diagrama{padding:30px 40px 34px}.diagrama h2{font-size:26px;margin-bottom:8px}.diagrama .fuente{margin-top:6px}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .col{background:var(--panel);border:1px solid #ffffff14;border-top-width:4px;border-radius:12px;padding:18px 20px;border-top:4px solid}.col p{font-size:17px;color:#cfd8e1;line-height:1.45;margin:6px 0 0}
@@ -471,7 +372,11 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
 .galeria figure{min-height:0;margin:0;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;width:100%;margin:0 auto}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rol-c{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--azul);border-radius:12px;padding:24px 24px 20px}.rol-c b{font-size:28px}.rol-c p{margin:10px 0 0;color:var(--suave);font-size:18px;line-height:1.45}.rol-c.operario{border-top-color:var(--ocre)}.rol-c.gestor{border-top-color:var(--verde)}
+.piezas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pieza{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--c);border-radius:12px;padding:24px 24px 22px}.pieza .big{font-size:76px;color:var(--c)}.pieza b{display:block;font-size:26px;margin-top:2px}.pieza p{margin:6px 0 16px;color:var(--suave);font-size:17px;line-height:1.4}.pieza.subagente{--c:#bb96f2}.pieza.skill{--c:#6ea6f0}.pieza.script{--c:#5cc27a}.fichas{display:flex;flex-wrap:wrap;gap:7px}.fichas code{font-size:14px;padding:4px 9px;border-radius:6px;background:#ffffff0d;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:#dbe4ec}
+.epicas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.epicas span{background:#ffffff0d;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;font-size:16px}.epicas span.cr{border-color:var(--ocre);color:var(--ocre)}
+.despedida{justify-content:center;align-items:center;background:radial-gradient(circle at 50% 35%,#24425e 0,var(--bg) 62%)}.cita-final{margin:0;max-width:1020px;font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--txt)}.cita-final cite{display:block;margin-top:34px;font-size:19px;font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--ocre)}
 .kpi{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:28px 24px}.kpi p{margin:6px 0 0;color:var(--suave);font-size:19px}.kpi .big{font-size:64px}
 .parcial{display:block;margin-top:6px;color:var(--rojo);font-size:13px;font-weight:600}
 .lecciones{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lecciones div{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:20px 22px}.lecciones{margin-bottom:22px}
@@ -490,20 +395,21 @@ const js = `
 const s=[...document.querySelectorAll('.slide')],barra=document.querySelector('.barra'),notas=document.querySelector('.notas');
 let i=Math.max(0,Math.min(s.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function ir(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>{e.classList.toggle('activa',k===i);e.classList.toggle('previa',k<i)});
-barra.style.width=((i+1)/s.length*100)+'%';notas.textContent=s[i].dataset.notas||'';history.replaceState(null,'','#'+(i+1))}
+barra.style.width=((i+1)/s.length*100)+'%';notas.textContent=s[i].dataset.notas||'';history.replaceState(null,'','#'+(i+1));
+document.querySelectorAll('video').forEach(v=>{if(s[i].contains(v)){v.currentTime=0;v.defaultPlaybackRate=v.playbackRate=2;v.play().catch(()=>{})}else v.pause()})}
 function escala(){const k=Math.min(innerWidth/1280,innerHeight/720);s.forEach(e=>e.style.scale=k)}
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ir(i+1)}
 else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(i-1)}
 else if(e.key==='Home')ir(0);else if(e.key==='End')ir(s.length-1);
 else if(e.key==='n'||e.key==='N')document.body.classList.toggle('con-notas');
 else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
-addEventListener('click',e=>{if(e.target.closest('a'))return;ir(e.clientX>innerWidth/3?i+1:i-1)});
+addEventListener('click',e=>{if(e.target.closest('a,video'))return;ir(e.clientX>innerWidth/3?i+1:i-1)});
 addEventListener('resize',escala);escala();ir(i);
 `;
 
-// Lo que va entre el título y la fuente se centra en vertical (portada y diagrama tienen su propia maqueta).
+// Lo que va bajo el título se centra en vertical (portada, diagrama y vídeo tienen su propia maqueta).
 function cuerpo(d) {
-  if (['portada', 'diagrama', 'demo'].includes(d.clase)) return d.html;
+  if (['portada', 'diagrama', 'video'].includes(d.clase)) return d.html;
   const m = d.html.match(/^([\s\S]*?<\/h2>\s*(?:<p class="sub">[\s\S]*?<\/p>)?)([\s\S]*?)(<p class="fuente">[\s\S]*)?$/);
   return m ? `${m[1]}<div class="cuerpo">${m[2]}</div>${m[3] || ''}` : d.html;
 }
@@ -526,5 +432,4 @@ ${diapositivas
 writeFileSync(SALIDA, html);
 console.log(`OK → ${SALIDA} (${diapositivas.length} diapositivas, ${(html.length / 1024).toFixed(0)} KB)`);
 console.log(`  coste: ${costeCompleto ? 'completo' : `PARCIAL (faltan ${faltanCoste.join(', ')})`}`);
-console.log(`  auditorías: ${auditorias.map((a) => `${a.epica} ${a.veredicto}`).join(', ')}`);
 if (avisos.length) console.log(`  ${avisos.length} aviso(s): revisa antes de presentar.`);
