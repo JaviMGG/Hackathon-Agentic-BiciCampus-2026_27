@@ -11,7 +11,7 @@ Las piezas se pasan rutas de fichero, nunca contenido. Antes de decidir algo, le
 
 Dos puertas humanas: la spec (PUERTA 2) y el merge (PUERTA 3). Conservan su número.
 
-1. `scripts/epica.js Ex` → `docs/epicas/Ex.md`
+1. `scripts/epica.mjs Ex` → `docs/epicas/Ex.md`
 2. Agente analista (sonnet) + skill `gherkin` → `docs/historias/Ex.md`
    PUERTA 1 eliminada por feedback del stakeholder (ADR-010, 02-dic 18:45); el refinado de criterios pasa a /spec.
 3. `npm run publicar -- Ex` (sin parar) → issues `[US-n]` con labels + `estado.md`.
@@ -26,20 +26,20 @@ Dos puertas humanas: la spec (PUERTA 2) y el merge (PUERTA 3). Conservan su núm
 7. Agente revisor (sonnet, solo lectura) → `docs/qa/us-n.md` con VEREDICTO.
    Si rechaza, vuelve al paso 5 (máx. 2 veces).
    **PUERTA 3:** una persona acepta y fusiona el PR (`Closes #n`, CI en verde)
-8. `scripts/indices.js` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
+8. `scripts/indices.mjs` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
 9. Al cerrar la épica: agente auditor-seguridad (opus, solo lectura) → `docs/qa/seguridad-Ex.md`
-10. `scripts/evidencias.js` + skill `entrega` → `docs/evidencias/`
+10. `scripts/evidencias.mjs` (`npm run evidencias`) → `docs/evidencias/`
 
 ## Cambios de requisitos (CR1, CR2)
 
-Nunca se parchea código. `scripts/epica.js CRn` → `scripts/impacto.js` (qué reglas toca) →
+Nunca se parchea código. `scripts/epica.mjs CRn` → `scripts/impacto.js` (qué reglas toca) →
 skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4.
 
 ## Subagentes (3)
 
 - **analista** (sonnet): Read, Grep, Write. Aísla la épica entera. Redacta requisitos y criterios: es trabajo de requisitos, que ADR-006 asigna a Sonnet.
 - **revisor** (sonnet): `Read, Grep, Glob, Bash(git diff *)`. Sin Edit ni Write. Quien escribe el código no lo valida. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/us-n.md`.
-- **auditor-seguridad** (opus): `Read, Grep, Glob, Bash(npm audit *), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
+- **auditor-seguridad** (opus): `Read, Grep, Glob, Bash(npm audit --json), Bash(git diff *)`. Sin Edit ni Write. Una vez por épica. Devuelve el informe; quien lo invoca lo guarda en `docs/qa/seguridad-Ex.md`.
 
 ### Por qué Opus en `auditor-seguridad` y Sonnet en `revisor`
 
@@ -49,7 +49,7 @@ skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4
 ## Skills y comandos
 
 `/ciclo` (orquestador; es comando porque un subagente no lanza subagentes), `gherkin`, `/spec`,
-`/implementar`, `reglas-dominio` (bajo demanda), `/cambio`, `memoria`, `entrega`.
+`/implementar`, `/aprobar` (puerta 2), `reglas-dominio` (bajo demanda), `/cambio`, `memoria`.
 
 ## Reglas de dominio (ver skill `reglas-dominio`)
 
