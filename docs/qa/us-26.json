@@ -1,6 +1,6 @@
 {
   "historia": "US-26",
-  "generadoEn": "2026-12-03T12:47:14.354Z",
+  "generadoEn": "2026-12-03T13:05:05.498Z",
   "fuenteCriterios": "docs\\historias\\CR2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -52,6 +52,10 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/domain/reserva-vehiculo.test.ts",
+        "de": "origin/us-4-reservar-un-vehiculo"
+      },
+      {
         "fichero": "apps/api/src/http/bloqueo.test.ts",
         "de": "origin/main"
       },
@@ -61,7 +65,7 @@
       },
       {
         "fichero": "apps/api/src/http/cuenta.test.ts",
-        "de": "origin/us-11-recoger-un-vehiculo-fuera-de"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/desbloqueo.test.ts",
@@ -69,7 +73,7 @@
       },
       {
         "fichero": "apps/api/src/http/devolucion-libre.test.ts",
-        "de": "origin/us-9-devolver-un-patinete-en-zona"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/devolucion.test.ts",
@@ -100,16 +104,28 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/http/rebalanceo-recoger-recargar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-reponer-retirar.test.ts",
+        "de": "origin/main"
+      },
+      {
         "fichero": "apps/api/src/http/rebalanceo.test.ts",
         "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/recoger.test.ts",
-        "de": "origin/us-11-recoger-un-vehiculo-fuera-de"
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/reservas.test.ts",
+        "de": "origin/us-4-reservar-un-vehiculo"
       },
       {
         "fichero": "apps/api/src/http/zonas.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       }
     ]
   },
@@ -131,6 +147,12 @@
       ]
     },
     {
+      "codigo": "FUERA_DE_SERVICIO",
+      "ficheros": [
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
       "codigo": "INTERNAL_ERROR",
       "ficheros": [
         "apps\\api\\src\\app.ts"
@@ -145,8 +167,10 @@
         "apps\\api\\src\\application\\devolucion.ts",
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
-        "apps\\api\\src\\http\\estaciones.ts"
+        "apps\\api\\src\\http\\estaciones.ts",
+        "apps\\api\\src\\http\\reservas.test.ts"
       ]
     },
     {
@@ -167,6 +191,7 @@
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
         "apps\\api\\src\\application\\zonas.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
       ]
@@ -193,6 +218,7 @@
     "BONO_BASICO",
     "BONO_PLUS",
     "BONO_YA_ACTIVO",
+    "CUPO_OPERARIO",
     "DESCRIPCION_INVALIDA",
     "DEVOLUCION_LIBRE_BLOQUEADA",
     "DEVOLUCION_LIBRE_NO_PERMITIDA",
@@ -219,6 +245,7 @@
     "TRANSICION_INVALIDA",
     "USUARIO",
     "USUARIO_BLOQUEADO",
+    "VEHICULOS_INSUFICIENTES",
     "VEHICULO_NO_DISPONIBLE",
     "ZONA_PROHIBIDA"
   ],
@@ -226,8 +253,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 216,
-      "pasados": 216,
+      "total": 267,
+      "pasados": 267,
       "fallidos": 0
     },
     {
