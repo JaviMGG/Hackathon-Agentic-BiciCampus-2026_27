@@ -25,7 +25,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
-| US-7 | #21 | E2 | implementada | us-7-devolver-un-vehiculo | verificar US-7 (tras fusionar #58) | — |
+| US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | revisada | us-10-crear-zonas-de-devolucion-libre | puerta 3: fusionar PR #62 (otra persona, --merge, en orden del tren) | 2026-12-03 |
@@ -40,7 +40,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-20 | #69 | E4 | revisada | us-20-avanzar-el-estado-de-una | puerta 3: fusionar PR #98 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-21 | #70 | E4 | revisada | us-21-resolver-una-incidencia-y-devolver | puerta 3: fusionar PR #99 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
+| US-22 | #71 | E4 | revisada | us-22-consultar-el-panel-de-flota | puerta 3: fusionar PR #90 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |
 | US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
 | US-25 | #77 | CR2 | aprobada | us-25-generar-tareas-de-recogida-y | /spec US-25 | — |
