@@ -88,7 +88,7 @@ export function efectoDeReporte(gravedad: Gravedad, estadoVehiculo: EstadoVehicu
   return { vehiculoEstado: 'AVERIADO', anularReserva: estadoVehiculo === 'RESERVADO' };
 }
 
-type IncidenciaDelVehiculo = Pick<Incidencia, 'usuarioId' | 'gravedad' | 'estado'> & { creadaEn: Date };
+export type IncidenciaDelVehiculo = Pick<Incidencia, 'usuarioId' | 'gravedad' | 'estado'> & { creadaEn: Date };
 
 /** E4 R5: al devolverlo, un vehículo con alguna GRAVE sin resolver queda AVERIADO en lugar de DISPONIBLE. */
 export function estadoTrasDevolver(incidenciasDelVehiculo: IncidenciaDelVehiculo[]): 'AVERIADO' | 'DISPONIBLE' {

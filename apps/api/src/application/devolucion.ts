@@ -4,7 +4,13 @@ import type { Bono, TipoBono } from '../domain/bonos.js';
 import { cobrarPrestamo, pagadoEnDia, type CobroPrestamo, type CobroRegistrado } from '../domain/cobro.js';
 import { devolucionesLibresRecientes, validarDevolucionLibre, type ErrorDevolucionLibre } from '../domain/devolucion-libre.js';
 import { bateriaTrasDevolver, cerrarPrestamo, validarDevolucion, type ErrorDevolucion } from '../domain/devolucion.js';
-import { estadoTrasDevolver, viajeSinCobro, type EstadoIncidencia, type Gravedad } from '../domain/incidencias.js';
+import {
+  estadoTrasDevolver,
+  viajeSinCobro,
+  type EstadoIncidencia,
+  type Gravedad,
+  type IncidenciaDelVehiculo,
+} from '../domain/incidencias.js';
 import type { TipoVehiculo } from '../domain/tarifas.js';
 import type { Db } from '../infra/db.js';
 
@@ -67,8 +73,6 @@ function prestamoADevolver(
   if (prestamo.usuarioId === usuarioId && prestamo.estado !== 'EN_CURSO') return { ok: false, code: 'NO_ENCONTRADO' };
   return { ok: true, prestamo };
 }
-
-type IncidenciaDelVehiculo = Parameters<typeof estadoTrasDevolver>[0][number];
 
 /** Incidencias del vehículo: deciden si queda AVERIADO (E4 R5) y si el viaje se cobra (E4 R7). */
 function incidenciasDelVehiculo(db: Db, vehiculoId: string): IncidenciaDelVehiculo[] {
