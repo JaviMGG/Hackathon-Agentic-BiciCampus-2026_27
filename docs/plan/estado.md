@@ -24,7 +24,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
-| US-6 | #20 | E2 | implementada | us-6-desbloquear-un-vehiculo-disponible-sin | npm run verificar -- US-6 | — |
+| US-6 | #20 | E2 | verificada | us-6-desbloquear-un-vehiculo-disponible-sin | agente revisor | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
 | US-8 | #22 | E2 | aprobada | us-8-caducar-reservas-y-marcar-prestamos | /spec US-8 | — |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
