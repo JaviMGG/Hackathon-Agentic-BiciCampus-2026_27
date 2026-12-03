@@ -1,6 +1,6 @@
 // Cobro de un préstamo al devolverlo (US-12, E3 R1–R3). Funciones puras: el reloj no se lee aquí.
-// Compone la tarifa de tarifas.ts y el bono vigente de bonos.ts. El recargo por exceso es de US-13.
-import { calcularImporte, minutosFacturables, type TipoVehiculo } from './tarifas.js';
+// Compone la tarifa de tarifas.ts, el bono vigente de bonos.ts y el recargo por exceso (US-13, E3 R4).
+import { calcularTotal, esExcedido, minutosFacturables, type TipoVehiculo } from './tarifas.js';
 import { bonoVigente, fechaMadrid, type Bono, type TipoBono } from './bonos.js';
 
 export interface CobroPrestamoEntrada {
@@ -19,19 +19,26 @@ export interface CobroPrestamo {
   recargoCent: number;
   totalCent: number;
   bonoAplicado: TipoBono | null;
+  /** E2 R12: el préstamo duró más de 4 h (exactamente 4 h 00 min no cuenta). */
+  excedido: boolean;
 }
 
-/** Importe del préstamo al devolverlo. Sin recargo: lo calcula US-13. */
+/**
+ * Cobro del préstamo al devolverlo. Primero tarifa, bono y tope diario (US-12); el recargo por exceso
+ * se suma al final y no cuenta para el tope (E3 R4), porque pagadoEnDia solo suma importeCent.
+ */
 export function cobrarPrestamo(e: CobroPrestamoEntrada): CobroPrestamo {
   const duracionMs = e.fin.getTime() - e.inicio.getTime();
   const bono = bonoVigente(e.bonos, e.inicio);
-  const { importeCent } = calcularImporte({
+  const excedido = esExcedido(duracionMs);
+  const { importeCent, recargoCent, totalCent } = calcularTotal({
     tipo: e.tipo,
     minutos: minutosFacturables(duracionMs),
     bono,
     pagadoHoyCent: e.pagadoHoyCent,
+    excedido,
   });
-  return { importeCent, recargoCent: 0, totalCent: importeCent, bonoAplicado: bono };
+  return { importeCent, recargoCent, totalCent, bonoAplicado: bono, excedido };
 }
 
 export interface CobroRegistrado {
