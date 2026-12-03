@@ -1,0 +1,195 @@
+{
+  "historia": "US-8",
+  "generadoEn": "2026-12-03T11:42:03.674Z",
+  "fuenteCriterios": "docs\\historias\\E2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA1 el proceso libera una reserva caducada",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA2 una reserva de menos de 10 minutos no se caduca (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA3 el proceso marca como excedido un préstamo en curso de más de 4 h",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA4 el proceso no marca un préstamo en curso de exactamente 4 h (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA5 una reserva caduca exactamente a los 10 minutos (valor límite)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA6 una reserva ya desbloqueada no se caduca",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA7 la ejecución informa de lo que ha hecho",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-8] POST /api/mantenimiento/ejecutar [US-8] CA8 ejecutar el proceso otra vez no repite el marcado",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "e97b2a8a6a1eb42ad2e052167c3607f7efc96a49",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 89,
+      "pasados": 89,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
