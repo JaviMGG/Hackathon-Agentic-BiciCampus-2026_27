@@ -60,6 +60,9 @@ function faltanVehiculos(e: Estacion, vehiculos: VehiculoConBateria[]): boolean 
   return reservables * 4 < e.capacidad;
 }
 
+/** Tipos cuya condición evalúa el proceso. W10 no puede cancelar una tarea de un tipo sin evaluar. */
+const TIPOS_EVALUADOS: ReadonlySet<TipoTarea> = new Set<TipoTarea>(['REPONER']);
+
 /** Tareas cuya condición se cumple ahora en las estaciones activas (W1). */
 function tareasNecesarias({ estaciones, vehiculos }: EstadoRebalanceo): NuevaTarea[] {
   return estaciones
@@ -79,6 +82,8 @@ export function planificarRebalanceo(estado: EstadoRebalanceo, now: Date): PlanR
   return {
     ejecutado: true,
     crear: necesarias.filter((t) => !abiertas.has(clave(t))), // W5
-    cancelar: estado.tareas.filter((t) => t.estado === 'PENDIENTE' && !vigentes.has(clave(t))).map((t) => t.id), // W10
+    cancelar: estado.tareas
+      .filter((t) => t.estado === 'PENDIENTE' && TIPOS_EVALUADOS.has(t.tipo) && !vigentes.has(clave(t)))
+      .map((t) => t.id), // W10
   };
 }

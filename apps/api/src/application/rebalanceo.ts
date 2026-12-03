@@ -10,7 +10,8 @@ export interface ResultadoRebalanceo {
 }
 
 /** Caso de uso de US-23: lee el estado, pide el plan al dominio y lo guarda en una transacción. */
-export function ejecutarRebalanceo(db: Db, now: Date): ResultadoRebalanceo {
+export function ejecutarRebalanceo(db: Db, ahora: () => Date): ResultadoRebalanceo {
+  const now = ahora();
   return db.transaction((): ResultadoRebalanceo => {
     const estaciones = (
       db.prepare('SELECT id, nombre, capacidad, activa FROM estacion').all() as Array<{
