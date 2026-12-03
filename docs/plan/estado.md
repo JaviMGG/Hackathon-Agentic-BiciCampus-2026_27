@@ -38,7 +38,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-17 | #66 | E4 | revisada | us-17-reportar-una-incidencia-sobre-un | puerta 3: fusionar PR #95 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-20 | #69 | E4 | aprobada | us-20-avanzar-el-estado-de-una | /spec US-20 | — |
+| US-20 | #69 | E4 | revisada | us-20-avanzar-el-estado-de-una | puerta 3: fusionar PR #98 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-21 | #70 | E4 | aprobada | us-21-resolver-una-incidencia-y-devolver | /spec US-21 | — |
 | US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
 | US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |

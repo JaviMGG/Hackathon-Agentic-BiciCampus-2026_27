@@ -1,4 +1,5 @@
-// Casos de uso de incidencias: reportar (US-17) y consultar la cola (US-19). Leen el estado, llaman al dominio y guardan.
+// Casos de uso de incidencias: reportar (US-17), consultar la cola (US-19) y cambiar de estado (US-20). Leen el estado,
+// llaman al dominio y guardan.
 import { randomUUID } from 'node:crypto';
 import type { TipoVehiculo } from '../domain/estaciones.js';
 import {
@@ -7,6 +8,7 @@ import {
   ordenarCola,
   puedeAtenderIncidencias,
   validarReporte,
+  validarTransicion,
   type ErrorReporte,
   type EstadoIncidencia,
   type Gravedad,
@@ -129,4 +131,32 @@ export function consultarCola(db: Db, usuarioId: string, estado: EstadoIncidenci
       : db.prepare(`SELECT ${COLUMNAS_INCIDENCIA} FROM incidencia`).all()
   ) as FilaIncidencia[];
   return { ok: true, incidencias: ordenarCola(filas.map(aIncidencia)) };
+}
+
+export type ResultadoCambioEstado =
+  | { ok: true; incidencia: Incidencia }
+  | { ok: false; code: 'ROL_NO_AUTORIZADO' | 'TRANSICION_INVALIDA' | 'NO_ENCONTRADO' | 'PETICION_INVALIDA' };
+
+/** US-20: el OPERARIO avanza el estado de una incidencia. Primero el rol (R8) y después la transición (R9). */
+export function cambiarEstadoIncidencia(
+  db: Db,
+  incidenciaId: string,
+  usuarioId: string,
+  nuevo: EstadoIncidencia,
+): ResultadoCambioEstado {
+  const rol = rolDe(db, usuarioId);
+  if (!rol) return { ok: false, code: 'PETICION_INVALIDA' };
+  if (!puedeAtenderIncidencias(rol)) return { ok: false, code: 'ROL_NO_AUTORIZADO' };
+
+  const fila = db.prepare(`SELECT ${COLUMNAS_INCIDENCIA} FROM incidencia WHERE id = ?`).get(incidenciaId) as
+    | FilaIncidencia
+    | undefined;
+  if (!fila) return { ok: false, code: 'NO_ENCONTRADO' };
+
+  const error = validarTransicion(fila.estado, nuevo);
+  if (error) return { ok: false, code: error };
+
+  // Pasar a EN_REPARACION no toca el vehículo. Los efectos de RESUELTA (resueltaEn, vehículo, batería) son de US-21.
+  db.prepare('UPDATE incidencia SET estado = ? WHERE id = ?').run(nuevo, incidenciaId);
+  return { ok: true, incidencia: { ...aIncidencia(fila), estado: nuevo } };
 }
