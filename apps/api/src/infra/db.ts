@@ -63,6 +63,14 @@ export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
       expira_en TEXT NOT NULL,
       estado TEXT NOT NULL DEFAULT 'ACTIVA'
     );
+    -- E3 (diccionario): bono de 30 días, fechas YYYY-MM-DD en Europe/Madrid, ambos extremos incluidos.
+    CREATE TABLE IF NOT EXISTS bono (
+      id TEXT PRIMARY KEY,
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      tipo TEXT NOT NULL CHECK (tipo IN ('BASICO', 'PLUS')),
+      desde TEXT NOT NULL,
+      hasta TEXT NOT NULL
+    );
   `);
   return db;
 }
@@ -126,11 +134,11 @@ const USUARIOS: Array<[string, string, 'USUARIO' | 'OPERARIO' | 'GESTOR']> = [
   ['u5', 'Joan Martí', 'GESTOR'],
 ];
 
-/** Semilla de E2: usuarios u1–u5 sin préstamos ni reservas. Idempotente: borra y vuelve a crear. */
+/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas ni bonos. Idempotente: borra y vuelve a crear. */
 export function sembrarE2(db: Db): void {
   const insertarUsuario = db.prepare('INSERT INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
   db.transaction(() => {
-    db.exec('DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM usuario;');
+    db.exec('DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM bono; DELETE FROM usuario;');
     for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }
