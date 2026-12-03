@@ -34,7 +34,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-13 | #41 | E3 | revisada | us-13-cobrar-el-recargo-por-exceso | puerta 3: fusionar PR #91 | — |
 | US-14 | #42 | E3 | revisada | us-14-contratar-un-bono | puerta 3: fusionar PR #92 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
-| US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
+| US-16 | #44 | E3 | revisada | us-16-bloquear-al-usuario-tras-dos | puerta 3: fusionar PR #94 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-17 | #66 | E4 | revisada | us-17-reportar-una-incidencia-sobre-un | puerta 3: fusionar PR #95 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
