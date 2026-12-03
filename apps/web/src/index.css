@@ -59,9 +59,28 @@
   --neutro: #4d4535;
   --neutro-fondo: #ece4d3;
 
+  /* Variantes de superficie y de estado */
+  --cabecera-texto: #d9edf9;
+  --foco-cabecera: #ffd54a;
+  --placeholder: #7b6c4f;
+  --rol-operario: #9a3c06;
+  --patinete-tinte: #fde7d6;
+  --papel-hover: #fdf7ea;
+  --fila-abierta: #f1f7fc;
+  --ok-borde: #79c08f;
+  --mal-borde: #e7928e;
+  --marcador-texto: #e3d6bb;
+  --marcador-grave: #ff5a5f;
+  --marcador-leve: #f2b632;
+  --imperdible: #8a8f96;
+  --imperdible-punto: #a3967b;
+
   --foco: #0b5fa5;
   --radio: 14px;
+  --radio-m: 12px;
   --radio-s: 10px;
+  --radio-icono: 9px;
+  --radio-dorsal: 7px;
   --sombra: 0 1px 0 rgb(74 52 18 / 0.08), 0 12px 28px -18px rgb(74 52 18 / 0.55);
   --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
   --fuente: 'Archivo', system-ui, 'Segoe UI', Roboto, sans-serif;

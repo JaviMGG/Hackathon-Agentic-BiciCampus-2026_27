@@ -40,11 +40,11 @@
 }
 .subtitulo {
   margin: 4px 0 0;
-  color: #d9edf9;
+  color: var(--cabecera-texto);
   font-weight: 500;
 }
 .cabecera :focus-visible {
-  outline-color: #ffd54a;
+  outline-color: var(--foco-cabecera);
 }
 .selector-usuario {
   flex: 0 1 22rem;
@@ -128,7 +128,7 @@
   background: var(--azul);
 }
 .rol-operario {
-  background: #9a3c06;
+  background: var(--rol-operario);
 }
 
 .tablero {
@@ -359,7 +359,7 @@ textarea:focus-visible {
 }
 input::placeholder,
 textarea::placeholder {
-  color: #7b6c4f;
+  color: var(--placeholder);
 }
 textarea {
   resize: vertical;
@@ -463,7 +463,7 @@ input[type='radio'] {
 /* ---------- Dorsal: el código de vehículo o de préstamo, con sus cuatro imperdibles ---------- */
 
 .dorsal {
-  --pin: #a3967b;
+  --pin: var(--imperdible-punto);
   display: inline-block;
   padding: 3px 13px 2px;
   border: 1px solid rgb(29 26 20 / 0.5);
@@ -518,7 +518,7 @@ input[type='radio'] {
   position: absolute;
   width: 26px;
   height: 10px;
-  color: #8a8f96;
+  color: var(--imperdible);
 }
 .imperdible-1 {
   top: 5px;
@@ -695,11 +695,11 @@ input[type='radio'] {
   border-radius: 0 0 var(--radio) var(--radio);
 }
 .estacion:hover {
-  background: #fdf7ea;
+  background: var(--papel-hover);
 }
 .estacion-abierta,
 .estacion-abierta:hover {
-  background: #f1f7fc;
+  background: var(--fila-abierta);
 }
 .estacion-nombre {
   grid-area: nombre;
@@ -1047,7 +1047,7 @@ input[type='radio'] {
   color: var(--aviso);
 }
 .tarea-recoger .tarea-icono {
-  background: #fde7d6;
+  background: var(--patinete-tinte);
   color: var(--patinete-texto);
 }
 .tarea-tipo {
@@ -1074,7 +1074,7 @@ input[type='radio'] {
   width: 100%;
   min-height: 64px;
   padding: 10px 16px 10px 10px;
-  border-radius: 12px;
+  border-radius: var(--radio-m);
   font-size: 1.1rem;
   text-align: left;
 }
@@ -1084,7 +1084,7 @@ input[type='radio'] {
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: 9px;
+  border-radius: var(--radio-icono);
   background: rgb(255 255 255 / 0.16);
 }
 .proceso-icono .icono {
@@ -1176,14 +1176,14 @@ input[type='radio'] {
   border-left: 1px solid rgb(255 255 255 / 0.22);
 }
 .marcador dt {
-  color: #e3d6bb;
+  color: var(--marcador-texto);
 }
 .marcador dd {
   font-size: 2.6rem;
   color: #fff;
 }
 .marcador .detalle {
-  color: #e3d6bb;
+  color: var(--marcador-texto);
 }
 .marcador dd.sin-dato {
   font-size: 1rem;
@@ -1199,10 +1199,10 @@ input[type='radio'] {
   border-radius: 4px;
 }
 .reparto-grave {
-  background: #ff5a5f;
+  background: var(--marcador-grave);
 }
 .reparto-leve {
-  background: #f2b632;
+  background: var(--marcador-leve);
 }
 
 .seccion-panel h3 {
@@ -1239,7 +1239,7 @@ input[type='radio'] {
   width: 46px;
   height: 46px;
   border: 2px solid var(--tinta);
-  border-radius: 7px;
+  border-radius: var(--radio-dorsal);
   background: #fff;
   font-size: 1.6rem;
   font-weight: 850;
@@ -1302,12 +1302,12 @@ input[type='radio'] {
   overflow-wrap: anywhere;
 }
 .aviso-ok {
-  border-color: #79c08f;
+  border-color: var(--ok-borde);
   background: var(--ok-fondo);
   color: var(--ok);
 }
 .aviso-error {
-  border-color: #e7928e;
+  border-color: var(--mal-borde);
   background: var(--mal-fondo);
   color: var(--mal);
 }
