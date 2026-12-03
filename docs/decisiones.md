@@ -86,6 +86,10 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 
 - **Consecuencias:** todas las rutas usan el mismo formato, así que el frontend trata los errores de forma uniforme. El frontend debe decidir según `code`, no según el estado HTTP, para que un cambio de estado no le rompa nada.
 - **Límites:** nada de stack traces en la respuesta. Los estados "Alternativa" (403) están fuera de la convención 409/422 y necesitan la decisión del coach.
+- **Excepción asumida: orden de E3 R8 en bonos** (auditoría de seguridad de E3, hallazgo 3, `docs/qa/seguridad-E3.md`). Al contratar un bono, la titularidad (R8, `NO_ES_TITULAR`) se comprueba después de R6 y R7 porque es el orden de la tabla de E3 y lo fija el test `[US-14] CA6` (`apps/api/src/http/bonos.test.ts`). No es la regla general «permisos antes que negocio»: aquí manda el orden de la épica.
+  - **Riesgo asumido:** quien no es el titular recibe `BONO_YA_ACTIVO` o `NO_ES_TITULAR` según el titular tenga o no un bono en esas fechas, así que puede averiguar sus fechas de bono. No se crea nada.
+  - **Por qué se acepta:** sin login (E0 deja fuera la autenticación) cualquiera puede declarar el `usuarioId` del titular y consultar su cuenta directamente, así que la excepción no revela nada que no se pueda conseguir ya. El servidor escucha en `127.0.0.1`.
+  - **Cuándo se revisa:** si se añade autenticación real, R8 pasa a comprobarse antes que R6 y R7 con un CR sobre E3 y el test CA6 se actualiza en ese mismo change.
 
 ---
 
@@ -196,5 +200,46 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
   - Una reserva `ANULADA` no cuenta para nada: no ocupa al usuario (E2 R4), no la caduca el mantenimiento (US-8, solo mira `ACTIVA`) y no es la reserva propia de US-5, así que desbloquear ese vehículo sigue las reglas de US-6 (`VEHICULO_NO_DISPONIBLE` mientras esté `AVERIADO`).
 - **Consecuencias:** no hay código de error nuevo. Si el equipo prefiere otro nombre, se cambia con un CR sobre el diccionario de E2.
 - **Límites:** solo para la anulación de E4 R5. Cualquier otro estado de reserva necesita CR o un ADR nuevo.
+
+## ADR-013 · Horizonte máximo de 60 días para contratar un bono
+
+- **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E3, hallazgo 1, `docs/qa/seguridad-E3.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
+- **Contexto:** E3 R6 solo prohíbe que `desde` sea anterior a hoy. Sin límite superior, un `desde` como `9999-12-31` pasaba la validación y `hasta = desde + 29 días` caía en el año 10000, que `toISOString()` escribe con formato ampliado (`+010000-01-29`). Esa cadena rompe la comparación de días como texto en `bonoVigente` y en el solapamiento.
+- **Decisión:**
+  - `desde` debe estar entre hoy y, **como máximo, 60 días después de hoy**, contando el día natural en `Europe/Madrid` (`HORIZONTE_BONO_DIAS` en `apps/api/src/domain/bonos.ts`).
+  - Si se pasa, se responde `FECHA_NO_PERMITIDA` (422), el mismo código de E3 R6: es la misma regla («fecha de inicio no permitida»), no un código nuevo.
+  - La comprobación está en el dominio (`contratarBono`), con el reloj inyectado (ADR-007).
+- **Consecuencias:** ningún test existente contrata más allá de 60 días (el más lejano es +43), así que no hizo falta subir el límite. Tests: `apps/api/src/domain/bonos-horizonte.test.ts` (+60 se acepta, +61 y `9999-12-31` no) y `apps/api/src/http/bonos-cuenta-validacion.test.ts`.
+- **Límites:** el valor de 60 días es del equipo, no de la épica. Si negocio pide otro horizonte, se cambia la constante y este ADR, o se hace un CR sobre E3.
+
+---
+
+## ADR-014 · La cola de tareas solo la consulta el OPERARIO
+
+- **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E4, hallazgo 1, `docs/qa/seguridad-E4.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
+- **Contexto:** CR2 no define quién puede consultar la cola de tareas ni con qué error (nota final de `docs/historias/CR2.md`). La primera versión de US-26 comprobaba usuario y rol, pero el revisor la rechazó porque CR2 no lo pedía y en la 2.ª vuelta se quitó la guarda (`docs/qa/us-26.md`). La auditoría de E4 señaló el efecto: con cualquier `usuarioId` bien formado, aunque no exista, cualquiera obtenía la cola completa, con estaciones, vehículos y los ids de los operarios (`asignadaA`). Es lo contrario de lo que se hace en la cola de incidencias (E4 R8). Tras la auditoría, el equipo decide volver a ponerla.
+- **Decisión:** en `GET /api/tareas?usuarioId=…`:
+  - `usuarioId` mal formado o de un usuario que no existe → **422** `PETICION_INVALIDA` (ADR-009).
+  - Usuario cuyo rol no es `OPERARIO` → **409** `ROL_NO_AUTORIZADO`, igual que E4 R8. El código ya existe (E4 R8, CR2 W7).
+  - El rol se decide en el dominio (`puedeVerColaTareas` en `apps/api/src/domain/tareas.ts`).
+- **Consecuencias:** ningún test existente de US-26 llama con un usuario que no sea `OPERARIO` (todos usan `u4`), así que se implementan el 422 y el 409 sin tocar ningún test. La web ya llama con el operario (`VistaOperario`). Tests: `apps/api/src/http/tareas-seguridad.test.ts`.
+- **Límites:** solo para la cola de tareas. Sin login (E0) el rol se basa en el `usuarioId` que declara el cliente, como en el resto de la API.
+
+---
+
+## ADR-015 · `/rebalanceo` y `/mantenimiento/ejecutar` son procesos del sistema sin control de rol
+
+- **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E4, hallazgos 2 y 3, `docs/qa/seguridad-E4.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
+- **Contexto:** `POST /api/rebalanceo` (CR2 W1) y `POST /api/mantenimiento/ejecutar` (E2 R6 y R12) no piden ninguna identificación: cualquier cliente que llegue a la API puede lanzarlos. La auditoría propone exigir un `usuarioId` con rol o documentar la decisión.
+- **Decisión:**
+  - Son **procesos del sistema**, no acciones de un usuario: no tienen cuerpo ni control de rol. No hay cambios de código.
+  - La web los llama sin cuerpo; exigir un `usuarioId` obligaría a cambiar el contrato y la web sin ganar seguridad real, porque sin login el `usuarioId` lo declara el propio cliente.
+- **Riesgo asumido:** cualquiera que alcance la API puede crear o cancelar tareas `PENDIENTE` y caducar reservas o marcar préstamos excedidos sin esperar a la ejecución programada. Se acepta porque:
+  - los dos procesos son idempotentes y solo aplican las reglas con el reloj del servidor (inyectado, ADR-007): el cliente no controla la hora ni los datos;
+  - el servidor escucha en `127.0.0.1` (`apps/api/src/server.ts`);
+  - E0 deja fuera la autenticación.
+- **Límites:** si el servidor se expone fuera de `127.0.0.1` o se añade autenticación, estos endpoints pasan a exigir un rol (o se sacan de la API pública) con un ADR nuevo.
+
+---
 
 Índice de memoria: `.claude/memory/INDEX.md`. La numeración de la propuesta (reloj = ADR-002, 409/422 = ADR-003) no se usa aquí: en este documento la hora es ADR-007 y los errores son ADR-004.
