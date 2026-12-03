@@ -17,16 +17,16 @@
 | E2 | R4 | `PRESTAMO_ACTIVO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | e4472c7 |
 | E2 | R5 | `BATERIA_INSUFICIENTE` | US-11, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | e4472c7 |
 | E2 | R6 | `RESERVA_CADUCADA` | US-4, US-5, US-8 | — | apps/api/src/domain/reserva.test.ts | — |
-| E2 | R7 | `NO_ES_TITULAR` | US-7 | — | — | — |
-| E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | — | — |
-| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | — | — |
-| E2 | R10 | — | US-7 | — | — | — |
-| E2 | R11 | — | US-7 | — | — | — |
-| E2 | R12 | — | US-7, US-8 | — | — | — |
+| E2 | R7 | `NO_ES_TITULAR` | US-7 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
+| E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
+| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
+| E2 | R10 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
+| E2 | R11 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
+| E2 | R12 | — | US-7, US-8 | — | apps/api/src/http/devolucion.test.ts | d1a470a |
 | E3 | R1 | — | US-12 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
 | E3 | R2 | — | US-12 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
-| E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
-| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/tarifas.test.ts | — |
+| E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts, apps/api/src/http/devolucion-libre.test.ts | 9d83e19, 2976a16 |
+| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/tarifas.test.ts, apps/api/src/http/devolucion-libre.test.ts | 2976a16 |
 | E3 | R5 | — | US-16 | — | apps/api/src/domain/penalizacion.test.ts | — |
 | E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | — |
 | E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | — |
