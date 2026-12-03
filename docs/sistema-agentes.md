@@ -9,13 +9,16 @@ Las piezas se pasan rutas de fichero, nunca contenido. Antes de decidir algo, le
 
 ## Flujo (lo lanza `/ciclo <épica|CR>` y retoma desde `docs/plan/estado.md`)
 
+Dos puertas humanas: la spec (PUERTA 2) y el merge (PUERTA 3). Conservan su número.
+
 1. `scripts/epica.js Ex` → `docs/epicas/Ex.md`
-2. Agente analista (sonnet) + skill `gherkin` → `docs/historias/Ex.md` (ESTADO: PENDIENTE)
-   **PUERTA 1:** una persona cambia a `ESTADO: APROBADO`
-3. `scripts/publicar.js Ex` → issues `[US-n]` con labels + `estado.md` (se niega sin APROBADO).
+2. Agente analista (sonnet) + skill `gherkin` → `docs/historias/Ex.md`
+   PUERTA 1 eliminada por feedback del stakeholder (ADR-010, 02-dic 18:45); el refinado de criterios pasa a /spec.
+3. `npm run publicar -- Ex` (sin parar) → issues `[US-n]` con labels + `estado.md`.
    `/clear`. Cada historia en su rama `us-n-slug`.
-4. Skill `/spec US-n` (sonnet) → change OpenSpec + tests en rojo `[US-n] CAk` (commit `spec(US-n)`)
-   **PUERTA 2:** `openspec validate` + aprobación de una persona
+4. Skill `/spec US-n` (sonnet) → refina los criterios del issue contra las reglas de la épica
+   (`gh issue edit`, máx. 2 vueltas) → change OpenSpec + tests en rojo `[US-n] CAk` (commit `spec(US-n)`)
+   **PUERTA 2:** `openspec validate` + aprobación de una persona (spec, tests y criterios refinados)
 5. Skill `/implementar US-n` (sonnet) → código en verde. Máx. 3 vueltas, solo tests afectados,
    no toca los tests. Si la spec está mal: PARA con `SPEC-DESVIADA: …`.
 6. `scripts/verificar.js US-n` → `docs/qa/us-n.json` (CA↔test, tests intactos, códigos de error,
