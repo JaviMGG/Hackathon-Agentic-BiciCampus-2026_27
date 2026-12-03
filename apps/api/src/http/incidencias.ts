@@ -7,11 +7,12 @@ import { enviarError } from './errores.js';
 
 // Sin autenticación real (E0): quien reporta llega en el cuerpo como usuarioId.
 const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
-// La descripción puede faltar: entonces es DESCRIPCION_INVALIDA (E4 R1, obligatoria), no un cuerpo mal formado.
+// Una descripción que falta, es null o no es texto es DESCRIPCION_INVALIDA (E4 R1, obligatoria; ADR-009: manda
+// el código de la épica), no un cuerpo mal formado: aquí se deja pasar como undefined y la rechaza el dominio.
 const CuerpoReporte = z.object({
   usuarioId: Id,
   tipo: z.enum(TIPOS_INCIDENCIA),
-  descripcion: z.string().optional(),
+  descripcion: z.string().optional().catch(undefined),
 });
 
 const MENSAJES = {
