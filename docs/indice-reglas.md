@@ -9,7 +9,7 @@
 | E1 | R3 | — | US-1, US-2 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts | 98de6f3, 6a2bf35 |
 | E1 | R4 | — | US-1 | — | apps/api/src/http/estaciones.test.ts | 98de6f3 |
 | E1 | R5 | — | US-3 | — | apps/api/src/http/vehiculos.test.ts | 6e86899 |
-| E1 | R6 | — | US-2, US-25, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/rebalanceo-recoger-recargar.test.ts, apps/api/src/http/vehiculos.test.ts | 6a2bf35, 3893306, 6e86899 |
+| E1 | R6 | — | US-2, US-25, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/rebalanceo-recoger-recargar.test.ts, apps/api/src/http/vehiculos.test.ts | 6a2bf35, 236f23f, 6e86899 |
 | E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts, apps/api/src/http/vehiculos.test.ts | 98de6f3, 6a2bf35, 6e86899 |
 | E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | fadb0a9 |
 | E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-11, US-18, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, fadb0a9 |
