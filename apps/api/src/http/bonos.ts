@@ -4,7 +4,7 @@ import { contratarBonoDeUsuario } from '../application/bonos.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
-const ID_USUARIO = /^[A-Za-z0-9-]{1,20}$/;
+const IdUsuario = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
 
 /** Día natural `YYYY-MM-DD` que existe en el calendario (rechaza 2026-02-30). */
 const Dia = z
@@ -17,13 +17,13 @@ const Dia = z
 
 // Sin autenticación real (E0): quien contrata llega en el cuerpo como usuarioId.
 const Cuerpo = z.object({
-  usuarioId: z.string().regex(ID_USUARIO),
+  usuarioId: IdUsuario,
   tipo: z.enum(['BASICO', 'PLUS']),
   desde: Dia,
 });
 
 const MENSAJES = {
-  FECHA_NO_PERMITIDA: 'La fecha de inicio del bono no puede ser anterior a hoy',
+  FECHA_NO_PERMITIDA: 'La fecha de inicio del bono debe estar entre hoy y 60 días después',
   BONO_YA_ACTIVO: 'Ya hay un bono vigente o solapado en esas fechas',
   NO_ES_TITULAR: 'Solo el propio usuario puede contratar su bono',
   NO_ENCONTRADO: 'Usuario no encontrado',
@@ -40,14 +40,15 @@ export function bonosRouter(db: Db, ahora: () => Date): Router {
       enviarError(res, 'PETICION_INVALIDA', MENSAJES.PETICION_INVALIDA);
       return;
     }
-    if (!ID_USUARIO.test(req.params.id)) {
+    const titular = IdUsuario.safeParse(req.params.id);
+    if (!titular.success) {
       // Un id con formato imposible no puede existir (mismo criterio que /estaciones/:id).
       enviarError(res, 'NO_ENCONTRADO', MENSAJES.NO_ENCONTRADO);
       return;
     }
 
     const { usuarioId, tipo, desde } = cuerpo.data;
-    const resultado = contratarBonoDeUsuario(db, req.params.id, usuarioId, { tipo, desde }, ahora());
+    const resultado = contratarBonoDeUsuario(db, titular.data, usuarioId, { tipo, desde }, ahora());
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES[resultado.code]);
       return;
