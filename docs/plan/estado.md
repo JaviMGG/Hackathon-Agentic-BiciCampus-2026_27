@@ -23,7 +23,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-2 | #10 | E1 | fusionada | us-2-impl-no-encontrado | — | — |
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
 | US-4 | #18 | E2 | revisada | us-4-reservar-un-vehiculo | puerta 3: fusionar PR #104 (otra persona, --merge) | 2026-12-03 |
-| US-5 | #19 | E2 | implementada | us-5-desbloquear-un-vehiculo-reservado-por | npm run verificar -- US-5 | — |
+| US-5 | #19 | E2 | verificada | us-5-desbloquear-un-vehiculo-reservado-por | revisor | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
