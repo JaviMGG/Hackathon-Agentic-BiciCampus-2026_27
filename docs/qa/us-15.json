@@ -1,6 +1,6 @@
 {
   "historia": "US-15",
-  "generadoEn": "2026-12-03T12:01:55.839Z",
+  "generadoEn": "2026-12-03T12:30:58.837Z",
   "fuenteCriterios": "docs\\historias\\E3.md",
   "veredicto": "PASA",
   "puertas": {
@@ -77,7 +77,7 @@
       },
       {
         "fichero": "apps/api/src/http/bonos.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/desbloqueo.test.ts",
@@ -89,23 +89,27 @@
       },
       {
         "fichero": "apps/api/src/http/incidencias-cola.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/incidencias-estado.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/incidencias-reportar.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/incidencias-resolver.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/mantenimiento.test.ts",
-        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/panel.test.ts",
+        "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/rebalanceo.test.ts",
@@ -168,6 +172,7 @@
         "apps\\api\\src\\application\\desbloqueo.ts",
         "apps\\api\\src\\application\\devolucion.ts",
         "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\zonas.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
       ]
@@ -176,6 +181,7 @@
       "codigo": "ROL_NO_AUTORIZADO",
       "ficheros": [
         "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\zonas.ts"
       ]
     }
@@ -219,8 +225,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 179,
-      "pasados": 179,
+      "total": 189,
+      "pasados": 189,
       "fallidos": 0
     },
     {
