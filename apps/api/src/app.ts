@@ -71,6 +71,12 @@ const manejadorDeErrores: ErrorRequestHandler = (err, _req, res, next) => {
     res.status(422).json({ code: 'PETICION_INVALIDA', message: 'El cuerpo de la petición no es JSON válido' });
     return;
   }
+  // Otros errores 4xx de express.json() (413 cuerpo demasiado grande, 415 charset o codificación no soportada)
+  // son peticiones inválidas del cliente, no fallos del servidor (E4 R1 / CR2 W8, seguridad-E1 hallazgo bajo).
+  if (typeof err?.status === 'number' && err.status >= 400 && err.status < 500 && err.expose === true) {
+    res.status(422).json({ code: 'PETICION_INVALIDA', message: 'El cuerpo de la petición no es válido' });
+    return;
+  }
   console.error(err);
   res.status(500).json({ code: 'INTERNAL_ERROR', message: 'Error interno del servidor' });
 };
