@@ -1,5 +1,5 @@
-// Proceso de rebalanceo (CR2 W1, W5, W10). Función pura: sin BD; la hora llega como parámetro.
-import { vehiculoFicha, type Estacion, type VehiculoConBateria } from './estaciones.js';
+// Proceso de rebalanceo (CR2 W1–W3, W5, W6, W10). Función pura: sin BD; la hora llega como parámetro.
+import { fichaEstacion, type Estacion, type VehiculoConBateria } from './estaciones.js';
 
 export type TipoTarea = 'REPONER' | 'RETIRAR' | 'RECOGER' | 'RECARGAR';
 export type EstadoTarea = 'PENDIENTE' | 'ASIGNADA' | 'HECHA' | 'CANCELADA';
@@ -54,20 +54,40 @@ function clave(t: Pick<NuevaTarea, 'tipo' | 'estacionId' | 'vehiculoId'>): strin
   return `${t.tipo}:${sujeto}`;
 }
 
-/** W2 (solo la condición): menos del 25 % de la capacidad en reservables, sin redondear. */
-function faltanVehiculos(e: Estacion, vehiculos: VehiculoConBateria[]): boolean {
-  const reservables = vehiculos.filter((v) => v.estacionId === e.id && vehiculoFicha(v).reservable).length;
-  return reservables * 4 < e.capacidad;
+// W2 y W3: los porcentajes se comparan en enteros, contra el valor exacto y sin redondear.
+export const necesitaReponer = (capacidad: number, reservables: number): boolean => reservables * 4 < capacidad; // < 25 %
+export const cantidadReponer = (capacidad: number, reservables: number): number => Math.ceil(capacidad / 2) - reservables;
+export const necesitaRetirar = (capacidad: number, docksLibres: number): boolean => docksLibres * 10 < capacidad; // < 10 %
+export const cantidadRetirar = (capacidad: number, docksLibres: number): number => Math.ceil(capacidad / 4) - docksLibres;
+
+/** W6: ALTA cuando no queda ningún reservable (REPONER) o ningún dock libre (RETIRAR). */
+const prioridadDeEstacion = (quedan: number): Prioridad => (quedan === 0 ? 'ALTA' : 'MEDIA');
+
+/** Tareas de reposición y retirada de una estación activa. Reservables y docks libres, como en E1 (R2, R3, R6). */
+function tareasDeEstacion(estacion: Estacion, vehiculos: VehiculoConBateria[]): NuevaTarea[] {
+  const ficha = fichaEstacion(estacion, vehiculos);
+  if (!ficha) return []; // W1: solo estaciones activas
+
+  const { capacidad, docksLibres } = ficha;
+  const reservables = ficha.vehiculos.filter((v) => v.reservable).length;
+  const base = { estacionId: estacion.id, vehiculoId: null };
+  const tareas: NuevaTarea[] = [];
+
+  if (necesitaReponer(capacidad, reservables)) {
+    tareas.push({ ...base, tipo: 'REPONER', cantidad: cantidadReponer(capacidad, reservables), prioridad: prioridadDeEstacion(reservables) });
+  }
+  if (necesitaRetirar(capacidad, docksLibres)) {
+    tareas.push({ ...base, tipo: 'RETIRAR', cantidad: cantidadRetirar(capacidad, docksLibres), prioridad: prioridadDeEstacion(docksLibres) });
+  }
+  return tareas;
 }
 
 /** Tipos cuya condición evalúa el proceso. W10 no puede cancelar una tarea de un tipo sin evaluar. */
-const TIPOS_EVALUADOS: ReadonlySet<TipoTarea> = new Set<TipoTarea>(['REPONER']);
+const TIPOS_EVALUADOS: ReadonlySet<TipoTarea> = new Set<TipoTarea>(['REPONER', 'RETIRAR']);
 
-/** Tareas cuya condición se cumple ahora en las estaciones activas (W1). */
+/** Tareas cuya condición se cumple ahora. */
 function tareasNecesarias({ estaciones, vehiculos }: EstadoRebalanceo): NuevaTarea[] {
-  return estaciones
-    .filter((e) => e.activa && faltanVehiculos(e, vehiculos))
-    .map((e) => ({ tipo: 'REPONER', estacionId: e.id, vehiculoId: null, cantidad: null, prioridad: 'MEDIA' }));
+  return estaciones.flatMap((e) => tareasDeEstacion(e, vehiculos));
 }
 
 export function planificarRebalanceo(estado: EstadoRebalanceo, now: Date): PlanRebalanceo {
