@@ -4,8 +4,8 @@ import type { EstadoVehiculo, TipoVehiculo } from './estaciones.js';
 
 export const DURACION_RESERVA_MS = 10 * 60 * 1000;
 
-/** Mismos códigos que el desbloqueo: las dos historias aplican la tabla de E2 R1–R5. */
-export type ErrorReserva = ErrorDesbloqueo;
+/** Mismos códigos que el desbloqueo salvo R6: reservar aplica la tabla de E2 R1–R5. */
+export type ErrorReserva = Exclude<ErrorDesbloqueo, 'RESERVA_CADUCADA'>;
 
 export interface VehiculoReservable {
   id: string;
