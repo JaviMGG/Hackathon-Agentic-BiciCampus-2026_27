@@ -281,9 +281,7 @@ const diapositivas = [
       <h2>Cifras</h2>
       <div class="kpis">
         <div class="kpi"><div class="big">${esc(cifra('historias fusionadas'))}/${esc(cifra('historias'))}</div><p>historias fusionadas</p></div>
-        <div class="kpi"><div class="big">${esc(cifra('tests con [US-n]'))}</div><p>tests con <code>[US-n]</code></p></div>
         <div class="kpi"><div class="big">${esc(cifra('reglas en el índice'))}</div><p>reglas trazadas</p></div>
-        <div class="kpi"><div class="big">${esc(cifra('CR absorbidos'))}</div><p>CR absorbidos</p></div>
         <div class="kpi"><div class="big">${esc(costeTotal)} $</div><p>coste total ${etiquetaCoste}</p></div>
         <div class="kpi"><div class="big">${esc(costeHist)} $</div><p>por historia ${etiquetaCoste}</p></div>
       </div>`,
@@ -350,7 +348,7 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
 .galeria figure{min-height:0;margin:0;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;width:100%;margin:0 auto}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rol-c{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--azul);border-radius:12px;padding:24px 24px 20px}.rol-c b{font-size:28px}.rol-c p{margin:10px 0 0;color:var(--suave);font-size:18px;line-height:1.45}.rol-c.operario{border-top-color:var(--ocre)}.rol-c.gestor{border-top-color:var(--verde)}
 .epicas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.epicas span{background:#ffffff0d;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;font-size:16px}.epicas span.cr{border-color:var(--ocre);color:var(--ocre)}
 .despedida{justify-content:center;align-items:center;background:radial-gradient(circle at 50% 35%,#24425e 0,var(--bg) 62%)}.cita-final{margin:0;max-width:1020px;font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--txt)}.cita-final cite{display:block;margin-top:34px;font-size:19px;font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--ocre)}
