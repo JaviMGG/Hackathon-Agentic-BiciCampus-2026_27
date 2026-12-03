@@ -272,9 +272,15 @@ const diapositivas = [
         <div class="kpi"><div class="big">${esc(costeTotal)} $</div><p>coste total ${etiquetaCoste}</p></div>
         <div class="kpi"><div class="big">${esc(costeHist)} $</div><p>por historia ${etiquetaCoste}</p></div>
       </div>
-      <blockquote class="cita">«Creo que la mayoría de la gente subestima lo radical que puede llegar a ser el lado positivo de la IA, igual que subestima lo graves que pueden ser los riesgos.»<cite>Dario Amodei · <i>Machines of Loving Grace</i>, 2024 (traducción)</cite></blockquote>
       <p class="fuente">Presupuesto: 50 $ por persona. Si una cifra no está en <code>cifras.md</code>, no se dice.</p>`,
-    notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar. Cierre con la cita de Amodei: por eso el sistema tiene puertas humanas y topes; el potencial es enorme y los riesgos también.',
+    notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar.',
+  },
+  {
+    tag: '',
+    clase: 'despedida',
+    html: `
+      <blockquote class="cita-final">«Creo que la mayoría de la gente subestima lo radical que puede llegar a ser el lado positivo de la IA, igual que subestima lo graves que pueden ser los riesgos.»<cite>Dario Amodei · <i>Machines of Loving Grace</i>, 2024</cite></blockquote>`,
+    notas: 'Despedida. Leer la cita despacio y cerrar: por eso el sistema tiene puertas humanas y topes; el potencial es enorme y los riesgos también. Gracias.',
   },
 ];
 
@@ -331,7 +337,7 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria figure{min-height:0;margin:0;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cita{margin:30px auto 0;max-width:1000px;font-size:23px;line-height:1.45;font-style:italic;color:var(--txt);border-left:4px solid var(--ocre);padding:4px 0 4px 24px}.cita cite{display:block;margin-top:12px;font-size:15px;font-style:normal;letter-spacing:.04em;color:var(--ocre)}
+.despedida{justify-content:center;align-items:center;background:radial-gradient(circle at 50% 35%,#24425e 0,var(--bg) 62%)}.cita-final{margin:0;max-width:1020px;font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--txt)}.cita-final cite{display:block;margin-top:34px;font-size:19px;font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--ocre)}
 .kpi{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:28px 24px}.kpi p{margin:6px 0 0;color:var(--suave);font-size:19px}.kpi .big{font-size:64px}
 .parcial{display:block;margin-top:6px;color:var(--rojo);font-size:13px;font-weight:600}
 .lecciones{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lecciones div{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:20px 22px}.lecciones{margin-bottom:22px}
