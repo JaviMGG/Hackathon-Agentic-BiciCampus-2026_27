@@ -9,7 +9,7 @@ import { incidenciasRouter } from './http/incidencias.js';
 import { mantenimientoRouter } from './http/mantenimiento.js';
 import { panelRouter } from './http/panel.js';
 import { rebalanceoRouter } from './http/rebalanceo.js';
-import { tareasRouter } from './http/tareas.js';
+import { completarTareasRouter, tareasRouter } from './http/tareas.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import { zonasRouter } from './http/zonas.js';
 import type { Db } from './infra/db.js';
@@ -49,6 +49,7 @@ export function createApp(deps?: AppDeps) {
       app.use('/api', mantenimientoRouter(deps.db, deps.ahora));
       app.use('/api', panelRouter(deps.db, deps.ahora));
       app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
+      app.use('/api', completarTareasRouter(deps.db, deps.ahora));
     }
   }
 
