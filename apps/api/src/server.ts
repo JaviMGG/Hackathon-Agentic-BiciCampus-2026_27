@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
+import { relojReal } from './application/reloj.js';
 import { abrirBaseDeDatos } from './infra/db.js';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -13,6 +14,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const dbPath = resolve(here, '../data/bicicampus.db');
 mkdirSync(dirname(dbPath), { recursive: true });
 
-createApp({ db: abrirBaseDeDatos(dbPath) }).listen(PORT, HOST, () => {
+createApp({ db: abrirBaseDeDatos(dbPath), ahora: relojReal }).listen(PORT, HOST, () => {
   console.log(`API escuchando en http://${HOST}:${PORT}/api`);
 });
