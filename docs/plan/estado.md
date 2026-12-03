@@ -45,7 +45,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
 | US-25 | #77 | CR2 | aprobada | us-25-generar-tareas-de-recogida-y | /spec US-25 | — |
 | US-26 | #78 | CR2 | aprobada | us-26-consultar-la-cola-de-tareas | /spec US-26 | — |
-| US-27 | #79 | CR2 | spec | us-27-tomar-una-tarea | puerta 2: revisar spec | — |
+| US-27 | #79 | CR2 | spec-aprobada | us-27-tomar-una-tarea | /implementar US-27 | — |
 | US-28 | #80 | CR2 | aprobada | us-28-completar-una-tarea-de-reposicion | /spec US-28 | — |
 | US-29 | #81 | CR2 | aprobada | us-29-completar-una-tarea-de-recogida | /spec US-29 | — |
 
