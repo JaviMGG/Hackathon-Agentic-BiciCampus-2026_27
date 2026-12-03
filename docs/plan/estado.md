@@ -36,7 +36,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-15 | #43 | E3 | fusionada | us-15-consultar-mi-cuenta | — | 2026-12-03 |
 | US-16 | #44 | E3 | fusionada | us-16-bloquear-al-usuario-tras-dos | — | 2026-12-03 |
 | US-17 | #66 | E4 | fusionada | us-17-reportar-una-incidencia-sobre-un | — | 2026-12-03 |
-| US-18 | #67 | E4 | spec-aprobada | us-18-reportar-una-incidencia-grave-sobre | /implementar US-18 | — |
+| US-18 | #67 | E4 | implementada | us-18-reportar-una-incidencia-grave-sobre | npm run verificar -- US-18 | — |
 | US-19 | #68 | E4 | fusionada | us-19-consultar-la-cola-de-incidencias | — | 2026-12-03 |
 | US-20 | #69 | E4 | fusionada | us-20-avanzar-el-estado-de-una | — | 2026-12-03 |
 | US-21 | #70 | E4 | fusionada | us-21-resolver-una-incidencia-y-devolver | — | 2026-12-03 |
