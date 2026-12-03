@@ -27,10 +27,21 @@ La API debe estar levantada en el puerto 3001 (`npm run dev -w apps/api`). Vite 
 
 ```
 src/
-├── App.tsx        Componente raíz (shell mínima, pendiente de pantallas)
-├── App.test.tsx   Test de humo: la app se renderiza
-└── main.tsx       Punto de entrada: monta <App /> en #root
+├── App.tsx            Cabecera con el selector de usuario de demo (u1–u5), vista según el rol y zona de avisos
+├── VistaUsuario.tsx   USUARIO: mi préstamo, estaciones, búsqueda, incidencias, mi cuenta y bono
+├── VistaOperario.tsx  OPERARIO: cola de incidencias, tareas, vehículos fuera de estación, rebalanceo y mantenimiento
+├── VistaGestor.tsx    GESTOR: panel de flota
+├── api.ts             fetch tipado de /api/... y errores { code, message } (ADR-004)
+├── useApi.ts          hooks: carga de datos y estado guardado (localStorage con try/catch)
+├── comun.tsx          piezas compartidas (sección, mensajes de error, selector de estación)
+├── formato.ts         euros, fechas en Europe/Madrid y etiquetas en castellano
+├── App.test.tsx       Test de humo: la app se renderiza
+├── vistas.test.tsx    Formato y render de cada vista
+└── main.tsx           Punto de entrada: monta <App /> en #root
 ```
+
+Sin login (E0): el usuario se elige en la cabecera. No hay endpoint para listar los préstamos de un usuario, así que la web
+guarda el préstamo y la reserva al crearlos (localStorage, o memoria si no está disponible).
 
 ## Notas
 
