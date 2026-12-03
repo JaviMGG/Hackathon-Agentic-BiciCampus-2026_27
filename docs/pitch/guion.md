@@ -21,16 +21,18 @@ Frase de cierre: «Lo que se puede calcular, no lo pagamos en tokens».
 ## 2 · Demo en vivo (2 min)
 
 - Mostrar `/ciclo` sobre una historia de E2 (préstamo).
-- Parar en la puerta 1 (aprobar historias) y en la puerta 2 (aprobar el change antes de `/implementar`).
+- Parar en la puerta 2 (otra persona aprueba la PR de la spec antes de `/implementar`) y en la puerta 3 (fusionar la PR). La puerta 1 ya no existe (ADR-010): las historias se publican directo y se refinan dentro de `/spec`.
 - Enseñar un test en rojo y, después, en verde.
 - Si la demo falla: tener preparada una captura de la misma ejecución en `docs/pitch/` y decirlo sin disculparse.
 
 ## 3 · Cómo entró CR1 (1 min)
 
-- CR1 cambia el umbral de batería de 20 % a 25 % (E2.R5).
-- `npm run epica -- CR1` descarga el CR; `npm run impacto -- CR1` lista qué reglas, specs, tests e historias toca.
-- `/cambio` crea el change de OpenSpec con deltas MODIFIED, reabre las historias en `estado.md` y deja los tests en rojo.
-- Mensaje clave: ningún agente se tocó. Los cambios entran por el mismo flujo que el resto.
+- CR1 es «Zonas y devolución libre»: un patinete devuelto en una zona libre pasa al estado `FUERA_DE_ESTACION`, no ocupa dock y lleva un recargo. Se publicó el día 2 a las 17:45.
+- `npm run epica -- CR1` descarga el CR; `npm run impacto -- CR1` lista qué reglas, specs, tests e historias toca (`docs/plan/impacto-CR1.md`).
+- `/cambio` crea el change de OpenSpec `cr-1-zonas-devolucion-libre`, reabre las historias en `estado.md` y deja los tests en rojo.
+- Qué aprendimos (decirlo, suma credibilidad): el informe de impacto sobrestimó, porque lista historias que solo comparten un código de error con el CR. El alcance real (US-12 y US-7, más las nuevas US-9, US-10 y US-11) lo acotó una persona. Además, CR1 nos hizo tocar un agente: el analista pasó a Sonnet y se corrigió su formato de `Modifica: US-n` (LEC-004).
+- Mensaje clave: los cambios entran por el mismo flujo que el resto, y las lecciones vuelven al sistema como cambios en agentes y scripts, con su commit y su test.
+- No digas «ningún agente se tocó»: el `git log` de `.claude/agents/` lo desmiente.
 
 ## 4 · Cifras (1 min)
 
@@ -63,7 +65,9 @@ Cada persona responde de su pieza. El reparto está en `docs/plan/` y en la guí
 
 ## Antes de subir al escenario
 
-- [ ] `npm run evidencias` ejecutado en el commit que se va a congelar.
+- [ ] `docs/plan/estado.md` actualizado con las historias ya fusionadas: `cifras.md` lee de ahí, y si va por detrás da una cifra de «historias fusionadas» falsa.
+- [ ] Cada miembro ha dejado su `docs/evidencias/coste-<nombre>.md` (salida de `budget.js report`): sin ellos, `cifras.md` da 0,00 $ de coste.
+- [ ] `npm run evidencias` ejecutado en el commit que se va a congelar, y `docs/evidencias/generados/` commiteado.
 - [ ] Todas las cifras del guion coinciden con `cifras.md`.
 - [ ] La demo se ha ensayado al menos una vez con el repo limpio.
 - [ ] Hay una captura de respaldo de la demo.
