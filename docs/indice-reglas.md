@@ -28,9 +28,9 @@
 | E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 9d83e19 |
 | E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/recargo.test.ts, apps/api/src/domain/tarifas.test.ts | 3f9776e |
 | E3 | R5 | — | US-16 | — | apps/api/src/domain/penalizacion.test.ts | — |
-| E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | — |
-| E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | — |
-| E3 | R8 | `NO_ES_TITULAR` | US-14, US-15 | — | apps/api/src/http/bonos.test.ts | — |
+| E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | a4c33cc |
+| E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | a4c33cc |
+| E3 | R8 | `NO_ES_TITULAR` | US-14, US-15 | — | apps/api/src/http/bonos.test.ts | a4c33cc |
 | E3 | R9 | — | US-15 | — | — | — |
 | E4 | R1 | `DESCRIPCION_INVALIDA` | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | 555be16 |
 | E4 | R2 | `TIPO_NO_APLICABLE` | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | 555be16 |
