@@ -16,6 +16,9 @@ Formato: `[ID] etiquetas | resumen en una línea | ruta`. Las ADR están en `doc
 [ADR-011] errores,api | 404 NO_ENCONTRADO también para devolver un préstamo que ya no está en curso | docs/decisiones.md
 [ADR-012] reservas,incidencias | Una GRAVE deja la reserva en ANULADA, que no cuenta para ninguna regla | docs/decisiones.md
 [ADR-013] openspec,proceso | Archivar la spec tras el APROBADO del revisor y antes de la puerta 3, en la rama de la historia | docs/decisiones.md
+[ADR-014] bonos,seguridad | desde como máximo hoy + 60 días (Europe/Madrid); si no, FECHA_NO_PERMITIDA | docs/decisiones.md
+[ADR-015] tareas,roles,seguridad | GET /tareas: usuario inexistente 422, rol no OPERARIO 409 ROL_NO_AUTORIZADO | docs/decisiones.md
+[ADR-016] rebalanceo,mantenimiento,seguridad | Procesos del sistema sin control de rol; riesgo asumido (127.0.0.1, sin login E0) | docs/decisiones.md
 [LEC-001] coste,haiku,analista | Haiku cubre R1–R7 y los ejemplos de E1 a la primera (22 criterios); E2 superada (LEC-003), reevaluar con E3 | .claude/memory/lecciones.md
 [LEC-002] scripts,idempotencia,gh | gh --search tiene retraso y duplicó issues; publicar.mjs lee la lista real y filtra | .claude/memory/lecciones.md
 [LEC-003] coste,haiku,analista,E2 | Analista real con haiku cubre E2 a la primera (48 criterios, 58 k tokens); sin sonnet; queda E3 | .claude/memory/lecciones.md

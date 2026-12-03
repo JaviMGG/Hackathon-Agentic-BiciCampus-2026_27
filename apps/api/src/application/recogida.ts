@@ -27,10 +27,17 @@ export type ResultadoRecogida =
  * Orden de comprobación de design.md: usuario inexistente (422) → rol (409) → vehículo inexistente (404) →
  * vehículo que no está FUERA_DE_ESTACION (409 VEHICULO_NO_DISPONIBLE, CA11) → E2 R8 → E2 R9.
  */
-export function recogerVehiculo(db: Db, vehiculoId: string, usuarioId: string, estacionId: string): ResultadoRecogida {
+export function recogerVehiculo(
+  db: Db,
+  vehiculoId: string | null,
+  usuarioId: string,
+  estacionId: string,
+): ResultadoRecogida {
   const usuario = db.prepare('SELECT rol FROM usuario WHERE id = ?').get(usuarioId) as { rol: Rol } | undefined;
   if (!usuario) return { ok: false, code: 'PETICION_INVALIDA' };
   if (!puedeRecoger(usuario.rol)) return { ok: false, code: 'ROL_NO_AUTORIZADO' };
+  // Un id con formato imposible (lo descarta zod en http) no puede existir: 404, pero después del rol.
+  if (vehiculoId === null) return { ok: false, code: 'NO_ENCONTRADO' };
 
   return db.transaction((): ResultadoRecogida => {
     const vehiculo = db.prepare('SELECT estado FROM vehiculo WHERE id = ?').get(vehiculoId) as

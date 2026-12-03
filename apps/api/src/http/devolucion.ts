@@ -9,9 +9,11 @@ import { enviarError } from './errores.js';
 const IdPrestamo = z.string().regex(/^[A-Za-z0-9-]{1,64}$/);
 const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
 // CR1 C2: se devuelve en una estación (`estacionId`) o en una zona libre (`zonaId`), nunca en las dos ni en ninguna.
-const Cuerpo = z
-  .object({ usuarioId: Id, estacionId: Id.optional(), zonaId: Id.optional() })
-  .refine((c) => (c.estacionId === undefined) !== (c.zonaId === undefined));
+// La unión estrecha el tipo: con zona, `zonaId` es string; sin ella, `estacionId` es string (sin aserciones).
+const Cuerpo = z.union([
+  z.object({ usuarioId: Id, estacionId: Id, zonaId: z.undefined().optional() }),
+  z.object({ usuarioId: Id, estacionId: z.undefined().optional(), zonaId: Id }),
+]);
 
 const MENSAJES = {
   NO_ES_TITULAR: 'Solo el titular del préstamo puede devolver el vehículo',
@@ -44,9 +46,9 @@ export function devolucionRouter(db: Db, ahora: () => Date): Router {
       return;
     }
 
-    const { usuarioId, estacionId, zonaId } = cuerpo.data;
-    if (zonaId !== undefined) {
-      const libre = devolverEnZona(db, id.data, usuarioId, zonaId, ahora());
+    const datos = cuerpo.data;
+    if (datos.zonaId !== undefined) {
+      const libre = devolverEnZona(db, id.data, datos.usuarioId, datos.zonaId, ahora());
       if (!libre.ok) {
         enviarError(res, libre.code, MENSAJES_LIBRE[libre.code]);
         return;
@@ -55,8 +57,7 @@ export function devolucionRouter(db: Db, ahora: () => Date): Router {
       return;
     }
 
-    // El refine del cuerpo garantiza que, sin zona, hay estación.
-    const resultado = devolverVehiculo(db, id.data, usuarioId, estacionId as string, ahora());
+    const resultado = devolverVehiculo(db, id.data, datos.usuarioId, datos.estacionId, ahora());
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES[resultado.code]);
       return;

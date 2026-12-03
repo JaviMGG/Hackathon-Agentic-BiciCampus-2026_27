@@ -4,10 +4,10 @@ import { consultarCuenta } from '../application/cuenta.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
-const ID_USUARIO = /^[A-Za-z0-9-]{1,20}$/;
+const IdUsuario = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
 
 // Sin autenticación real (E0): quien consulta llega en la query como usuarioId.
-const Query = z.object({ usuarioId: z.string().regex(ID_USUARIO) });
+const Query = z.object({ usuarioId: IdUsuario });
 
 const MENSAJES = {
   NO_ES_TITULAR: 'Solo el propio usuario puede consultar su cuenta',
@@ -25,13 +25,14 @@ export function cuentaRouter(db: Db, ahora: () => Date): Router {
       enviarError(res, 'PETICION_INVALIDA', MENSAJES.PETICION_INVALIDA);
       return;
     }
-    if (!ID_USUARIO.test(req.params.id)) {
+    const titular = IdUsuario.safeParse(req.params.id);
+    if (!titular.success) {
       // Un id con formato imposible no puede existir (mismo criterio que /estaciones/:id).
       enviarError(res, 'NO_ENCONTRADO', MENSAJES.NO_ENCONTRADO);
       return;
     }
 
-    const resultado = consultarCuenta(db, req.params.id, query.data.usuarioId, ahora());
+    const resultado = consultarCuenta(db, titular.data, query.data.usuarioId, ahora());
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES[resultado.code]);
       return;

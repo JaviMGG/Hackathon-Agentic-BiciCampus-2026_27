@@ -16,6 +16,9 @@ export type ResultadoContratar =
 /** E3 R6: `hasta = desde + 29 días`, es decir, 30 días en total. */
 const DIAS_EXTRA_BONO = 29;
 
+/** ADR-014: `desde` puede ser, como máximo, 60 días después de hoy (Europe/Madrid). */
+export const HORIZONTE_BONO_DIAS = 60;
+
 const formatoDia = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Madrid',
   year: 'numeric',
@@ -47,7 +50,8 @@ export function esTitular(solicitanteId: string, titularId: string): boolean {
 }
 
 /**
- * E3 R6 y R7. Primero se comprueba la fecha (FECHA_NO_PERMITIDA) y después el solapamiento
+ * E3 R6 y R7. Primero se comprueba la fecha (FECHA_NO_PERMITIDA: anterior a hoy o más allá del horizonte de
+ * ADR-014) y después el solapamiento
  * con cualquier bono existente, vigente o no (BONO_YA_ACTIVO).
  */
 export function contratarBono(
@@ -55,7 +59,8 @@ export function contratarBono(
   peticion: { tipo: TipoBono; desde: string },
   now: Date,
 ): ResultadoContratar {
-  if (peticion.desde < fechaMadrid(now)) {
+  const hoy = fechaMadrid(now);
+  if (peticion.desde < hoy || peticion.desde > sumarDias(hoy, HORIZONTE_BONO_DIAS)) {
     return { ok: false, code: 'FECHA_NO_PERMITIDA' };
   }
   const bono: Bono = {
