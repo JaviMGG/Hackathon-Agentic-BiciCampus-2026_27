@@ -162,3 +162,17 @@ export function sembrarE2(db: Db): void {
     for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }
+
+/**
+ * Semilla de E4: la incidencia GRAVE de FRENOS, ABIERTA, sobre B-060 (que E1 ya siembra AVERIADO), reportada por u2
+ * el 29-nov-2026. Necesita sembrarE1 y sembrarE2. Idempotente: borra las incidencias y vuelve a crearla.
+ */
+export function sembrarE4(db: Db): void {
+  db.transaction(() => {
+    db.exec('DELETE FROM incidencia;');
+    db.prepare(
+      `INSERT INTO incidencia (id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en)
+       VALUES ('INC-0001', 'B-060', 'u2', 'FRENOS', 'GRAVE', 'Freno trasero sin respuesta', 'ABIERTA', ?, NULL)`,
+    ).run(new Date('2026-11-29T10:00:00+01:00').toISOString());
+  })();
+}

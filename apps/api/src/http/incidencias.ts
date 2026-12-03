@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { reportarIncidencia } from '../application/incidencias.js';
-import { TIPOS_INCIDENCIA } from '../domain/incidencias.js';
+import { consultarCola, reportarIncidencia } from '../application/incidencias.js';
+import { ESTADOS_INCIDENCIA, TIPOS_INCIDENCIA } from '../domain/incidencias.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
@@ -14,6 +14,17 @@ const CuerpoReporte = z.object({
   tipo: z.enum(TIPOS_INCIDENCIA),
   descripcion: z.string().optional().catch(undefined),
 });
+
+// GET /incidencias: quien consulta (usuarioId) y, opcional, el estado por el que filtrar.
+const ConsultaCola = z.object({
+  usuarioId: Id,
+  estado: z.enum(ESTADOS_INCIDENCIA).optional(),
+});
+
+const MENSAJES_COLA = {
+  ROL_NO_AUTORIZADO: 'Solo el operario puede ver la cola de incidencias',
+  PETICION_INVALIDA: 'Faltan un usuario válido o el estado no es ABIERTA, EN_REPARACION ni RESUELTA',
+} as const;
 
 const MENSAJES = {
   DESCRIPCION_INVALIDA: 'La descripción debe tener entre 5 y 200 caracteres',
@@ -47,6 +58,21 @@ export function incidenciasRouter(db: Db, ahora: () => Date): Router {
       return;
     }
     res.status(201).json({ incidencia: resultado.incidencia });
+  });
+
+  // US-19: GET /api/incidencias?usuarioId=…&estado=… → 200 [incidencia] (solo OPERARIO, E4 R8; orden de R10).
+  router.get('/incidencias', (req, res) => {
+    const consulta = ConsultaCola.safeParse(req.query);
+    if (!consulta.success) {
+      enviarError(res, 'PETICION_INVALIDA', MENSAJES_COLA.PETICION_INVALIDA);
+      return;
+    }
+    const resultado = consultarCola(db, consulta.data.usuarioId, consulta.data.estado);
+    if (!resultado.ok) {
+      enviarError(res, resultado.code, MENSAJES_COLA[resultado.code]);
+      return;
+    }
+    res.status(200).json(resultado.incidencias);
   });
 
   return router;
