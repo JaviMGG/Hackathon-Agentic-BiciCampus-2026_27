@@ -1,5 +1,5 @@
-// Proceso de rebalanceo (CR2 W1–W3, W5, W6, W10). Función pura: sin BD; la hora llega como parámetro.
-import { fichaEstacion, type Estacion, type VehiculoConBateria } from './estaciones.js';
+// Proceso de rebalanceo (CR2 W1–W6, W10). Función pura: sin BD; la hora llega como parámetro.
+import { fichaEstacion, MARCA_BATERIA_BAJA, type Estacion, type VehiculoConBateria } from './estaciones.js';
 
 export type TipoTarea = 'REPONER' | 'RETIRAR' | 'RECOGER' | 'RECARGAR';
 export type EstadoTarea = 'PENDIENTE' | 'ASIGNADA' | 'HECHA' | 'CANCELADA';
@@ -63,7 +63,7 @@ export const cantidadRetirar = (capacidad: number, docksLibres: number): number 
 /** W6: ALTA cuando no queda ningún reservable (REPONER) o ningún dock libre (RETIRAR). */
 const prioridadDeEstacion = (quedan: number): Prioridad => (quedan === 0 ? 'ALTA' : 'MEDIA');
 
-/** Tareas de reposición y retirada de una estación activa. Reservables y docks libres, como en E1 (R2, R3, R6). */
+/** Tareas de reposición, retirada y recarga de una estación activa. Reservables y docks libres, como en E1 (R2, R3, R6). */
 function tareasDeEstacion(estacion: Estacion, vehiculos: VehiculoConBateria[]): NuevaTarea[] {
   const ficha = fichaEstacion(estacion, vehiculos);
   if (!ficha) return []; // W1: solo estaciones activas
@@ -79,15 +79,25 @@ function tareasDeEstacion(estacion: Estacion, vehiculos: VehiculoConBateria[]): 
   if (necesitaRetirar(capacidad, docksLibres)) {
     tareas.push({ ...base, tipo: 'RETIRAR', cantidad: cantidadRetirar(capacidad, docksLibres), prioridad: prioridadDeEstacion(docksLibres) });
   }
+  // W4: patinetes DISPONIBLES en la estación con batería por debajo del mínimo de E1 R6.
+  for (const v of ficha.vehiculos) {
+    if (v.estado === 'DISPONIBLE' && v.marca === MARCA_BATERIA_BAJA) {
+      tareas.push({ tipo: 'RECARGAR', estacionId: estacion.id, vehiculoId: v.id, cantidad: null, prioridad: 'BAJA' }); // W6
+    }
+  }
   return tareas;
 }
 
-/** Tipos cuya condición evalúa el proceso. W10 no puede cancelar una tarea de un tipo sin evaluar. */
-const TIPOS_EVALUADOS: ReadonlySet<TipoTarea> = new Set<TipoTarea>(['REPONER', 'RETIRAR']);
+/** W4: una RECOGER por cada vehículo fuera de estación (CR1); no pertenece a ninguna estación. */
+function tareasDeRecogida(vehiculos: VehiculoConBateria[]): NuevaTarea[] {
+  return vehiculos
+    .filter((v) => v.estado === 'FUERA_DE_ESTACION')
+    .map((v) => ({ tipo: 'RECOGER', estacionId: null, vehiculoId: v.id, cantidad: null, prioridad: 'BAJA' })); // W6
+}
 
 /** Tareas cuya condición se cumple ahora. */
 function tareasNecesarias({ estaciones, vehiculos }: EstadoRebalanceo): NuevaTarea[] {
-  return estaciones.flatMap((e) => tareasDeEstacion(e, vehiculos));
+  return [...estaciones.flatMap((e) => tareasDeEstacion(e, vehiculos)), ...tareasDeRecogida(vehiculos)];
 }
 
 export function planificarRebalanceo(estado: EstadoRebalanceo, now: Date): PlanRebalanceo {
@@ -103,7 +113,7 @@ export function planificarRebalanceo(estado: EstadoRebalanceo, now: Date): PlanR
     ejecutado: true,
     crear: necesarias.filter((t) => !abiertas.has(clave(t))), // W5
     cancelar: estado.tareas
-      .filter((t) => t.estado === 'PENDIENTE' && TIPOS_EVALUADOS.has(t.tipo) && !vigentes.has(clave(t)))
+      .filter((t) => t.estado === 'PENDIENTE' && !vigentes.has(clave(t)))
       .map((t) => t.id), // W10
   };
 }
