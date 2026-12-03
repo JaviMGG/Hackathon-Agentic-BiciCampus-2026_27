@@ -24,7 +24,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
-| US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
+| US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
 | US-8 | #22 | E2 | aprobada | us-8-caducar-reservas-y-marcar-prestamos | /spec US-8 | — |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
@@ -35,10 +35,10 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
 | US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
-| US-17 | #66 | E4 | aprobada | us-17-reportar-una-incidencia-sobre-un | /spec US-17 | — |
+| US-17 | #66 | E4 | implementada | us-17-reportar-una-incidencia-sobre-un | verificar oficial tras #102 (revisor APROBADO, docs/qa/us-17.md) | — |
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
-| US-19 | #68 | E4 | aprobada | us-19-consultar-la-cola-de-incidencias | /spec US-19 | — |
-| US-20 | #69 | E4 | aprobada | us-20-avanzar-el-estado-de-una | /spec US-20 | — |
+| US-19 | #68 | E4 | implementada | us-19-consultar-la-cola-de-incidencias | verificar oficial tras #102 (revisor APROBADO, docs/qa/us-19.md; apilada sobre US-17) | — |
+| US-20 | #69 | E4 | spec-aprobada | us-20-avanzar-el-estado-de-una | /implementar US-20 | — |
 | US-21 | #70 | E4 | spec-aprobada | us-21-resolver-una-incidencia-y-devolver | /implementar US-21 | — |
 | US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
 | US-23 | #75 | CR2 | aprobada | us-23-ejecutar-el-proceso-de-rebalanceo | /spec US-23 | — |
