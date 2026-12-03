@@ -10,7 +10,6 @@ import { mantenimientoRouter } from './http/mantenimiento.js';
 import { panelRouter } from './http/panel.js';
 import { rebalanceoRouter } from './http/rebalanceo.js';
 import { completarTareasRouter, tareasRouter } from './http/tareas.js';
-import { tareasRouter } from './http/tareas.js';
 import { reservasRouter } from './http/reservas.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import { zonasRouter } from './http/zonas.js';
