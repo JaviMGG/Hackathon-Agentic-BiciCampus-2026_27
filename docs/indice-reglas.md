@@ -25,8 +25,8 @@
 | E2 | R12 | — | US-7, US-8 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/mantenimiento.test.ts | 637bed4, aa89e4c |
 | E3 | R1 | — | US-12 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 9d83e19 |
 | E3 | R2 | — | US-12 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 9d83e19 |
-| E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 9d83e19 |
-| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/recargo.test.ts, apps/api/src/domain/tarifas.test.ts | 3f9776e |
+| E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts, apps/api/src/http/devolucion-libre.test.ts | 9d83e19, 98e8597 |
+| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/recargo.test.ts, apps/api/src/domain/tarifas.test.ts, apps/api/src/http/devolucion-libre.test.ts | 3f9776e, 98e8597 |
 | E3 | R5 | — | US-16 | — | apps/api/src/domain/penalizacion.test.ts, apps/api/src/http/bloqueo.test.ts | dcbc753 |
 | E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | 69eea5d |
 | E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | 69eea5d |
