@@ -1,9 +1,16 @@
 // Caso de uso: devolver un vehículo en una estación (US-7) o, si es un patinete, en una zona libre (US-9, CR1 C2–C6).
-// Lee el estado, llama al dominio y guarda en una transacción.
+// Lee el estado, llama al dominio y guarda en una transacción. Las dos devoluciones cobran por el mismo camino.
 import type { Bono, TipoBono } from '../domain/bonos.js';
-import { cobrarPrestamo, pagadoEnDia, type CobroRegistrado } from '../domain/cobro.js';
+import { cobrarPrestamo, pagadoEnDia, type CobroPrestamo, type CobroRegistrado } from '../domain/cobro.js';
 import { devolucionesLibresRecientes, validarDevolucionLibre, type ErrorDevolucionLibre } from '../domain/devolucion-libre.js';
 import { bateriaTrasDevolver, cerrarPrestamo, validarDevolucion, type ErrorDevolucion } from '../domain/devolucion.js';
+import {
+  estadoTrasDevolver,
+  viajeSinCobro,
+  type EstadoIncidencia,
+  type Gravedad,
+  type IncidenciaDelVehiculo,
+} from '../domain/incidencias.js';
 import type { TipoVehiculo } from '../domain/tarifas.js';
 import type { Db } from '../infra/db.js';
 
@@ -67,6 +74,58 @@ function prestamoADevolver(
   return { ok: true, prestamo };
 }
 
+/** Incidencias del vehículo: deciden si queda AVERIADO (E4 R5) y si el viaje se cobra (E4 R7). */
+function incidenciasDelVehiculo(db: Db, vehiculoId: string): IncidenciaDelVehiculo[] {
+  return (
+    db.prepare('SELECT usuario_id, gravedad, estado, creada_en FROM incidencia WHERE vehiculo_id = ?').all(vehiculoId) as Array<{
+      usuario_id: string;
+      gravedad: Gravedad;
+      estado: EstadoIncidencia;
+      creada_en: string;
+    }>
+  ).map((i) => ({ usuarioId: i.usuario_id, gravedad: i.gravedad, estado: i.estado, creadaEn: new Date(i.creada_en) }));
+}
+
+type Cobro = Omit<CobroPrestamo, 'excedido'>;
+
+/** E4 R7: viaje no cobrado (`importeCent` 0 y sin recargo). */
+const SIN_COBRO: Cobro = { importeCent: 0, recargoCent: 0, totalCent: 0, bonoAplicado: null };
+
+/**
+ * Único camino de cobro de las dos devoluciones (estación y zona libre). E4 R7 (US-18): si el titular reportó una
+ * GRAVE con el préstamo EN_CURSO, el viaje no se cobra. Si no, E3: bonos del titular (R2), lo pagado hoy en tarifas
+ * por el día natural de la devolución (R3) y cobrarPrestamo (US-12, recargos de US-13 y CR1 C5).
+ */
+function cobroDeDevolucion(
+  db: Db,
+  prestamo: FilaPrestamo,
+  tipo: TipoVehiculo,
+  incidencias: IncidenciaDelVehiculo[],
+  now: Date,
+  devolucionLibre: boolean,
+): Cobro {
+  const inicio = new Date(prestamo.inicio);
+  if (viajeSinCobro({ usuarioId: prestamo.usuarioId, inicio }, incidencias, now)) return SIN_COBRO;
+
+  const bonos = db.prepare('SELECT tipo, desde, hasta FROM bono WHERE usuario_id = ?').all(prestamo.usuarioId) as Bono[];
+  const cobros = (
+    db
+      .prepare(
+        "SELECT fin, importe_cent AS importeCent FROM prestamo WHERE usuario_id = ? AND estado = 'FINALIZADO' AND fin IS NOT NULL AND importe_cent IS NOT NULL",
+      )
+      .all(prestamo.usuarioId) as Array<{ fin: string; importeCent: number }>
+  ).map((c): CobroRegistrado => ({ fin: new Date(c.fin), importeCent: c.importeCent }));
+  const { importeCent, recargoCent, totalCent, bonoAplicado } = cobrarPrestamo({
+    tipo,
+    inicio,
+    fin: now,
+    bonos,
+    pagadoHoyCent: pagadoEnDia(cobros, now),
+    devolucionLibre,
+  });
+  return { importeCent, recargoCent, totalCent, bonoAplicado };
+}
+
 export function devolverVehiculo(
   db: Db,
   prestamoId: string,
@@ -93,19 +152,28 @@ export function devolverVehiculo(
   });
   if (error) return { ok: false, code: error };
 
-  const { bateria } = db.prepare('SELECT bateria FROM vehiculo WHERE id = ?').get(prestamo.vehiculoId) as {
+  const { tipo, bateria } = db.prepare('SELECT tipo, bateria FROM vehiculo WHERE id = ?').get(prestamo.vehiculoId) as {
+    tipo: TipoVehiculo;
     bateria: number | null;
   };
   const { minutos, excedido } = cerrarPrestamo({ inicio: new Date(prestamo.inicio), now });
   const fin = now.toISOString();
 
-  // E2 R10: el préstamo se cierra y el vehículo vuelve DISPONIBLE a la estación de destino (R11: batería rebajada).
+  // E4 R5 y R7 (US-18): las incidencias del vehículo deciden si queda AVERIADO y si el viaje se cobra.
+  const incidencias = incidenciasDelVehiculo(db, prestamo.vehiculoId);
+  const estadoFinal = estadoTrasDevolver(incidencias);
+  const cobro = cobroDeDevolucion(db, prestamo, tipo, incidencias, now, false);
+
+  // E2 R10: el préstamo se cierra y el vehículo vuelve a la estación de destino (R11: batería rebajada), DISPONIBLE
+  // o AVERIADO si tiene una GRAVE sin resolver (E4 R5). El cobro es el de E3 o 0 si el titular reportó una GRAVE (E4 R7).
   db.transaction(() => {
     db.prepare(
-      `UPDATE prestamo SET estado = 'FINALIZADO', fin = ?, estacion_destino_id = ?, minutos = ?, excedido = ?
+      `UPDATE prestamo SET estado = 'FINALIZADO', fin = ?, estacion_destino_id = ?, minutos = ?, excedido = ?,
+         importe_cent = ?, recargo_cent = ?, bono_aplicado = ?
        WHERE id = ?`,
-    ).run(fin, estacionId, minutos, excedido ? 1 : 0, prestamo.id);
-    db.prepare("UPDATE vehiculo SET estado = 'DISPONIBLE', estacion_id = ?, zona_id = NULL, bateria = ? WHERE id = ?").run(
+    ).run(fin, estacionId, minutos, excedido ? 1 : 0, cobro.importeCent, cobro.recargoCent, cobro.bonoAplicado, prestamo.id);
+    db.prepare('UPDATE vehiculo SET estado = ?, estacion_id = ?, zona_id = NULL, bateria = ? WHERE id = ?').run(
+      estadoFinal,
       estacionId,
       bateriaTrasDevolver(bateria, minutos),
       prestamo.vehiculoId,
@@ -159,25 +227,14 @@ export function devolverEnZona(
   const { minutos, excedido } = cerrarPrestamo({ inicio: new Date(prestamo.inicio), now });
   const fin = now.toISOString();
 
-  // E3 R2: bonos del usuario; E3 R3: lo pagado hoy en tarifas (importe sin recargos) por el día natural de la devolución.
-  const bonos = db.prepare('SELECT tipo, desde, hasta FROM bono WHERE usuario_id = ?').all(usuarioId) as Bono[];
-  const cobros = (
-    db
-      .prepare(
-        "SELECT fin, importe_cent AS importeCent FROM prestamo WHERE usuario_id = ? AND estado = 'FINALIZADO' AND fin IS NOT NULL AND importe_cent IS NOT NULL",
-      )
-      .all(usuarioId) as Array<{ fin: string; importeCent: number }>
-  ).map((c): CobroRegistrado => ({ fin: new Date(c.fin), importeCent: c.importeCent }));
-  const cobro = cobrarPrestamo({
-    tipo: vehiculo.tipo,
-    inicio: new Date(prestamo.inicio),
-    fin: now,
-    bonos,
-    pagadoHoyCent: pagadoEnDia(cobros, now),
-    devolucionLibre: true,
-  });
+  // Mismo cobro que en estación, con el recargo de devolución libre (CR1 C5); E4 R7 también lo anula.
+  const incidencias = incidenciasDelVehiculo(db, prestamo.vehiculoId);
+  const cobro = cobroDeDevolucion(db, prestamo, vehiculo.tipo, incidencias, now, true);
+  // E4 R5 en zona (US-18 CA9): con una GRAVE sin resolver queda AVERIADO en la zona, no FUERA_DE_ESTACION,
+  // para que la recogida (US-11) no lo devuelva a servicio.
+  const estadoFinal = estadoTrasDevolver(incidencias) === 'AVERIADO' ? 'AVERIADO' : 'FUERA_DE_ESTACION';
 
-  // CR1 C4: el préstamo se cierra con su zona y el patinete queda FUERA_DE_ESTACION en ella, sin estación ni dock
+  // CR1 C4: el préstamo se cierra con su zona y el patinete se queda en ella, sin estación ni dock
   // (E2 R11: batería rebajada).
   db.transaction(() => {
     db.prepare(
@@ -185,7 +242,8 @@ export function devolverEnZona(
          excedido = ?, importe_cent = ?, recargo_cent = ?, bono_aplicado = ?
        WHERE id = ?`,
     ).run(fin, zonaId, minutos, excedido ? 1 : 0, cobro.importeCent, cobro.recargoCent, cobro.bonoAplicado, prestamo.id);
-    db.prepare("UPDATE vehiculo SET estado = 'FUERA_DE_ESTACION', estacion_id = NULL, zona_id = ?, bateria = ? WHERE id = ?").run(
+    db.prepare('UPDATE vehiculo SET estado = ?, estacion_id = NULL, zona_id = ?, bateria = ? WHERE id = ?').run(
+      estadoFinal,
       zonaId,
       bateriaTrasDevolver(vehiculo.bateria, minutos),
       prestamo.vehiculoId,

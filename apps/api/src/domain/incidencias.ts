@@ -70,6 +70,49 @@ export function validarReporte({ tipo, descripcion, vehiculo, previasDelUsuario,
   return null;
 }
 
+// ---------- US-18: efecto de una incidencia GRAVE (E4 R5, R7) ----------
+
+export interface EfectoReporte {
+  /** Nuevo estado del vehículo, o null si no cambia. */
+  vehiculoEstado: 'AVERIADO' | null;
+  /** La reserva ACTIVA del vehículo pasa a ANULADA. */
+  anularReserva: boolean;
+}
+
+/**
+ * E4 R5 y R6: una LEVE no cambia nada; una GRAVE deja el vehículo AVERIADO y, si estaba RESERVADO, anula la reserva.
+ * Si está EN_USO no cambia ahora: el préstamo sigue y queda AVERIADO al devolverlo (`estadoTrasDevolver`).
+ */
+export function efectoDeReporte(gravedad: Gravedad, estadoVehiculo: EstadoVehiculo): EfectoReporte {
+  if (gravedad === 'LEVE' || estadoVehiculo === 'EN_USO') return { vehiculoEstado: null, anularReserva: false };
+  return { vehiculoEstado: 'AVERIADO', anularReserva: estadoVehiculo === 'RESERVADO' };
+}
+
+export type IncidenciaDelVehiculo = Pick<Incidencia, 'usuarioId' | 'gravedad' | 'estado'> & { creadaEn: Date };
+
+/** E4 R5: al devolverlo, un vehículo con alguna GRAVE sin resolver queda AVERIADO en lugar de DISPONIBLE. */
+export function estadoTrasDevolver(incidenciasDelVehiculo: IncidenciaDelVehiculo[]): 'AVERIADO' | 'DISPONIBLE' {
+  return incidenciasDelVehiculo.some((i) => i.gravedad === 'GRAVE' && sinResolver(i.estado)) ? 'AVERIADO' : 'DISPONIBLE';
+}
+
+/**
+ * E4 R7: el viaje no se cobra si el titular reportó una GRAVE sobre el vehículo con su préstamo EN_CURSO
+ * (entre el inicio y la devolución). Una LEVE, o una GRAVE de otro usuario, no anula el cobro.
+ */
+export function viajeSinCobro(
+  prestamo: { usuarioId: string; inicio: Date },
+  incidenciasDelVehiculo: IncidenciaDelVehiculo[],
+  fin: Date,
+): boolean {
+  return incidenciasDelVehiculo.some(
+    (i) =>
+      i.gravedad === 'GRAVE' &&
+      i.usuarioId === prestamo.usuarioId &&
+      i.creadaEn.getTime() >= prestamo.inicio.getTime() &&
+      i.creadaEn.getTime() <= fin.getTime(),
+  );
+}
+
 // ---------- US-19: cola de incidencias (E4 R8, R10) ----------
 
 export type Rol = 'USUARIO' | 'OPERARIO' | 'GESTOR';
