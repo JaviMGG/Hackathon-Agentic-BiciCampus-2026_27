@@ -1,7 +1,7 @@
 {
   "historia": "US-12",
-  "generadoEn": "2026-12-02T17:36:45.832Z",
-  "fuenteCriterios": "docs/historias/E3.md",
+  "generadoEn": "2026-12-03T09:19:15.261Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E3.md",
   "veredicto": "PASA",
   "puertas": {
     "criterios": true,
@@ -21,7 +21,11 @@
     "CA9",
     "CA10",
     "CA11",
-    "CA12"
+    "CA12",
+    "CA14",
+    "CA15",
+    "CA16",
+    "CA17"
   ],
   "testsPorCriterio": {
     "CA1": {
@@ -131,6 +135,42 @@
           "estado": "passed"
         }
       ]
+    },
+    "CA14": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "CR1 C5 · recargo de devolución libre [US-12] CA14 Devolución libre sin bono añade 1,00 € de recargo (CR1 C5)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA15": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "CR1 C5 · recargo de devolución libre [US-12] CA15 El recargo de devolución libre no se descuenta con el bono (CR1 C5)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA16": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "CR1 C5 · recargo de devolución libre [US-12] CA16 El recargo se cobra aunque el tope diario esté alcanzado (CR1 C5, E3 R3)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA17": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "CR1 C5 · recargo de devolución libre [US-12] CA17 El recargo no cuenta para el tope diario (CR1 C5, E3 R3)",
+          "estado": "passed"
+        }
+      ]
     }
   },
   "testsHuerfanos": [
@@ -140,7 +180,7 @@
     }
   ],
   "testsIntactosDesdeSpec": {
-    "specSha": "d12a7a0275e0dcca2b5f6e03d4e29d7434438df4",
+    "specSha": "e70517e061a98186598018c8de2cb2229a9210ff",
     "ok": true,
     "modificados": []
   },
@@ -149,15 +189,35 @@
     {
       "codigo": "BONO_YA_ACTIVO",
       "ficheros": [
-        "apps/api/src/domain/bonos.test.ts",
-        "apps/api/src/domain/bonos.ts"
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
       ]
     },
     {
       "codigo": "FECHA_NO_PERMITIDA",
       "ficheros": [
-        "apps/api/src/domain/bonos.test.ts",
-        "apps/api/src/domain/bonos.ts"
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
       ]
     }
   ],
@@ -178,11 +238,14 @@
     "GESTOR",
     "GRAVE",
     "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
     "LEVE",
     "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
     "NO_ES_TITULAR",
     "OPERARIO",
     "PATINETE",
+    "PETICION_INVALIDA",
     "PRESTAMO_ACTIVO",
     "RESERVA_CADUCADA",
     "ROL_NO_AUTORIZADO",
@@ -195,14 +258,14 @@
   ],
   "vitest": [
     {
-      "workspace": "apps/api",
+      "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 46,
-      "pasados": 46,
+      "total": 66,
+      "pasados": 66,
       "fallidos": 0
     },
     {
-      "workspace": "apps/web",
+      "workspace": "apps\\web",
       "exitCode": 0,
       "total": 1,
       "pasados": 1,
@@ -210,32 +273,15 @@
     }
   ],
   "npmAudit": {
-    "exitCode": 1,
+    "exitCode": 0,
     "resumen": {
       "info": 0,
       "low": 0,
       "moderate": 0,
-      "high": 2,
-      "critical": 2,
-      "total": 4
+      "high": 0,
+      "critical": 0,
+      "total": 0
     },
-    "paquetes": [
-      {
-        "nombre": "@fission-ai/openspec",
-        "severidad": "critical"
-      },
-      {
-        "nombre": "cross-spawn",
-        "severidad": "critical"
-      },
-      {
-        "nombre": "skills",
-        "severidad": "high"
-      },
-      {
-        "nombre": "tar",
-        "severidad": "high"
-      }
-    ]
+    "paquetes": []
   }
 }

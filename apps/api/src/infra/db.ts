@@ -42,6 +42,60 @@ export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
       creada_en TEXT NOT NULL,
       hecha_en TEXT
     );
+    -- E0 (usuarios semilla) y E2 (diccionario de datos). Fechas en ISO 8601 UTC.
+    CREATE TABLE IF NOT EXISTS usuario (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      rol TEXT NOT NULL CHECK (rol IN ('USUARIO', 'OPERARIO', 'GESTOR'))
+    );
+    -- Préstamo con las columnas de E2 y, nulas hasta que se usen, las de E3 (importe, recargo, bono)
+    -- y CR1 (zona de destino), para que las historias siguientes no tengan que migrar la tabla.
+    CREATE TABLE IF NOT EXISTS prestamo (
+      id TEXT PRIMARY KEY,
+      codigo TEXT UNIQUE,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      estacion_origen_id TEXT REFERENCES estacion(id),
+      estacion_destino_id TEXT REFERENCES estacion(id),
+      zona_destino_id TEXT REFERENCES zona(id),
+      inicio TEXT,
+      fin TEXT,
+      minutos INTEGER,
+      estado TEXT NOT NULL DEFAULT 'EN_CURSO',
+      excedido INTEGER NOT NULL DEFAULT 0,
+      importe_cent INTEGER,
+      recargo_cent INTEGER,
+      bono_aplicado TEXT
+    );
+    CREATE TABLE IF NOT EXISTS reserva (
+      id TEXT PRIMARY KEY,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      creada_en TEXT NOT NULL,
+      expira_en TEXT NOT NULL,
+      estado TEXT NOT NULL DEFAULT 'ACTIVA'
+    );
+    -- E3 (diccionario): bono de 30 días, fechas YYYY-MM-DD en Europe/Madrid, ambos extremos incluidos.
+    CREATE TABLE IF NOT EXISTS bono (
+      id TEXT PRIMARY KEY,
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      tipo TEXT NOT NULL CHECK (tipo IN ('BASICO', 'PLUS')),
+      desde TEXT NOT NULL,
+      hasta TEXT NOT NULL
+    );
+    -- E4 (diccionario de datos de Incidencia), una tabla para toda la épica (US-17 a US-22):
+    -- resuelta_en queda nula hasta RESUELTA (US-21). La gravedad se guarda derivada del tipo.
+    CREATE TABLE IF NOT EXISTS incidencia (
+      id TEXT PRIMARY KEY,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      tipo TEXT NOT NULL CHECK (tipo IN ('FRENOS', 'PINCHAZO', 'BATERIA', 'LUCES', 'CADENA', 'OTRO')),
+      gravedad TEXT NOT NULL CHECK (gravedad IN ('GRAVE', 'LEVE')),
+      descripcion TEXT NOT NULL,
+      estado TEXT NOT NULL DEFAULT 'ABIERTA' CHECK (estado IN ('ABIERTA', 'EN_REPARACION', 'RESUELTA')),
+      creada_en TEXT NOT NULL,
+      resuelta_en TEXT
+    );
   `);
   return db;
 }
@@ -76,7 +130,8 @@ export function sembrarE1(db: Db): void {
   );
 
   db.transaction(() => {
-    db.exec('DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
+    // Las incidencias (E4) apuntan a vehiculo: se borran antes para que la FK no impida volver a sembrar.
+    db.exec('DELETE FROM incidencia; DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
 
     for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
       insertarEstacion.run(id, nombre, capacidad, activa ? 1 : 0);
@@ -93,5 +148,43 @@ export function sembrarE1(db: Db): void {
     insertarZona.run('Z-01', 'Explanada del Ágora', 'LIBRE');
     insertarZona.run('Z-02', 'Paseo peatonal del Rectorado', 'PROHIBIDA');
     insertarZona.run('Z-03', 'Aparcamiento ETSID', 'LIBRE');
+
+    // Usuarios de E0 (u1–u5): forman parte de la semilla base, porque préstamos, incidencias y tareas apuntan a
+    // ellos (FK) y los roles salen de esta tabla (US-22). OR IGNORE: si ya existen, sembrarE2 es quien los reinicia.
+    const insertarUsuario = db.prepare('INSERT OR IGNORE INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
+    for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
+  })();
+}
+
+// Usuarios semilla de E0. Los bonos (E3) y los excesos de u3 los siembra cada historia que los necesita.
+const USUARIOS: Array<[string, string, 'USUARIO' | 'OPERARIO' | 'GESTOR']> = [
+  ['u1', 'Laia Ferrer', 'USUARIO'],
+  ['u2', 'Marc Soler', 'USUARIO'],
+  ['u3', 'Nerea Climent', 'USUARIO'],
+  ['u4', 'Pau Gisbert', 'OPERARIO'],
+  ['u5', 'Joan Martí', 'GESTOR'],
+];
+
+/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas, bonos ni incidencias. Idempotente: borra y vuelve a crear. */
+export function sembrarE2(db: Db): void {
+  const insertarUsuario = db.prepare('INSERT INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
+  db.transaction(() => {
+    // Primero lo que apunta a usuario (FK): incidencias, reservas, préstamos y bonos.
+    db.exec('DELETE FROM incidencia; DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM bono; DELETE FROM usuario;');
+    for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
+  })();
+}
+
+/**
+ * Semilla de E4: la incidencia GRAVE de FRENOS, ABIERTA, sobre B-060 (que E1 ya siembra AVERIADO), reportada por u2
+ * el 29-nov-2026. Necesita sembrarE1 y sembrarE2. Idempotente: borra las incidencias y vuelve a crearla.
+ */
+export function sembrarE4(db: Db): void {
+  db.transaction(() => {
+    db.exec('DELETE FROM incidencia;');
+    db.prepare(
+      `INSERT INTO incidencia (id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en)
+       VALUES ('INC-0001', 'B-060', 'u2', 'FRENOS', 'GRAVE', 'Freno trasero sin respuesta', 'ABIERTA', ?, NULL)`,
+    ).run(new Date('2026-11-29T10:00:00+01:00').toISOString());
   })();
 }
