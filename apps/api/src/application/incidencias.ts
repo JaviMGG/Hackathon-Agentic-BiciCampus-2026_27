@@ -76,7 +76,8 @@ export function reportarIncidencia(db: Db, vehiculoId: string, datos: DatosNueva
       incidencia.creadaEn,
     );
     if (efecto.vehiculoEstado) db.prepare('UPDATE vehiculo SET estado = ? WHERE id = ?').run(efecto.vehiculoEstado, vehiculoId);
-    // ANULADA no está en el enum de reserva de E2 (ACTIVA, CADUCADA); reserva.estado no tiene CHECK a propósito.
+    // E4 R5 «la reserva se anula»: ANULADA no está en el enum de reserva de E2 (ACTIVA, CONSUMIDA, CADUCADA) y
+    // reserva.estado no tiene CHECK a propósito (US-6). Pendiente de que el equipo lo recoja en E2 o en docs/decisiones.md.
     if (efecto.anularReserva) {
       db.prepare("UPDATE reserva SET estado = 'ANULADA' WHERE vehiculo_id = ? AND estado = 'ACTIVA'").run(vehiculoId);
     }
