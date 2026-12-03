@@ -25,16 +25,16 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
-| US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
+| US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
-| US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
+| US-10 | #26 | CR1 | revisada | us-10-crear-zonas-de-devolucion-libre | puerta 3: fusionar PR #62 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-11 | #27 | CR1 | verificada | us-11-recoger-un-vehiculo-fuera-de | revisor US-11 (3.ª vuelta, tras CA11) | 2026-12-03 |
 | US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
 | US-13 | #41 | E3 | revisada | us-13-cobrar-el-recargo-por-exceso | puerta 3: fusionar PR #91 | — |
 | US-14 | #42 | E3 | revisada | us-14-contratar-un-bono | puerta 3: fusionar PR #92 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
-| US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
+| US-15 | #43 | E3 | revisada | us-15-consultar-mi-cuenta | puerta 3: fusionar PR #93 (otra persona, --merge, en orden del tren) | 2026-12-03 |
+| US-16 | #44 | E3 | revisada | us-16-bloquear-al-usuario-tras-dos | puerta 3: fusionar PR #94 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-17 | #66 | E4 | revisada | us-17-reportar-una-incidencia-sobre-un | puerta 3: fusionar PR #95 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-18 | #67 | E4 | aprobada | us-18-reportar-una-incidencia-grave-sobre | /spec US-18 | — |
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
