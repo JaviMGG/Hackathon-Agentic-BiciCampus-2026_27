@@ -90,3 +90,16 @@ export function ordenarCola<T extends Pick<Incidencia, 'id' | 'gravedad' | 'crea
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
 }
+
+// ---------- US-20: ciclo de vida (E4 R9) ----------
+
+/** E4 R9: ABIERTA → EN_REPARACION → RESUELTA, sin saltos ni vuelta atrás (tampoco quedarse en el mismo estado). */
+const SIGUIENTE: Record<EstadoIncidencia, EstadoIncidencia | null> = {
+  ABIERTA: 'EN_REPARACION',
+  EN_REPARACION: 'RESUELTA',
+  RESUELTA: null,
+};
+
+export function validarTransicion(actual: EstadoIncidencia, nueva: EstadoIncidencia): 'TRANSICION_INVALIDA' | null {
+  return SIGUIENTE[actual] === nueva ? null : 'TRANSICION_INVALIDA';
+}
