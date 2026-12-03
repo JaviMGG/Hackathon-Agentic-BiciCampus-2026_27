@@ -1,0 +1,423 @@
+{
+  "historia": "US-4",
+  "generadoEn": "2026-12-03T13:01:48.559Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11",
+    "CA12",
+    "CA13"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA1 (E2.R1) Reservar a las 06:59 se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA1 (E2.R1) Reservar a las 06:59 se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA2 (E2.R1) Reservar a las 07:00 se acepta (valor límite)",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA2 (E2.R1) Reservar a las 07:00 se acepta (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA3 (E2.R1) Reservar a las 22:01 se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA3 (E2.R1) Reservar a las 22:01 se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA4 (E2.R2) Reservar un vehículo averiado se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA4 (E2.R2) Reservar un vehículo averiado se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA5 (E2.R2) Reservar un vehículo ya reservado por otro usuario se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA5 (E2.R2) Reservar un vehículo ya reservado por otro usuario se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA6 (E2.R2, E2.R3) Si fallan R2 y R3, se devuelve la primera de la tabla",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA6 (E2.R2, E2.R3) Si fallan R2 y R3, se devuelve la primera de la tabla",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA7 (E2.R3) Un usuario bloqueado no puede reservar",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA7 (E2.R3) Un usuario bloqueado no puede reservar",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA8 (E2.R4) Con un préstamo en curso no se puede reservar otro vehículo",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA8 (E2.R4, E2.Ejemplo \"Doble\") Con un préstamo en curso no se puede reservar otro vehículo",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA9 (E2.R5) Reservar un patinete con 19 % de batería se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA9 (E2.R5) Reservar un patinete con 19 % de batería se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA10 (E2.R5) Reservar un patinete con 20 % de batería se acepta (valor límite)",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA10 (E2.R5) Reservar un patinete con 20 % de batería se acepta (valor límite)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA11 (E2.R5) Una bici no se ve afectada por la regla de batería",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA11 (E2.R5) Una bici no se ve afectada por la regla de batería",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA12": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA12 (E2.R6, E2.Ejemplo \"Reserva\") Reserva de P-002 durante 10 minutos",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA13": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA13 (CR1.C4, E2.R2) Reservar un patinete FUERA_DE_ESTACION se rechaza",
+          "estado": "passed"
+        },
+        {
+          "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA13 (CR1.C4, E2.R2) Reservar un patinete FUERA_DE_ESTACION se rechaza",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA14 (E2.R1) Reservar a las 22:00 se acepta (valor límite)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA15 (E2.R1, E2.R2) Si fallan R1 y R2, se devuelve la primera de la tabla",
+      "estado": "passed"
+    },
+    {
+      "nombre": "dominio: reserva de vehículo (E2 R1–R5) [US-4] CA16 (E2.R2) Reservar un vehículo que ya tienes reservado se rechaza",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA14 (E2.R1) Reservar a las 22:00 se acepta (valor límite)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA15 (E2.R1, E2.R2) Si fallan R1 y R2, se devuelve la primera de la tabla",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA16 (E2.R2) Reservar un vehículo que ya tienes reservado se rechaza",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA17 (E2.R4) Con una reserva activa no se puede reservar otro vehículo",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA18 (ADR-009) Reservar un vehículo que no existe",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-4] POST /api/vehiculos/:id/reservar [US-4] CA19 (ADR-009) Petición sin usuario o con usuario inexistente",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "fced7c38265d06f9386de632db4291f400e1763a",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/http/bloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/cuenta.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion-libre.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/panel.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-recoger-recargar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-reponer-retirar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/recoger.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/zonas.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FUERA_DE_SERVICIO",
+      "ficheros": [
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts",
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ES_TITULAR",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
+        "apps\\api\\src\\application\\zonas.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    },
+    {
+      "codigo": "ROL_NO_AUTORIZADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\zonas.ts"
+      ]
+    },
+    {
+      "codigo": "VEHICULO_NO_DISPONIBLE",
+      "ficheros": [
+        "apps\\api\\src\\application\\recogida.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "CUPO_OPERARIO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULOS_INSUFICIENTES",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 265,
+      "pasados": 265,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}

@@ -14,6 +14,7 @@ const MENSAJES = {
   USUARIO_BLOQUEADO: 'El usuario está bloqueado por excesos de uso',
   PRESTAMO_ACTIVO: 'El usuario ya tiene una reserva o un préstamo en curso',
   BATERIA_INSUFICIENTE: 'El patinete no tiene batería suficiente',
+  RESERVA_CADUCADA: 'La reserva ha caducado',
   NO_ENCONTRADO: 'Vehículo no encontrado',
   PETICION_INVALIDA: 'Falta un usuario válido',
 } as const;

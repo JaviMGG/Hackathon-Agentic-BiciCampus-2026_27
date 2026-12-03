@@ -112,3 +112,65 @@ export function viajeSinCobro(
       i.creadaEn.getTime() <= fin.getTime(),
   );
 }
+
+// ---------- US-19: cola de incidencias (E4 R8, R10) ----------
+
+export type Rol = 'USUARIO' | 'OPERARIO' | 'GESTOR';
+
+/** E4 R8: solo el OPERARIO ve la cola y cambia el estado de las incidencias. */
+export function puedeAtenderIncidencias(rol: Rol): boolean {
+  return rol === 'OPERARIO';
+}
+
+const PESO_GRAVEDAD: Record<Gravedad, number> = { GRAVE: 0, LEVE: 1 };
+
+/** E4 R10: GRAVE primero; a igual gravedad, la más antigua primero; el id deja el orden estable en los empates. */
+export function ordenarCola<T extends Pick<Incidencia, 'id' | 'gravedad' | 'creadaEn'>>(incidencias: T[]): T[] {
+  return [...incidencias].sort(
+    (a, b) =>
+      PESO_GRAVEDAD[a.gravedad] - PESO_GRAVEDAD[b.gravedad] ||
+      Date.parse(a.creadaEn) - Date.parse(b.creadaEn) ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+}
+
+// ---------- US-20: ciclo de vida (E4 R9) ----------
+
+/** E4 R9: ABIERTA → EN_REPARACION → RESUELTA, sin saltos ni vuelta atrás (tampoco quedarse en el mismo estado). */
+const SIGUIENTE: Record<EstadoIncidencia, EstadoIncidencia | null> = {
+  ABIERTA: 'EN_REPARACION',
+  EN_REPARACION: 'RESUELTA',
+  RESUELTA: null,
+};
+
+export function validarTransicion(actual: EstadoIncidencia, nueva: EstadoIncidencia): 'TRANSICION_INVALIDA' | null {
+  return SIGUIENTE[actual] === nueva ? null : 'TRANSICION_INVALIDA';
+}
+
+// ---------- US-21: resolver una incidencia (E4 R11) ----------
+
+export interface EfectoResolver {
+  /** DISPONIBLE si el vehículo vuelve a servicio (en la estación que conserva); ausente si no cambia. */
+  vehiculoEstado?: 'DISPONIBLE';
+  /** 100 si se resuelve una BATERIA de un patinete; ausente si no cambia. */
+  bateria?: number;
+}
+
+/**
+ * E4 R11: un vehículo AVERIADO vuelve a DISPONIBLE si, tras resolver esta incidencia, no le queda ninguna GRAVE sin
+ * resolver; si la incidencia es de BATERIA, la batería del patinete pasa a 100 %. Un vehículo que no está AVERIADO
+ * no cambia de estado.
+ */
+export function efectoResolver(
+  vehiculo: { tipo: TipoVehiculo; estado: EstadoVehiculo },
+  incidencia: Pick<Incidencia, 'tipo'>,
+  otrasDelVehiculo: Array<Pick<Incidencia, 'gravedad' | 'estado'>>,
+): EfectoResolver {
+  const efecto: EfectoResolver = {};
+  const quedanGraves = otrasDelVehiculo.some((i) => i.gravedad === 'GRAVE' && sinResolver(i.estado));
+  if (vehiculo.estado === 'AVERIADO' && !quedanGraves) efecto.vehiculoEstado = 'DISPONIBLE';
+  if (incidencia.tipo === 'BATERIA' && vehiculo.tipo === 'PATINETE') efecto.bateria = BATERIA_LLENA;
+  return efecto;
+}
+
+const BATERIA_LLENA = 100;
