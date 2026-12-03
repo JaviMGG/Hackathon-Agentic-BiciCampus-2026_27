@@ -90,6 +90,7 @@ export function incidenciasRouter(db: Db, ahora: () => Date): Router {
   });
 
   // US-20: PATCH /api/incidencias/:id { usuarioId, estado } → 200 { incidencia } (solo OPERARIO, E4 R8; ciclo de R9).
+  // US-21: pasar a RESUELTA guarda resueltaEn con el reloj inyectado y devuelve el vehículo a servicio (E4 R11).
   router.patch('/incidencias/:id', (req, res) => {
     const cuerpo = CuerpoCambioEstado.safeParse(req.body);
     if (!cuerpo.success) {
@@ -101,7 +102,7 @@ export function incidenciasRouter(db: Db, ahora: () => Date): Router {
       enviarError(res, 'NO_ENCONTRADO', MENSAJES_ESTADO.NO_ENCONTRADO);
       return;
     }
-    const resultado = cambiarEstadoIncidencia(db, id.data, cuerpo.data.usuarioId, cuerpo.data.estado);
+    const resultado = cambiarEstadoIncidencia(db, id.data, cuerpo.data.usuarioId, cuerpo.data.estado, ahora());
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES_ESTADO[resultado.code]);
       return;
