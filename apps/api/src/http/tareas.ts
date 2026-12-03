@@ -51,13 +51,14 @@ const MENSAJES_COMPLETAR = {
   NO_ENCONTRADO: 'No tienes ninguna tarea asignada con ese id, o su vehículo no existe',
   PETICION_INVALIDA:
     'Faltan un usuario válido, la estación que pide el tipo de tarea o una lista de hasta 16 vehículos sin repetir',
+  TIPO_NO_APLICABLE: 'Solo se puede recargar un patinete',
 } as const;
 
 export function tareasRouter(db: Db): Router {
   const router = Router();
 
   // US-26: GET /api/tareas?usuarioId=… → 200 [tarea] abiertas, por prioridad y antigüedad (CR2 W6).
-  // Solo para el OPERARIO (ADR-014).
+  // Solo para el OPERARIO (ADR-015).
   router.get('/tareas', (req, res) => {
     const consulta = ConsultaCola.safeParse(req.query);
     if (!consulta.success) {

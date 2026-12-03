@@ -60,10 +60,6 @@ export function createApp(deps?: AppDeps) {
   return app;
 }
 
-// Errores 4xx de express.json() (body-parser) que no son JSON mal formado: cuerpo de más de 100 kB (413) y
-// codificación o charset no soportados (415). Son peticiones inválidas, no fallos del servidor (auditorías E1–E4).
-const CUERPO_NO_ACEPTADO = new Set(['entity.too.large', 'encoding.unsupported', 'charset.unsupported']);
-
 // ADR-004: el cuerpo de error es siempre { code, message }, sin traza, SQL ni rutas, sea cual sea
 // NODE_ENV. El detalle va al log del servidor. Cuerpo JSON mal formado = petición inválida (ADR-009).
 const manejadorDeErrores: ErrorRequestHandler = (err, _req, res, next) => {
@@ -75,8 +71,10 @@ const manejadorDeErrores: ErrorRequestHandler = (err, _req, res, next) => {
     res.status(422).json({ code: 'PETICION_INVALIDA', message: 'El cuerpo de la petición no es JSON válido' });
     return;
   }
-  if (CUERPO_NO_ACEPTADO.has(err?.type)) {
-    res.status(422).json({ code: 'PETICION_INVALIDA', message: 'El cuerpo de la petición no se puede aceptar' });
+  // Otros errores 4xx de express.json() (413 cuerpo demasiado grande, 415 charset o codificación no soportada)
+  // son peticiones inválidas del cliente, no fallos del servidor (E4 R1 / CR2 W8, seguridad-E1 hallazgo bajo).
+  if (typeof err?.status === 'number' && err.status >= 400 && err.status < 500 && err.expose === true) {
+    res.status(422).json({ code: 'PETICION_INVALIDA', message: 'El cuerpo de la petición no es válido' });
     return;
   }
   console.error(err);

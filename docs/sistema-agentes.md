@@ -25,15 +25,19 @@ Dos puertas humanas: la spec (PUERTA 2) y el merge (PUERTA 3). Conservan su núm
    `npm test`, `npm audit`)
 7. Agente revisor (sonnet, solo lectura) → `docs/qa/us-n.md` con VEREDICTO.
    Si rechaza, vuelve al paso 5 (máx. 2 veces).
+8. Solo tras APROBADO, en la rama de la historia: `openspec archive us-n-slug -y` consolida los deltas en
+   `openspec/specs/` (fuente de verdad) y mueve el change a `openspec/changes/archive/`. Commit `archivar([US-n])`.
+   Detalle en `/ciclo`, sección 3b.
    **PUERTA 3:** una persona acepta y fusiona el PR (`Closes #n`, CI en verde)
-8. `scripts/indices.mjs` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
-9. Al cerrar la épica: agente auditor-seguridad (opus, solo lectura) → `docs/qa/seguridad-Ex.md`
-10. `scripts/evidencias.mjs` (`npm run evidencias`) → `docs/evidencias/`
+9. `scripts/indices.mjs` → `docs/indice-reglas.md` (regla → código → historia → spec → test → commit)
+10. Al cerrar la épica: agente auditor-seguridad (opus, solo lectura) → `docs/qa/seguridad-Ex.md`
+11. `scripts/evidencias.mjs` (`npm run evidencias`) → `docs/evidencias/`
 
 ## Cambios de requisitos (CR1, CR2)
 
 Nunca se parchea código. `scripts/epica.mjs CRn` → `scripts/impacto.js` (qué reglas toca) →
-skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4.
+skill `/cambio` (change nuevo que modifica la spec) → se sigue desde el paso 4. El change del CR se archiva
+(paso 8) en la rama de la última historia que reabre; sus deltas MODIFIED se aplican sobre `openspec/specs/`.
 
 ## Subagentes (3)
 

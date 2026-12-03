@@ -56,7 +56,7 @@ export type ResultadoColaTareas =
 
 /**
  * US-26: la cola de tareas abiertas, ordenada por prioridad y antigüedad (CR2 W6).
- * CR2 no define quién puede consultarla; ADR-014 (tras la auditoría de seguridad de E4): usuario inexistente → 422
+ * CR2 no define quién puede consultarla; ADR-015 (tras la auditoría de seguridad de E4): usuario inexistente → 422
  * PETICION_INVALIDA (ADR-009) y rol distinto de OPERARIO → 409 ROL_NO_AUTORIZADO, como E4 R8.
  */
 export function consultarColaTareas(db: Db, usuarioId: string): ResultadoColaTareas {
@@ -114,7 +114,7 @@ export interface DatosCompletar {
 
 export type ResultadoCompletar =
   | { ok: true; tarea: TareaOperario }
-  | { ok: false; code: ErrorMovimiento | 'NO_ENCONTRADO' | 'PETICION_INVALIDA' };
+  | { ok: false; code: ErrorMovimiento | 'NO_ENCONTRADO' | 'PETICION_INVALIDA' | 'TIPO_NO_APLICABLE' };
 
 /**
  * US-28 y US-29: el operario completa una tarea que tiene ASIGNADA (CR2 W8–W9). Usuario inexistente → 422 (ADR-009);
@@ -192,7 +192,14 @@ function completarRecogida(db: Db, tarea: TareaOperario, datos: DatosCompletar, 
 
 /** US-29, RECARGAR (sin datos): la batería del patinete pasa al 100 % (CR2 W8). */
 function completarRecarga(db: Db, tarea: TareaOperario, now: Date): ResultadoCompletar {
-  if (!vehiculoDe(db, tarea)) return { ok: false, code: 'NO_ENCONTRADO' };
+  if (tarea.vehiculoId === null) return { ok: false, code: 'NO_ENCONTRADO' };
+  const vehiculo = db.prepare('SELECT tipo, estado FROM vehiculo WHERE id = ?').get(tarea.vehiculoId) as
+    | { tipo: 'BICI' | 'PATINETE'; estado: EstadoVehiculo }
+    | undefined;
+  if (!vehiculo) return { ok: false, code: 'NO_ENCONTRADO' };
+  // Solo los patinetes tienen batería (E1 R5). Y no se recarga un vehículo que está en un viaje.
+  if (vehiculo.tipo !== 'PATINETE') return { ok: false, code: 'TIPO_NO_APLICABLE' };
+  if (vehiculo.estado === 'EN_USO') return { ok: false, code: 'VEHICULO_NO_DISPONIBLE' };
   db.prepare('UPDATE vehiculo SET bateria = ? WHERE id = ?').run(BATERIA_RECARGADA, tarea.vehiculoId);
   return cerrarTarea(db, tarea, now);
 }

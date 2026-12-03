@@ -201,7 +201,23 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 - **Consecuencias:** no hay código de error nuevo. Si el equipo prefiere otro nombre, se cambia con un CR sobre el diccionario de E2.
 - **Límites:** solo para la anulación de E4 R5. Cualquier otro estado de reserva necesita CR o un ADR nuevo.
 
-## ADR-013 · Horizonte máximo de 60 días para contratar un bono
+---
+
+## ADR-013 · La spec se archiva en la rama de la historia, entre el revisor y la puerta 3
+
+- **Estado:** Aceptada (03-dic; la valida la puerta 3 de su PR)
+- **Contexto:** el flujo no tenía paso de archivo. Con 31 historias y changes ya fusionados en `main`, `openspec/specs/` (la fuente de verdad según `CLAUDE.md`) estaba vacío, todos los changes seguían abiertos con sus tareas a `0/N` y la columna Spec de `docs/indice-reglas.md` salía «—» en las 39 reglas.
+- **Decisión:**
+  - Tras el veredicto APROBADO del revisor y antes de la PUERTA 3, en la rama de la historia: `openspec archive us-n-<slug> -y`, `npm run indices` y commit `archivar([US-n])` (`/ciclo`, sección 3b; paso 8 de `docs/sistema-agentes.md`).
+  - No antes: el revisor lee el change en `openspec/changes/`. No después: `main` nunca tiene código fusionado sin su spec consolidada.
+  - Un change de CR se archiva en la rama de la última historia que reabre. Si dos changes tocan la misma capacidad, se archiva primero el que la crea.
+  - `openspec/specs/` nunca se edita a mano.
+- **Consecuencias:** una PR por historia lleva código y spec juntos. Un rechazo del revisor no obliga a deshacer nada. Los 31 changes anteriores se archivaron en bloque al introducir este ADR (`us-12` antes que `cr-1`; `us-2-ver-ficha-estacion` antes que `us-2-no-encontrado`).
+- **Límites:** solo cambia cuándo se archiva; no cambia las puertas 2 y 3 ni quién las supera.
+
+---
+
+## ADR-014 · Horizonte máximo de 60 días para contratar un bono
 
 - **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E3, hallazgo 1, `docs/qa/seguridad-E3.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
 - **Contexto:** E3 R6 solo prohíbe que `desde` sea anterior a hoy. Sin límite superior, un `desde` como `9999-12-31` pasaba la validación y `hasta = desde + 29 días` caía en el año 10000, que `toISOString()` escribe con formato ampliado (`+010000-01-29`). Esa cadena rompe la comparación de días como texto en `bonoVigente` y en el solapamiento.
@@ -214,7 +230,7 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 
 ---
 
-## ADR-014 · La cola de tareas solo la consulta el OPERARIO
+## ADR-015 · La cola de tareas solo la consulta el OPERARIO
 
 - **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E4, hallazgo 1, `docs/qa/seguridad-E4.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
 - **Contexto:** CR2 no define quién puede consultar la cola de tareas ni con qué error (nota final de `docs/historias/CR2.md`). La primera versión de US-26 comprobaba usuario y rol, pero el revisor la rechazó porque CR2 no lo pedía y en la 2.ª vuelta se quitó la guarda (`docs/qa/us-26.md`). La auditoría de E4 señaló el efecto: con cualquier `usuarioId` bien formado, aunque no exista, cualquiera obtenía la cola completa, con estaciones, vehículos y los ids de los operarios (`asignadaA`). Es lo contrario de lo que se hace en la cola de incidencias (E4 R8). Tras la auditoría, el equipo decide volver a ponerla.
@@ -227,7 +243,7 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 
 ---
 
-## ADR-015 · `/rebalanceo` y `/mantenimiento/ejecutar` son procesos del sistema sin control de rol
+## ADR-016 · `/rebalanceo` y `/mantenimiento/ejecutar` son procesos del sistema sin control de rol
 
 - **Estado:** Propuesta (decisión del equipo tras la auditoría de seguridad de E4, hallazgos 2 y 3, `docs/qa/seguridad-E4.md`); la valida la puerta 2 de la PR de `fix-auditorias`.
 - **Contexto:** `POST /api/rebalanceo` (CR2 W1) y `POST /api/mantenimiento/ejecutar` (E2 R6 y R12) no piden ninguna identificación: cualquier cliente que llegue a la API puede lanzarlos. La auditoría propone exigir un `usuarioId` con rol o documentar la decisión.

@@ -5,7 +5,7 @@ import { createApp } from '../app.js';
 import { abrirBaseDeDatos, sembrarE1, sembrarE2 } from '../infra/db.js';
 
 // Auditoría de seguridad E3 #1, #4 y #6: ramas de validación de POST /usuarios/:id/bonos y GET /usuarios/:id/cuenta
-// (ADR-009: zod o usuario inexistente → 422 PETICION_INVALIDA; :id imposible → 404 NO_ENCONTRADO) y horizonte (ADR-013).
+// (ADR-009: zod o usuario inexistente → 422 PETICION_INVALIDA; :id imposible → 404 NO_ENCONTRADO) y horizonte (ADR-014).
 // Reloj fijo: martes 1-dic-2026, 09:10 Madrid.
 
 let db: Database;
@@ -52,7 +52,7 @@ describe('[seguridad-E3] POST /api/usuarios/:id/bonos: validación de entrada', 
     }
   });
 
-  it('[ADR-013] desde a +61 días (31-ene-2027) → 422 FECHA_NO_PERMITIDA', async () => {
+  it('[ADR-014] desde a +61 días (31-ene-2027) → 422 FECHA_NO_PERMITIDA', async () => {
     const res = await contratar('u1', { ...VALIDO, desde: '2027-01-31' });
 
     expect(res.status).toBe(422);
@@ -60,7 +60,7 @@ describe('[seguridad-E3] POST /api/usuarios/:id/bonos: validación de entrada', 
     expect(numBonos('u1')).toBe(0);
   });
 
-  it('[ADR-013] desde 9999-12-31 → 422 FECHA_NO_PERMITIDA', async () => {
+  it('[ADR-014] desde 9999-12-31 → 422 FECHA_NO_PERMITIDA', async () => {
     const res = await contratar('u1', { ...VALIDO, desde: '9999-12-31' });
 
     expect(res.status).toBe(422);
@@ -68,7 +68,7 @@ describe('[seguridad-E3] POST /api/usuarios/:id/bonos: validación de entrada', 
     expect(numBonos('u1')).toBe(0);
   });
 
-  it('[ADR-013] desde a +60 días (30-ene-2027) se acepta (valor límite)', async () => {
+  it('[ADR-014] desde a +60 días (30-ene-2027) se acepta (valor límite)', async () => {
     const res = await contratar('u1', { ...VALIDO, desde: '2027-01-30' });
 
     expect(res.status).toBe(201);

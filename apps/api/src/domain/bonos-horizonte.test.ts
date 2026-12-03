@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { contratarBono, HORIZONTE_BONO_DIAS } from './bonos.js';
 
-// ADR-013 (auditoría de seguridad E3 #1): `desde` como máximo 60 días después de hoy en Europe/Madrid.
+// ADR-014 (auditoría de seguridad E3 #1): `desde` como máximo 60 días después de hoy en Europe/Madrid.
 // Reloj: martes 1-dic-2026 09:10 Madrid → hoy + 60 = 30-ene-2027.
 const AHORA = new Date('2026-12-01T08:10:00Z');
 
-describe('[ADR-013] horizonte de contratación de bonos', () => {
+describe('[ADR-014] horizonte de contratación de bonos', () => {
   it('el horizonte es de 60 días', () => {
     expect(HORIZONTE_BONO_DIAS).toBe(60);
   });

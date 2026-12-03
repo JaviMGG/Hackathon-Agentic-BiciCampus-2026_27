@@ -4,7 +4,7 @@ import type { Database } from 'better-sqlite3';
 import { createApp } from '../app.js';
 import { abrirBaseDeDatos, sembrarE1 } from '../infra/db.js';
 
-// Auditoría de seguridad de E4: #1 (GET /tareas solo para el OPERARIO, ADR-014) y #4 (tope de vehiculoIds).
+// Auditoría de seguridad de E4: #1 (GET /tareas solo para el OPERARIO, ADR-015) y #4 (tope de vehiculoIds).
 // Usuarios semilla de E0: u1 USUARIO · u4 OPERARIO · u5 GESTOR.
 
 let db: Database;
@@ -22,7 +22,7 @@ beforeEach(() => {
   ).run();
 });
 
-describe('[seguridad-E4 #1] GET /api/tareas (ADR-014)', () => {
+describe('[seguridad-E4 #1] GET /api/tareas (ADR-015)', () => {
   it('el OPERARIO consulta la cola: 200', async () => {
     const res = await cola('u4');
 
