@@ -6,14 +6,14 @@ Todas las cifras del pitch deben salir de este fichero.
 |---|---|
 | reglas en el índice | 39 |
 | CR absorbidos | 2 |
-| coste total ($) | 29.34 |
+| coste total ($) | 77.54 |
 | historias | 29 |
 | historias fusionadas | 29 |
 | tests con [US-n] | 283 |
 | agentes (.claude/agents) | 3 |
 | skills (.claude/skills) | 14 |
 | scripts (scripts/) | 11 |
-| coste por historia ($) | 1.01 |
+| coste por historia ($) | 2.67 |
 
 Estados de historia: fusionada 29
 
