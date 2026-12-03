@@ -36,7 +36,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-15 | #43 | E3 | revisada | us-15-consultar-mi-cuenta | puerta 3: fusionar PR #93 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-16 | #44 | E3 | revisada | us-16-bloquear-al-usuario-tras-dos | puerta 3: fusionar PR #94 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-17 | #66 | E4 | revisada | us-17-reportar-una-incidencia-sobre-un | puerta 3: fusionar PR #95 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-18 | #67 | E4 | spec | us-18-reportar-una-incidencia-grave-sobre | puerta 2: reaprobar spec (CA8 y CA9 tras el rechazo del revisor, PR #96) | — |
+| US-18 | #67 | E4 | spec-aprobada | us-18-reportar-una-incidencia-grave-sobre | /implementar US-18 | — |
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-20 | #69 | E4 | revisada | us-20-avanzar-el-estado-de-una | puerta 3: fusionar PR #98 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-21 | #70 | E4 | revisada | us-21-resolver-una-incidencia-y-devolver | puerta 3: fusionar PR #99 (otra persona, --merge, en orden del tren) | 2026-12-03 |
