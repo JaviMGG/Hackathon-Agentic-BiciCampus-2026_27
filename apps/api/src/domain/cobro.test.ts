@@ -91,3 +91,32 @@ describe('E3 R3 · tope diario de 6,00 €', () => {
     expect(pagadoEnDia(cobros, madrid('2026-12-01T09:00:00'))).toBe(500);
   });
 });
+
+describe('CR1 C5 · recargo de devolución libre', () => {
+  const bonosPlus = [{ tipo: 'PLUS' as const, desde: '2026-11-15', hasta: '2026-12-14' }];
+  const libre = (bonos: typeof bonosPlus, pagadoHoyCent: number) =>
+    cobrarPrestamo({
+      tipo: 'PATINETE',
+      inicio: INICIO,
+      fin: minutos(10),
+      bonos,
+      pagadoHoyCent,
+      devolucionLibre: true,
+    });
+
+  it('[US-12] CA14 Devolución libre sin bono añade 1,00 € de recargo (CR1 C5)', () => {
+    expect(libre([], 0)).toMatchObject({ importeCent: 200, recargoCent: 100, totalCent: 300 });
+  });
+
+  it('[US-12] CA15 El recargo de devolución libre no se descuenta con el bono (CR1 C5)', () => {
+    expect(libre(bonosPlus, 0)).toMatchObject({ importeCent: 100, recargoCent: 100, totalCent: 200 });
+  });
+
+  it('[US-12] CA16 El recargo se cobra aunque el tope diario esté alcanzado (CR1 C5, E3 R3)', () => {
+    expect(libre([], 600)).toMatchObject({ importeCent: 0, recargoCent: 100, totalCent: 100 });
+  });
+
+  it('[US-12] CA17 El recargo no cuenta para el tope diario (CR1 C5, E3 R3)', () => {
+    expect(libre([], 500)).toMatchObject({ importeCent: 100, recargoCent: 100, totalCent: 200 });
+  });
+});
