@@ -293,9 +293,6 @@ button:disabled {
   height: 1.2em;
   flex: none;
 }
-.flecha-desplegar {
-  transition: transform 0.22s var(--ease-salida);
-}
 [aria-expanded='true'] > .flecha-desplegar {
   transform: rotate(90deg);
 }
@@ -1328,6 +1325,16 @@ input[type='radio'] {
   .dorsal-grande {
     font-size: 2rem;
   }
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    padding: 14px;
+  }
+  .kpi dd {
+    font-size: 2.2rem;
+  }
   .kpi-disponibilidad dd {
     font-size: 2.8rem;
   }
@@ -1422,6 +1429,9 @@ input[type='radio'] {
 
   button:active {
     transform: scale(0.97);
+  }
+  .flecha-desplegar {
+    transition: transform 0.22s var(--ease-salida);
   }
   .proceso:hover .icono {
     transform: rotate(-12deg);
