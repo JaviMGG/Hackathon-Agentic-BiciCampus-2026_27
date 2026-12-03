@@ -2,12 +2,13 @@ import express, { type ErrorRequestHandler } from 'express';
 import { desbloqueoRouter } from './http/desbloqueo.js';
 import { estacionesRouter } from './http/estaciones.js';
 import { mantenimientoRouter } from './http/mantenimiento.js';
+import { rebalanceoRouter } from './http/rebalanceo.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import type { Db } from './infra/db.js';
 
 export interface AppDeps {
   db: Db;
-  /** Reloj inyectable (ADR-007). Los tests fijan la hora; por defecto, la hora real. */
+  /** Reloj inyectado (ADR-007). Sin él no se montan las rutas que dependen de la hora. */
   ahora?: () => Date;
 }
 
@@ -27,8 +28,12 @@ export function createApp(deps?: AppDeps) {
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
-    app.use('/api', mantenimientoRouter(deps.db, deps.ahora ?? (() => new Date())));
-    app.use('/api', desbloqueoRouter(deps.db, deps.ahora ?? (() => new Date())));
+    // Rutas que dependen de la hora: solo con reloj inyectado (ADR-007). server.ts pasa relojReal.
+    if (deps.ahora) {
+      app.use('/api', mantenimientoRouter(deps.db, deps.ahora));
+      app.use('/api', desbloqueoRouter(deps.db, deps.ahora));
+      app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
+    }
   }
 
   app.use(manejadorDeErrores);

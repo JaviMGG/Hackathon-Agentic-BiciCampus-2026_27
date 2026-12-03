@@ -30,8 +30,8 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
 | US-11 | #27 | CR1 | aprobada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11 | — |
-| US-12 | #40 | E3 | revisada | cr-1-cambio-requisitos | puerta 3: fusionar PR #65 | — |
-| US-13 | #41 | E3 | aprobada | us-13-cobrar-el-recargo-por-exceso | /spec US-13 | — |
+| US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
+| US-13 | #41 | E3 | revisada | us-13-cobrar-el-recargo-por-exceso | puerta 3: fusionar PR #91 | — |
 | US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
 | US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
@@ -41,7 +41,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-20 | #69 | E4 | aprobada | us-20-avanzar-el-estado-de-una | /spec US-20 | — |
 | US-21 | #70 | E4 | aprobada | us-21-resolver-una-incidencia-y-devolver | /spec US-21 | — |
 | US-22 | #71 | E4 | aprobada | us-22-consultar-el-panel-de-flota | /spec US-22 | — |
-| US-23 | #75 | CR2 | aprobada | us-23-ejecutar-el-proceso-de-rebalanceo | /spec US-23 | — |
+| US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |
 | US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
 | US-25 | #77 | CR2 | aprobada | us-25-generar-tareas-de-recogida-y | /spec US-25 | — |
 | US-26 | #78 | CR2 | aprobada | us-26-consultar-la-cola-de-tareas | /spec US-26 | — |

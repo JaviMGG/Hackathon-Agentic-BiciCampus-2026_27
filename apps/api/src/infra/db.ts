@@ -30,6 +30,18 @@ export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
       estado TEXT NOT NULL CHECK (estado IN ('DISPONIBLE', 'RESERVADO', 'EN_USO', 'AVERIADO', 'FUERA_DE_ESTACION')),
       bateria INTEGER CHECK (bateria BETWEEN 0 AND 100)
     );
+    CREATE TABLE IF NOT EXISTS tarea (
+      id TEXT PRIMARY KEY,
+      tipo TEXT NOT NULL CHECK (tipo IN ('REPONER', 'RETIRAR', 'RECOGER', 'RECARGAR')),
+      estacion_id TEXT,
+      vehiculo_id TEXT,
+      cantidad INTEGER,
+      prioridad TEXT NOT NULL CHECK (prioridad IN ('ALTA', 'MEDIA', 'BAJA')),
+      estado TEXT NOT NULL CHECK (estado IN ('PENDIENTE', 'ASIGNADA', 'HECHA', 'CANCELADA')),
+      asignada_a TEXT,
+      creada_en TEXT NOT NULL,
+      hecha_en TEXT
+    );
     -- E0 (usuarios semilla) y E2 (diccionario de datos). Fechas en ISO 8601 UTC.
     CREATE TABLE IF NOT EXISTS usuario (
       id TEXT PRIMARY KEY,
@@ -97,7 +109,7 @@ export function sembrarE1(db: Db): void {
   );
 
   db.transaction(() => {
-    db.exec('DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
+    db.exec('DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
 
     for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
       insertarEstacion.run(id, nombre, capacidad, activa ? 1 : 0);
