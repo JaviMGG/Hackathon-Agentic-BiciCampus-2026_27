@@ -1,0 +1,237 @@
+{
+  "historia": "US-23",
+  "generadoEn": "2026-12-03T09:15:36.855Z",
+  "fuenteCriterios": "docs\\historias\\CR2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA1 el proceso se ejecuta dentro de horario",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA2 a las 06:59 no se ejecuta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA3 a las 07:00 sí se ejecuta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA4 a las 22:01 no se ejecuta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA5 una estación inactiva no se evalúa",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA6 dos ejecuciones seguidas no duplican tareas",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA7 una tarea ASIGNADA también impide duplicar",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA8 con la anterior HECHA se puede crear una nueva",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA9 una tarea PENDIENTE sin condición pasa a CANCELADA",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA10 una tarea ASIGNADA no se toca",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-23] POST /api/rebalanceo [US-23] CA11 si la condición sigue, la tarea PENDIENTE se mantiene",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-23] POST /api/rebalanceo [US-23] CA12 a las 22:00 sí se ejecuta",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "8ec814431b97c15ae0a145591f1043b5778104f9",
+    "ok": true,
+    "modificados": []
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 74,
+      "pasados": 74,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
