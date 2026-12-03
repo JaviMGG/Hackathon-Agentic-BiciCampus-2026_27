@@ -24,6 +24,10 @@ const ESTADO_HTTP = {
   LIMITE_INCIDENCIAS: 409,
   TRANSICION_INVALIDA: 409,
   ROL_NO_AUTORIZADO: 409,
+  // CR1: HTTP propuesto en la spec de US-9 (pendiente de confirmar con un coach, ADR-004).
+  DEVOLUCION_LIBRE_NO_PERMITIDA: 422,
+  ZONA_PROHIBIDA: 409,
+  DEVOLUCION_LIBRE_BLOQUEADA: 409,
 } as const;
 
 export type CodigoError = keyof typeof ESTADO_HTTP;

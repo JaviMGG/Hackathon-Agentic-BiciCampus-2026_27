@@ -27,10 +27,10 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | revisada | us-7-devolver-un-vehiculo | puerta 3: fusionar PR #59 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
-| US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
+| US-9 | #25 | CR1 | revisada | us-9-devolver-un-patinete-en-zona | puerta 3: fusionar PR #64 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-10 | #26 | CR1 | revisada | us-10-crear-zonas-de-devolucion-libre | puerta 3: fusionar PR #62 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-11 | #27 | CR1 | revisada | us-11-recoger-un-vehiculo-fuera-de | puerta 3: fusionar PR #63 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
+| US-12 | #40 | E3 | revisada | cr-1-cambio-requisitos | puerta 3: fusionar PR #65 | — |
 | US-13 | #41 | E3 | revisada | us-13-cobrar-el-recargo-por-exceso | puerta 3: fusionar PR #91 | — |
 | US-14 | #42 | E3 | revisada | us-14-contratar-un-bono | puerta 3: fusionar PR #92 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-15 | #43 | E3 | revisada | us-15-consultar-mi-cuenta | puerta 3: fusionar PR #93 (otra persona, --merge, en orden del tren) | 2026-12-03 |
