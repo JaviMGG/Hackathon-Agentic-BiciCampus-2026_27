@@ -1,0 +1,250 @@
+{
+  "historia": "US-22",
+  "generadoEn": "2026-12-03T12:12:45.492Z",
+  "fuenteCriterios": "docs\\historias\\CR2.md, docs\\historias\\E4.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA9",
+    "CA10",
+    "CA11"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-22] GET /api/panel [US-22] CA1 un USUARIO no puede ver el panel",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-22] GET /api/panel [US-22] CA9 tareas abiertas cuenta PENDIENTE y ASIGNADA",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-22] GET /api/panel [US-22] CA10 tiempo medio de resolución en minutos de las HECHA de los últimos 7 días",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-22] GET /api/panel [US-22] CA11 una tarea HECHA hace más de 7 días no cuenta",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-22] GET /api/panel [US-22] CA2 el panel con los datos semilla",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-22] GET /api/panel [US-22] CA3 un viaje de hoy baja la disponibilidad y cuenta como viaje",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-22] GET /api/panel [US-22] CA4 las incidencias abiertas cuentan ABIERTA y EN_REPARACION",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-22] GET /api/panel [US-22] CA5 los ingresos de hoy suman importe y recargo de los préstamos finalizados hoy",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-22] GET /api/panel [US-22] CA6 el top 3 muestra las 3 estaciones con más salidas de los últimos 7 días",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "ca802dd644aef1b242cc6161bc8f7df9701cb65c",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/recargo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/bonos.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-cola.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-estado.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-reportar.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-resolver.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/mantenimiento.test.ts",
+        "de": "origin/us-14-contratar-un-bono"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ES_TITULAR",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    },
+    {
+      "codigo": "ROL_NO_AUTORIZADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 151,
+      "pasados": 151,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
