@@ -28,5 +28,5 @@ Usa la tabla `usuario` y `sembrarE2` de US-6, que deben sembrar los cinco usuari
 ## Preguntas abiertas
 
 - La épica no define el contrato HTTP más allá de `POST /vehiculos/:id/recoger` y `{ estacionId }`: se toma `usuarioId` del cuerpo, como en US-6 y US-7 (la autenticación real está fuera de alcance, E0).
-- La épica no dice qué pasa al recoger un vehículo que no está `FUERA_DE_ESTACION` (p. ej. uno `DISPONIBLE` o `EN_USO`). No hay código en CR1 para ese caso y ADR-009 no permite más códigos genéricos sin un ADR nuevo. Queda sin criterio hasta que se decida.
+- La épica no dice qué pasa al recoger un vehículo que no está `FUERA_DE_ESTACION` (p. ej. uno `DISPONIBLE` o `EN_USO`). Decisión del equipo: 409 `VEHICULO_NO_DISPONIBLE`, el código que E2 R2 ya usa para un vehículo no disponible (CA11), así que no hace falta un código genérico nuevo.
 - CA2 de la historia original («reservar P-017 devuelve BATERIA_INSUFICIENTE») depende de reservar, que es US-4: aquí solo se comprueba la batería.

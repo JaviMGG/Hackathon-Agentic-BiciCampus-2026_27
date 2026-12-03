@@ -245,6 +245,11 @@ Escenario: CA5 (CR1.C7, E2.R8) Recoger en una estación inactiva se rechaza
   Dado P-017 FUERA_DE_ESTACION en Z-01 y la estación ST-09 inactiva
   Cuando u4 recoge P-017 con { estacionId: "ST-09" }
   Entonces responde 409 con { code: "ESTACION_NO_OPERATIVA" } y P-017 sigue FUERA_DE_ESTACION
+
+Escenario: CA11 (CR1.C7, E2.R2) Solo se recoge un vehículo FUERA_DE_ESTACION
+  Dado B-001 DISPONIBLE en ST-01 y u4 con rol OPERARIO
+  Cuando u4 recoge B-001 con { estacionId: "ST-02" }
+  Entonces responde 409 con { code: "VEHICULO_NO_DISPONIBLE" } y B-001 sigue DISPONIBLE en ST-01
 ```
 
 **Reglas de la épica que cubre:** CR1 C7 (sobre E2 R8–R9)
@@ -263,7 +268,7 @@ Escenario: CA5 (CR1.C7, E2.R8) Recoger en una estación inactiva se rechaza
 | CR1 C4 | US-9, US-1, US-3, US-4, US-6 | US-9 CA1 · US-1 CA9 · US-3 CA11 · US-4 CA13 · US-6 CA11 |
 | CR1 C5 | US-9 | CA1, CA6, CA7 |
 | CR1 C6 | US-9 | CA8, CA9 |
-| CR1 C7 | US-11 | CA1, CA2, CA3, CA4, CA5 |
+| CR1 C7 | US-11 | CA1, CA2, CA3, CA4, CA5, CA11 |
 | CR1 C8 | US-3 | CA10, CA11 |
 | Orden de validación al devolver | US-9 | CA3, CA4, CA5, CA8 |
 
@@ -284,7 +289,7 @@ Escenario: CA5 (CR1.C7, E2.R8) Recoger en una estación inactiva se rechaza
 - C5 (tope diario): la épica remite a E3 R3–R4, que no se ha leído para este borrador; CA7 no fija el valor del tope.
 - Campos y validación de la creación de zona (nombre, tipo fuera de LIBRE/PROHIBIDA) y la ruta de su endpoint: no definidos en CR1.
 - Devolver con `estacionId` y `zonaId` a la vez, o con ninguno: la épica no lo define; no hay criterio.
-- Recoger un vehículo que no está FUERA_DE_ESTACION: la épica no lo define; no hay criterio.
+- Recoger un vehículo que no está FUERA_DE_ESTACION: la épica no lo define. Decidido por el equipo tras la revisión de US-11: 409 VEHICULO_NO_DISPONIBLE, el código de E2 R2 (US-11 CA11).
 - Rol de `u4` como OPERARIO: se deduce del ejemplo de C7 (la épica dice «u4 recoge»); confirmar en los datos semilla de E0.
 - US-5 (desbloquear una reserva propia) no se modifica: un vehículo FUERA_DE_ESTACION no puede reservarse (CA13 de US-4), así que la regla C4 ya se prueba en US-4 y US-6.
 - ADR-008: el cambio de E2 R8–R9 para recoger (US-11) aplica estación, no devolución; se mantiene como historia propia por ser una acción de OPERARIO.

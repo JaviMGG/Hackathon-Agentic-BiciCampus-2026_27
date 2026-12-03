@@ -7,7 +7,7 @@ Permite al OPERARIO recoger un vehículo que está fuera de estación y dejarlo 
 ## ADDED Requirements
 
 ### Requirement: CR1.C7 Recogida por el OPERARIO
-El sistema SHALL permitir al usuario con rol `OPERARIO` recoger un vehículo `FUERA_DE_ESTACION` con `POST /api/vehiculos/:id/recoger` y `{ estacionId }`: el vehículo pasa a `DISPONIBLE` en esa estación, sin zona y ocupando un dock, y su batería no cambia. SHALL rechazar con 409 `ROL_NO_AUTORIZADO` a cualquier otro rol, sin cambiar el vehículo.
+El sistema SHALL permitir al usuario con rol `OPERARIO` recoger un vehículo `FUERA_DE_ESTACION` con `POST /api/vehiculos/:id/recoger` y `{ estacionId }`: el vehículo pasa a `DISPONIBLE` en esa estación, sin zona y ocupando un dock, y su batería no cambia. SHALL rechazar con 409 `ROL_NO_AUTORIZADO` a cualquier otro rol, sin cambiar el vehículo. SHALL rechazar con 409 `VEHICULO_NO_DISPONIBLE` (el código de E2 R2) la recogida de un vehículo que no está `FUERA_DE_ESTACION`, sin cambiarlo.
 
 #### Scenario: CA1 El OPERARIO recoge P-017 hacia ST-02
 - **GIVEN** P-017 FUERA_DE_ESTACION en Z-01 con batería 17 %, la estación ST-02 con docks libres y u4 con rol OPERARIO
@@ -28,6 +28,11 @@ El sistema SHALL permitir al usuario con rol `OPERARIO` recoger un vehículo `FU
 - **GIVEN** P-017 FUERA_DE_ESTACION en Z-01 y u5 con rol GESTOR
 - **WHEN** u5 recoge P-017 con { estacionId: "ST-02" }
 - **THEN** responde 409 con { code: "ROL_NO_AUTORIZADO" } y P-017 sigue FUERA_DE_ESTACION
+
+#### Scenario: CA11 Solo se recoge un vehículo FUERA_DE_ESTACION
+- **GIVEN** B-001 DISPONIBLE en ST-01 y u4 con rol OPERARIO
+- **WHEN** u4 recoge B-001 con { estacionId: "ST-02" }
+- **THEN** responde 409 con { code: "VEHICULO_NO_DISPONIBLE" } y B-001 sigue DISPONIBLE en ST-01; lo mismo con un vehículo EN_USO, que conserva su préstamo
 
 ### Requirement: E2.R8 Estación operativa
 El sistema SHALL rechazar con 409 `ESTACION_NO_OPERATIVA` la recogida en una estación que no existe o no está activa, sin cambiar el vehículo.
@@ -51,7 +56,7 @@ El sistema SHALL rechazar con 409 `ESTACION_LLENA` la recogida en una estación 
 - **THEN** responde 409 con { code: "ESTACION_LLENA" } y P-017 sigue FUERA_DE_ESTACION
 
 ### Requirement: CR1 Orden de las reglas
-Si fallan varias reglas a la vez, el sistema SHALL devolver primero el rol, después E2 R8 y después E2 R9.
+Si fallan varias reglas a la vez, el sistema SHALL devolver primero el rol, después el estado del vehículo (CA11), después E2 R8 y después E2 R9.
 
 #### Scenario: CA8 Si fallan el rol y la estación se devuelve el rol
 - **GIVEN** P-017 FUERA_DE_ESTACION en Z-01 y la estación ST-09 inactiva

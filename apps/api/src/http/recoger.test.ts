@@ -129,4 +129,22 @@ describe('[US-11] POST /api/vehiculos/:id/recoger', () => {
     }
     sigueFuera();
   });
+  it('[US-11] CA11 solo se recoge un vehículo FUERA_DE_ESTACION (VEHICULO_NO_DISPONIBLE)', async () => {
+    const antes = vehiculo('B-001');
+    expect(antes).toMatchObject({ estado: 'DISPONIBLE', estacion: 'ST-01' });
+
+    const res = await recoger('B-001', { usuarioId: 'u4', estacionId: 'ST-02' });
+
+    expect(res.status).toBe(409);
+    expect(res.body.code).toBe('VEHICULO_NO_DISPONIBLE');
+    expect(vehiculo('B-001')).toEqual(antes);
+
+    // Un vehículo EN_USO (préstamo abierto) tampoco se recoge.
+    db.prepare("UPDATE vehiculo SET estado = 'EN_USO', estacion_id = NULL, zona_id = NULL WHERE id = 'P-017'").run();
+    const enUso = await recoger('P-017', { usuarioId: 'u4', estacionId: 'ST-02' });
+
+    expect(enUso.status).toBe(409);
+    expect(enUso.body.code).toBe('VEHICULO_NO_DISPONIBLE');
+    expect(vehiculo('P-017')).toMatchObject({ estado: 'EN_USO', estacion: null });
+  });
 });
