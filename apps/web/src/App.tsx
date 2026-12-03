@@ -82,7 +82,11 @@ export function App() {
         <div role="status" aria-live="polite">
           {aviso?.tipo === 'ok' && (
             <p key={aviso.n} className="aviso aviso-ok">
-              <Icono nombre="ok" />
+              {/* Línea de meta: cada acción que sale bien cruza la meta. */}
+              <span className="meta" aria-hidden="true">
+                <span className="meta-cuadros" />
+                <IconoBici />
+              </span>
               <span>{aviso.texto}</span>
               <button type="button" className="boton-cerrar" onClick={() => setAviso(null)} aria-label="Cerrar aviso">
                 <Icono nombre="cerrar" />
