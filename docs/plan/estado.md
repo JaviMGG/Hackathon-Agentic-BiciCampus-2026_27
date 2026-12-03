@@ -10,10 +10,10 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | Épica | Estado     | Historias         | Notas |
 |-------|------------|-------------------|-------|
 | E0    | descargada | —                 |       |
-| E1    | cerrada    | US-1–US-3         | Auditor de seguridad pendiente (JaviMGG) |
-| E2    | publicada  | US-4–US-8         |  |
-| E3    | publicada  | US-12–US-16       | Issues #40–#44 |
-| E4    | publicada  | US-17–US-22       | Issues #66–#71 (sin puerta 1, ADR-010) |
+| E1    | cerrada    | US-1–US-3         | Auditoría de seguridad hecha (docs/qa/seguridad-E1.md) |
+| E2    | cerrada    | US-4–US-8         | Auditoría de seguridad APROBADA, incluye CR1 (docs/qa/seguridad-E2.md) |
+| E3    | cerrada    | US-12–US-16       | Issues #40–#44 · auditoría de seguridad APROBADA (docs/qa/seguridad-E3.md) |
+| E4    | cerrada    | US-17–US-22       | Issues #66–#71 · auditoría de seguridad APROBADA, incluye CR2 (docs/qa/seguridad-E4.md) |
 
 ## Historias
 
