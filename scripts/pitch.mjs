@@ -235,8 +235,8 @@ const diapositivas = [
   ),
   diapoDiagrama(
     'v3',
-    'v3 · El flujo final: 11 pasos, 2 puertas, 3 subagentes',
-    'Nacho. Lo que se añadió al usarlo: archivar la spec antes del merge (ADR-013), índice de trazabilidad por script, auditor-seguridad en Opus al cerrar cada épica y evidencias generadas. Entre paréntesis, el modelo de cada pieza: Sonnet para requisitos, specs, código y revisión; Opus solo para la auditoría.',
+    'v3 · El flujo final: 2 puertas humanas, 3 subagentes',
+    'Nacho. Por historia: el analista escribe las historias, /spec deja la spec y los tests en rojo, otra persona la aprueba (puerta 1), /implementar las pone en verde, verificar.js comprueba que ningún test se tocó, el revisor da su veredicto sin poder editar y otra persona fusiona (puerta 2). Al cerrar la épica, el auditor de seguridad en Opus. Los pasos mecánicos (descargar la épica, publicar issues, archivar la spec, índice de trazabilidad) son scripts de 0 $ y no salen en el diagrama.',
   ),
   {
     tag: 'F · Producto',
