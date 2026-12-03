@@ -11,7 +11,7 @@
 //   docs/evidencias/diagrama_agentes_final.drawio → diagrama v3, el flujo final (ADR-013)
 //   docs/pitch/video-demo.mp4                     → vídeo de la app (se incrusta en base64)
 //
-// Diapositivas: portada, contexto, diagramas v1, v2 y v3, vídeo, cifras y despedida.
+// Diapositivas: portada, contexto, arquitectura en números, diagramas v1, v2 y v3, vídeo, cifras y despedida.
 //
 // Navegación: ← → o espacio · F pantalla completa · N notas del orador · Inicio/Fin.
 
@@ -224,6 +224,18 @@ const diapoDiagrama = (v, titulo, notas) => ({
   notas,
 });
 
+// Inventario de la arquitectura, contado desde el repo: subagentes, skills propias (las openspec-* las instala OpenSpec) y scripts del flujo.
+const enOrden = (nombres, orden) => [...nombres].sort((a, b) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(b) + 1 || 99) || a.localeCompare(b));
+const subagentes = enOrden(readdirSync('.claude/agents').filter((n) => n.endsWith('.md') && n !== 'README.md').map((n) => n.replace(/\.md$/, '')), ['analista', 'revisor', 'auditor-seguridad']);
+const todasSkills = readdirSync('.claude/skills', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`.claude/skills/${d.name}/SKILL.md`)).map((d) => d.name);
+const skills = enOrden(todasSkills.filter((n) => !n.startsWith('openspec')), ['spec', 'implementar', 'aprobar', 'cambio', 'gherkin', 'reglas-dominio', 'memoria']);
+const skillsOpenspec = todasSkills.filter((n) => n.startsWith('openspec')).length;
+const scripts = enOrden(
+  [...readdirSync('scripts').filter((n) => /\.m?js$/.test(n) && !n.includes('.test.') && n !== 'pitch.mjs'), ...(existsSync('verificar.js') ? ['verificar.js'] : [])].map((n) => n.replace(/\.m?js$/, '')),
+  ['epica', 'publicar', 'impacto', 'aprobar', 'verificar', 'indices', 'evidencias'],
+);
+const fichas = (nombres) => nombres.map((n) => `<code>${esc(n)}</code>`).join('');
+
 const diapositivas = [
   {
     tag: '',
@@ -251,6 +263,18 @@ const diapositivas = [
         <span class="cr">CR1 · Zonas y devolución libre</span><span class="cr">CR2 · Rebalanceo y tareas del operario</span>
       </div>`,
     notas: 'Nacho · 20 s. Qué es BiciCampus: tres roles (usuario, operario y gestor) y el alcance: cuatro épicas y dos cambios de requisitos que llegaron a mitad del hackathon. Reglas de negocio muy precisas (batería mínima, importes en céntimos, orden de los errores). La app no lleva IA.',
+  },
+  {
+    tag: 'A · Diseño del sistema',
+    html: `
+      <h2>La arquitectura en números</h2>
+      <p class="sub">Todo lo orquesta un único comando, <code>/ciclo</code>, que se para en 2 puertas humanas</p>
+      <div class="piezas">
+        <div class="pieza subagente"><div class="big">${subagentes.length}</div><b>subagentes</b><p>Contexto aislado. Solo donde hace falta independencia</p><div class="fichas">${fichas(subagentes)}</div></div>
+        <div class="pieza skill"><div class="big">${skills.length}</div><b>skills</b><p>En la propia sesión${skillsOpenspec ? `, más ${skillsOpenspec} de OpenSpec` : ''}</p><div class="fichas">${fichas(skills)}</div></div>
+        <div class="pieza script"><div class="big">${scripts.length}</div><b>scripts</b><p>Lo mecánico, sin IA: 0 $</p><div class="fichas">${fichas(scripts)}</div></div>
+      </div>`,
+    notas: `Nacho · 20 s. Regla de diseño: script > skill > subagente. ${scripts.length} scripts hacen lo mecánico gratis; ${skills.length} skills trabajan en la sesión; solo ${subagentes.length} subagentes, donde hace falta aislar contexto o independencia (el revisor y el auditor no pueden editar). /ciclo es un comando porque un subagente no lanza subagentes.`,
   },
   diapoDiagrama(
     'v1',
@@ -350,6 +374,7 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:900px;width:100%;margin:0 auto}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rol-c{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--azul);border-radius:12px;padding:24px 24px 20px}.rol-c b{font-size:28px}.rol-c p{margin:10px 0 0;color:var(--suave);font-size:18px;line-height:1.45}.rol-c.operario{border-top-color:var(--ocre)}.rol-c.gestor{border-top-color:var(--verde)}
+.piezas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pieza{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--c);border-radius:12px;padding:24px 24px 22px}.pieza .big{font-size:76px;color:var(--c)}.pieza b{display:block;font-size:26px;margin-top:2px}.pieza p{margin:6px 0 16px;color:var(--suave);font-size:17px;line-height:1.4}.pieza.subagente{--c:#bb96f2}.pieza.skill{--c:#6ea6f0}.pieza.script{--c:#5cc27a}.fichas{display:flex;flex-wrap:wrap;gap:7px}.fichas code{font-size:14px;padding:4px 9px;border-radius:6px;background:#ffffff0d;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:#dbe4ec}
 .epicas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.epicas span{background:#ffffff0d;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;font-size:16px}.epicas span.cr{border-color:var(--ocre);color:var(--ocre)}
 .despedida{justify-content:center;align-items:center;background:radial-gradient(circle at 50% 35%,#24425e 0,var(--bg) 62%)}.cita-final{margin:0;max-width:1020px;font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--txt)}.cita-final cite{display:block;margin-top:34px;font-size:19px;font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--ocre)}
 .kpi{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:28px 24px}.kpi p{margin:6px 0 0;color:var(--suave);font-size:19px}.kpi .big{font-size:64px}
