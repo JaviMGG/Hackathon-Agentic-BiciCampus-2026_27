@@ -10,7 +10,7 @@ Historia **[US-7] Devolver un vehículo** (issue #21, épica E2, modificada por 
 - R11: un patinete pierde `⌊minutos / 3⌋` puntos de batería, con mínimo 0; la bici no cambia.
 - R12: un préstamo de más de 4 h se marca `excedido = true`.
 - CR1 C2 (CA15): devolver con `estacionId` sigue funcionando. El cuerpo admite `{ zonaId }` en lugar de `{ estacionId }`, pero esa devolución libre es de US-9: aquí solo se rechaza con 422 un cuerpo que no trae ni estación ni zona.
-- Códigos genéricos de ADR-009: préstamo inexistente → 404 `NO_ENCONTRADO`; petición sin usuario válido, o sin estación ni zona → 422 `PETICION_INVALIDA`.
+- Códigos genéricos de ADR-009: préstamo inexistente → 404 `NO_ENCONTRADO` (y, por ADR-011, el titular que devuelve un préstamo que ya no está `EN_CURSO`, CA20); petición sin usuario válido, o sin estación ni zona → 422 `PETICION_INVALIDA`.
 
 ## Capabilities
 
@@ -31,6 +31,6 @@ Usa el esquema y la forma de US-6: tablas `usuario`, `prestamo` y `reserva`, `se
 ## Preguntas abiertas
 
 - Se toma `usuarioId` del cuerpo, como en US-6 (la autenticación real está fuera de alcance, E0).
-- La épica no define qué pasa al devolver un préstamo ya `FINALIZADO`. Ningún criterio lo ejercita; queda fuera hasta que una épica le dé código.
+- La épica no define qué pasa al devolver un préstamo ya `FINALIZADO`. Decisión del equipo tras la revisión de US-7 (ADR-011): para su titular no hay préstamo en curso con ese id → 404 `NO_ENCONTRADO`, sin tocar el préstamo ni el vehículo (CA20). A otro usuario se le sigue respondiendo R7 (`NO_ES_TITULAR`), la primera regla de la tabla.
 - R11 dice `⌊minutos / 3⌋` y `minutos` ya está redondeado hacia arriba (R10): se usa el valor redondeado (CA17).
 - `excedido` compara la duración real con 4 h (más de 4 h exactas es exceso; 4 h justas no).

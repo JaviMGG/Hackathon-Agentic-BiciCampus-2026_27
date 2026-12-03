@@ -242,4 +242,21 @@ describe('[US-7] POST /api/prestamos/:id/devolver', () => {
     expect(prestamo().estado).toBe('EN_CURSO');
     expect(vehiculo('B-001').estado).toBe('EN_USO');
   });
+
+  it('[US-7] CA20 devolver un préstamo ya FINALIZADO devuelve 404 NO_ENCONTRADO y no lo vuelve a cerrar', async () => {
+    iniciarPrestamo('u1', 'B-001');
+    const primera = await devolver(dia('09:50:00'), PRESTAMO, { usuarioId: 'u1', estacionId: 'ST-05' });
+    expect(primera.status).toBe(200);
+    // Otra persona ya se ha llevado B-001 de ST-05.
+    db.prepare("UPDATE vehiculo SET estado = 'EN_USO', estacion_id = NULL WHERE id = 'B-001'").run();
+    const antes = prestamo();
+    expect(antes).toEqual({ estado: 'FINALIZADO', destino: 'ST-05', minutos: 40, excedido: 0 });
+
+    const res = await devolver(dia('10:30:00'), PRESTAMO, { usuarioId: 'u1', estacionId: 'ST-02' });
+
+    expect(res.status).toBe(404);
+    expect(res.body.code).toBe('NO_ENCONTRADO');
+    expect(prestamo()).toEqual(antes);
+    expect(vehiculo('B-001')).toMatchObject({ estado: 'EN_USO', estacion: null });
+  });
 });
