@@ -237,6 +237,23 @@ const diapositivas = [
       <div class="pie-portada">La app no contiene IA. La IA está en cómo la construimos.</div>`,
     notas: 'Tramo 1 · 30 s · Nacho. Problema: BiciCampus tiene reservas, desbloqueos, tarifas, incidencias y rebalanceo; las reglas de negocio son lo que se evalúa. Idea: cada regla tiene criterio, spec y test antes de tocar código.',
   },
+  {
+    tag: 'Contexto',
+    html: `
+      <h2>Contexto: la aplicación</h2>
+      <p class="sub">BiciCampus · bicis y patinetes compartidos del campus de Vera (UPV)</p>
+      <div class="roles">
+        <div class="rol-c"><b>Usuario</b><p>Busca, reserva y desbloquea un vehículo, lo devuelve en una estación o en una zona libre, paga y reporta incidencias.</p></div>
+        <div class="rol-c operario"><b>Operario</b><p>Repara incidencias, ejecuta el rebalanceo, toma tareas y recoge los vehículos que quedan fuera de estación.</p></div>
+        <div class="rol-c gestor"><b>Gestor</b><p>Ve el panel de flota: disponibilidad, viajes, ingresos, incidencias y tareas abiertas.</p></div>
+      </div>
+      <div class="epicas">
+        <span>E1 · Estaciones y flota</span><span>E2 · Préstamo y devolución</span><span>E3 · Tarifas, bonos y penalizaciones</span><span>E4 · Incidencias, mantenimiento y panel</span>
+        <span class="cr">CR1 · Zonas y devolución libre</span><span class="cr">CR2 · Rebalanceo y tareas del operario</span>
+      </div>
+      <p class="fuente">Local y sin servicios externos · React + Express + SQLite · la app no lleva IA: la IA está en cómo la construimos</p>`,
+    notas: 'Nacho · 20 s. Qué es BiciCampus: tres roles (usuario, operario y gestor) y el alcance: cuatro épicas y dos cambios de requisitos que llegaron a mitad del hackathon. Reglas de negocio muy precisas (batería mínima, importes en céntimos, orden de los errores). La app no lleva IA.',
+  },
   diapoDiagrama(
     'v1',
     'v1 · El primer diseño: tres puertas humanas',
@@ -338,6 +355,8 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria figure{min-height:0;margin:0;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rol-c{background:var(--panel);border:1px solid #ffffff14;border-top:4px solid var(--azul);border-radius:12px;padding:24px 24px 20px}.rol-c b{font-size:28px}.rol-c p{margin:10px 0 0;color:var(--suave);font-size:18px;line-height:1.45}.rol-c.operario{border-top-color:var(--ocre)}.rol-c.gestor{border-top-color:var(--verde)}
+.epicas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.epicas span{background:#ffffff0d;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;font-size:16px}.epicas span.cr{border-color:var(--ocre);color:var(--ocre)}
 .despedida{justify-content:center;align-items:center;background:radial-gradient(circle at 50% 35%,#24425e 0,var(--bg) 62%)}.cita-final{margin:0;max-width:1020px;font-size:42px;line-height:1.32;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--txt)}.cita-final cite{display:block;margin-top:34px;font-size:19px;font-weight:400;font-style:normal;letter-spacing:.06em;color:var(--ocre)}
 .kpi{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:28px 24px}.kpi p{margin:6px 0 0;color:var(--suave);font-size:19px}.kpi .big{font-size:64px}
 .parcial{display:block;margin-top:6px;color:var(--rojo);font-size:13px;font-weight:600}
