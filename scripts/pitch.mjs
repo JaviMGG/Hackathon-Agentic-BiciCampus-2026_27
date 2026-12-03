@@ -220,8 +220,7 @@ const diapoDiagrama = (v, titulo, notas) => ({
   clase: 'diagrama',
   html: `
       <h2>${titulo}</h2>
-      <div class="dio-marco">${diagramas[v]}</div>
-      <p class="fuente">Fuente: <code>${DIAGRAMAS[v]}</code> (renderizado desde el fichero del repo)</p>`,
+      <div class="dio-marco">${diagramas[v]}</div>`,
   notas,
 });
 
@@ -250,8 +249,7 @@ const diapositivas = [
       <div class="epicas">
         <span>E1 · Estaciones y flota</span><span>E2 · Préstamo y devolución</span><span>E3 · Tarifas, bonos y penalizaciones</span><span>E4 · Incidencias, mantenimiento y panel</span>
         <span class="cr">CR1 · Zonas y devolución libre</span><span class="cr">CR2 · Rebalanceo y tareas del operario</span>
-      </div>
-      <p class="fuente">Local y sin servicios externos · React + Express + SQLite · la app no lleva IA: la IA está en cómo la construimos</p>`,
+      </div>`,
     notas: 'Nacho · 20 s. Qué es BiciCampus: tres roles (usuario, operario y gestor) y el alcance: cuatro épicas y dos cambios de requisitos que llegaron a mitad del hackathon. Reglas de negocio muy precisas (batería mínima, importes en céntimos, orden de los errores). La app no lleva IA.',
   },
   {
@@ -259,8 +257,7 @@ const diapositivas = [
     clase: 'video',
     html: `
       <h2>La app funcionando: usuario, operario y gestor</h2>
-      <div class="video-marco">${video ? `<video src="${video}" muted playsinline controls preload="auto"></video>` : '<p>Sin vídeo</p>'}</div>
-      <p class="fuente">Grabado sobre <code>main</code> con la base recién sembrada · <code>${VIDEO}</code></p>`,
+      <div class="video-marco">${video ? `<video src="${video}" muted playsinline controls preload="auto"></video>` : '<p>Sin vídeo</p>'}</div>`,
     notas: 'Nacho. Usuario: reserva y desbloquea P-001, lo devuelve en una zona libre (0,65 € + 1,00 € de recargo), busca, reporta una incidencia y contrata un bono. Operario: pasa la incidencia a reparación, ejecuta el rebalanceo, toma una tarea y recoge el patinete. Gestor: el panel de flota con el viaje y los ingresos.',
   },
   diapoDiagrama(
@@ -289,8 +286,7 @@ const diapositivas = [
         <div class="kpi"><div class="big">${esc(cifra('CR absorbidos'))}</div><p>CR absorbidos</p></div>
         <div class="kpi"><div class="big">${esc(costeTotal)} $</div><p>coste total ${etiquetaCoste}</p></div>
         <div class="kpi"><div class="big">${esc(costeHist)} $</div><p>por historia ${etiquetaCoste}</p></div>
-      </div>
-      <p class="fuente">Presupuesto: 50 $ por persona. Si una cifra no está en <code>cifras.md</code>, no se dice.</p>`,
+      </div>`,
     notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar.',
   },
   {
@@ -388,7 +384,7 @@ addEventListener('click',e=>{if(e.target.closest('a,video'))return;ir(e.clientX>
 addEventListener('resize',escala);escala();ir(i);
 `;
 
-// Lo que va entre el título y la fuente se centra en vertical (portada, diagrama y vídeo tienen su propia maqueta).
+// Lo que va bajo el título se centra en vertical (portada, diagrama y vídeo tienen su propia maqueta).
 function cuerpo(d) {
   if (['portada', 'diagrama', 'video'].includes(d.clase)) return d.html;
   const m = d.html.match(/^([\s\S]*?<\/h2>\s*(?:<p class="sub">[\s\S]*?<\/p>)?)([\s\S]*?)(<p class="fuente">[\s\S]*)?$/);
