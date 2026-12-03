@@ -30,6 +30,7 @@ const ESTADO_HTTP = {
   DEVOLUCION_LIBRE_BLOQUEADA: 409,
   // CR2: HTTP propuesto en la spec de cada historia (pendiente de confirmar con un coach, ADR-004).
   CUPO_OPERARIO: 409,
+  VEHICULOS_INSUFICIENTES: 422,
 } as const;
 
 export type CodigoError = keyof typeof ESTADO_HTTP;

@@ -46,8 +46,8 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-25 | #77 | CR2 | fusionada | us-25-generar-tareas-de-recogida-y | — | 2026-12-03 |
 | US-26 | #78 | CR2 | fusionada | us-26-consultar-la-cola-de-tareas | — | — |
 | US-27 | #79 | CR2 | fusionada | us-27-tomar-una-tarea | — | — |
-| US-28 | #80 | CR2 | aprobada | us-28-completar-una-tarea-de-reposicion | /spec US-28 | — |
-| US-29 | #81 | CR2 | aprobada | us-29-completar-una-tarea-de-recogida | /spec US-29 | — |
+| US-28 | #80 | CR2 | fusionada | us-28-completar-una-tarea-de-reposicion | — | — |
+| US-29 | #81 | CR2 | fusionada | us-29-completar-una-tarea-de-recogida | — | — |
 
 ## Bloqueos
 

@@ -80,6 +80,7 @@ Estados: **Aceptada** (vigente), **Propuesta** (pendiente de aprobación del equ
 | `ZONA_PROHIBIDA` | CR1 C3 | Estado de la zona. Propuesto en la spec de US-9, pendiente | 409 |
 | `DEVOLUCION_LIBRE_BLOQUEADA` | CR1 C6 | Límite de devoluciones libres: estado del usuario. Propuesto en la spec de US-9, pendiente | 409 |
 | `CUPO_OPERARIO` | CR2 W7 | Cupo de tareas asignadas: estado del usuario (como `LIMITE_INCIDENCIAS`). Propuesto en la spec de US-27, pendiente | 409 |
+| `VEHICULOS_INSUFICIENTES` | CR2 W8–W9 | Lista de vehículos vacía: la petición es inválida en sí misma. Propuesto en la spec de US-28, pendiente | 422 |
 
 Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (p. ej. `GET /estaciones/ST-09`, E1) y `500 INTERNAL_ERROR`. Sus `code` genéricos (`NO_ENCONTRADO`, `PETICION_INVALIDA`) los fija ADR-009.
 

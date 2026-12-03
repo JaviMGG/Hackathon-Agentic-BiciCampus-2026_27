@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { asignarTarea, consultarColaTareas } from '../application/tareas.js';
+import { asignarTarea, completarTareaOperario, consultarColaTareas } from '../application/tareas.js';
 import type { Db } from '../infra/db.js';
 import { enviarError } from './errores.js';
 
@@ -17,6 +17,30 @@ const MENSAJES_TOMAR = {
   CUPO_OPERARIO: 'Ya tienes 3 tareas asignadas',
   NO_ENCONTRADO: 'No hay ninguna tarea pendiente con ese id',
   PETICION_INVALIDA: 'Falta un usuario válido',
+} as const;
+
+// POST /tareas/:id/completar (CR2 W8): REPONER con { origenId, vehiculoIds }, RETIRAR con { destinoId, vehiculoIds },
+// RECOGER con { estacionId } y RECARGAR sin datos. Una lista vacía o ausente no es un cuerpo mal formado: es
+// VEHICULOS_INSUFICIENTES (W9), lo decide el dominio.
+const CuerpoCompletar = z.object({
+  usuarioId: Id,
+  origenId: Id.optional(),
+  destinoId: Id.optional(),
+  vehiculoIds: z
+    .array(Id)
+    .refine((ids) => new Set(ids).size === ids.length)
+    .optional(),
+  estacionId: Id.optional(),
+});
+
+const MENSAJES_COMPLETAR = {
+  VEHICULOS_INSUFICIENTES: 'Hace falta al menos un vehículo',
+  VEHICULO_NO_DISPONIBLE:
+    'Los vehículos deben estar DISPONIBLE en la estación de origen (o FUERA_DE_ESTACION, si la tarea es recogerlo)',
+  ESTACION_NO_OPERATIVA: 'La estación de destino no existe o no está activa',
+  ESTACION_LLENA: 'La estación de destino no tiene docks libres para todos los vehículos',
+  NO_ENCONTRADO: 'No tienes ninguna tarea asignada con ese id, o su vehículo no existe',
+  PETICION_INVALIDA: 'Faltan un usuario válido, la estación que pide el tipo de tarea o una lista de vehículos sin repetir',
 } as const;
 
 export function tareasRouter(db: Db): Router {
@@ -47,6 +71,34 @@ export function tareasRouter(db: Db): Router {
     const resultado = asignarTarea(db, id.data, cuerpo.data.usuarioId);
     if (!resultado.ok) {
       enviarError(res, resultado.code, MENSAJES_TOMAR[resultado.code]);
+      return;
+    }
+    res.status(200).json({ tarea: resultado.tarea });
+  });
+
+  return router;
+}
+
+/** Rutas de tareas que usan la hora (hechaEn): solo con reloj inyectado (ADR-007). */
+export function completarTareasRouter(db: Db, ahora: () => Date): Router {
+  const router = Router();
+
+  // US-28 y US-29: POST /api/tareas/:id/completar { usuarioId, … } → 200 { tarea } HECHA (CR2 W8–W9).
+  router.post('/tareas/:id/completar', (req, res) => {
+    const cuerpo = CuerpoCompletar.safeParse(req.body);
+    if (!cuerpo.success) {
+      enviarError(res, 'PETICION_INVALIDA', MENSAJES_COMPLETAR.PETICION_INVALIDA);
+      return;
+    }
+    const id = IdTarea.safeParse(req.params.id);
+    if (!id.success) {
+      enviarError(res, 'NO_ENCONTRADO', MENSAJES_COMPLETAR.NO_ENCONTRADO);
+      return;
+    }
+    const { usuarioId, ...datos } = cuerpo.data;
+    const resultado = completarTareaOperario(db, id.data, usuarioId, datos, ahora());
+    if (!resultado.ok) {
+      enviarError(res, resultado.code, MENSAJES_COMPLETAR[resultado.code]);
       return;
     }
     res.status(200).json({ tarea: resultado.tarea });
