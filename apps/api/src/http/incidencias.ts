@@ -1,0 +1,52 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { reportarIncidencia } from '../application/incidencias.js';
+import { TIPOS_INCIDENCIA } from '../domain/incidencias.js';
+import type { Db } from '../infra/db.js';
+import { enviarError } from './errores.js';
+
+// Sin autenticación real (E0): quien reporta llega en el cuerpo como usuarioId.
+const Id = z.string().regex(/^[A-Za-z0-9-]{1,20}$/);
+// La descripción puede faltar: entonces es DESCRIPCION_INVALIDA (E4 R1, obligatoria), no un cuerpo mal formado.
+const CuerpoReporte = z.object({
+  usuarioId: Id,
+  tipo: z.enum(TIPOS_INCIDENCIA),
+  descripcion: z.string().optional(),
+});
+
+const MENSAJES = {
+  DESCRIPCION_INVALIDA: 'La descripción debe tener entre 5 y 200 caracteres',
+  TIPO_NO_APLICABLE: 'BATERIA solo se puede reportar sobre un patinete',
+  INCIDENCIA_DUPLICADA: 'Ya tienes una incidencia de ese tipo sin resolver sobre este vehículo',
+  LIMITE_INCIDENCIAS: 'Has alcanzado el máximo de 5 incidencias por día',
+  NO_ENCONTRADO: 'Vehículo no encontrado',
+  PETICION_INVALIDA: 'Faltan un usuario válido o un tipo de incidencia válido',
+} as const;
+
+export function incidenciasRouter(db: Db, ahora: () => Date): Router {
+  const router = Router();
+
+  // US-17: POST /api/vehiculos/:id/incidencias { usuarioId, tipo, descripcion } → 201 { incidencia }.
+  router.post('/vehiculos/:id/incidencias', (req, res) => {
+    const cuerpo = CuerpoReporte.safeParse(req.body);
+    if (!cuerpo.success) {
+      enviarError(res, 'PETICION_INVALIDA', MENSAJES.PETICION_INVALIDA);
+      return;
+    }
+    const id = Id.safeParse(req.params.id);
+    if (!id.success) {
+      // Un id con formato imposible no puede existir (mismo criterio que /vehiculos/:id/desbloquear).
+      enviarError(res, 'NO_ENCONTRADO', MENSAJES.NO_ENCONTRADO);
+      return;
+    }
+
+    const resultado = reportarIncidencia(db, id.data, cuerpo.data, ahora());
+    if (!resultado.ok) {
+      enviarError(res, resultado.code, MENSAJES[resultado.code]);
+      return;
+    }
+    res.status(201).json({ incidencia: resultado.incidencia });
+  });
+
+  return router;
+}
