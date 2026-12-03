@@ -4,6 +4,7 @@ import { desbloqueoRouter } from './http/desbloqueo.js';
 import { estacionesRouter } from './http/estaciones.js';
 import { incidenciasRouter } from './http/incidencias.js';
 import { mantenimientoRouter } from './http/mantenimiento.js';
+import { panelRouter } from './http/panel.js';
 import { rebalanceoRouter } from './http/rebalanceo.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import type { Db } from './infra/db.js';
@@ -36,6 +37,7 @@ export function createApp(deps?: AppDeps) {
       app.use('/api', bonosRouter(deps.db, deps.ahora));
       app.use('/api', incidenciasRouter(deps.db, deps.ahora));
       app.use('/api', mantenimientoRouter(deps.db, deps.ahora));
+      app.use('/api', panelRouter(deps.db, deps.ahora));
       app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
     }
   }
