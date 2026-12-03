@@ -32,7 +32,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-11 | #27 | CR1 | aprobada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11 | — |
 | US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
 | US-13 | #41 | E3 | revisada | us-13-cobrar-el-recargo-por-exceso | puerta 3: fusionar PR #91 | — |
-| US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
+| US-14 | #42 | E3 | revisada | us-14-contratar-un-bono | puerta 3: fusionar PR #92 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
 | US-16 | #44 | E3 | aprobada | us-16-bloquear-al-usuario-tras-dos | /spec US-16 | — |
 | US-17 | #66 | E4 | revisada | us-17-reportar-una-incidencia-sobre-un | puerta 3: fusionar PR #95 (otra persona, --merge, en orden del tren) | 2026-12-03 |

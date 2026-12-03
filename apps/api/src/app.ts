@@ -1,4 +1,5 @@
 import express, { type ErrorRequestHandler } from 'express';
+import { bonosRouter } from './http/bonos.js';
 import { desbloqueoRouter } from './http/desbloqueo.js';
 import { estacionesRouter } from './http/estaciones.js';
 import { incidenciasRouter } from './http/incidencias.js';
@@ -32,6 +33,7 @@ export function createApp(deps?: AppDeps) {
     // Rutas que dependen de la hora: solo con reloj inyectado (ADR-007). server.ts pasa relojReal.
     if (deps.ahora) {
       app.use('/api', desbloqueoRouter(deps.db, deps.ahora));
+      app.use('/api', bonosRouter(deps.db, deps.ahora));
       app.use('/api', incidenciasRouter(deps.db, deps.ahora));
       app.use('/api', mantenimientoRouter(deps.db, deps.ahora));
       app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
