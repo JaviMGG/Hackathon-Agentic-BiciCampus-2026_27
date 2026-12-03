@@ -4,6 +4,8 @@ import { listarVehiculos } from '../application/vehiculos.js';
 import type { Db } from '../infra/db.js';
 
 // Query de GET /vehiculos. Todo opcional; los filtros se combinan con Y (E1 R5).
+// Decisión (auditoría E1): los parámetros desconocidos se ignoran (z.object los descarta y no llegan
+// al dominio); no se rechazan con 422 para no endurecer el contrato de R5.
 const Consulta = z.object({
   tipo: z.enum(['BICI', 'PATINETE']).optional(),
   estacionId: z.string().regex(/^[A-Za-z0-9-]{1,20}$/).optional(),

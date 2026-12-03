@@ -41,6 +41,11 @@ description: Refina los criterios del issue y crea el change de OpenSpec y los t
 2. `git commit -m "spec(US-n): <título del issue>"`
 3. En `estado.md`, en la fila de $ARGUMENTS: Estado `spec` · Siguiente paso `puerta 2: revisar spec`. Commit `estado(US-n): spec`.
 
+## 3b. Subir la rama y abrir la PR de la puerta 2
+1. `git push -u origin <rama>`
+2. Comprueba si ya hay una PR de esa rama: `gh pr list --head <rama> --state open --json number`. Si existe, NO crees otra: indica su número.
+3. Si no existe: `gh pr create --base main --title "[US-n] <título del issue> · PUERTA 2 (spec)" --body "Refs #<issue>. Approve, NO fusionar."`
+
 ## 4. Respuesta final (breve)
 - Ruta del change y resultado de `validate`.
 - Tabla CA → fichero:línea del test.
