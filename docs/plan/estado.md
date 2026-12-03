@@ -53,4 +53,3 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 
 
 <!-- - US-n: motivo · quién decide -->
-- US-11: el revisor rechaza (2 vueltas) porque recoger un vehículo que no está FUERA_DE_ESTACION no tiene criterio: el código ya responde 409 VEHICULO_NO_DISPONIBLE, falta añadir el escenario y su test a la spec y aprobarlo en la puerta 2 · equipo (coach para el código)
