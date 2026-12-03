@@ -1,6 +1,6 @@
 {
   "historia": "US-11",
-  "generadoEn": "2026-12-03T12:29:05.946Z",
+  "generadoEn": "2026-12-03T12:32:40.928Z",
   "fuenteCriterios": "docs\\historias\\CR1.md",
   "veredicto": "PASA",
   "puertas": {
@@ -109,8 +109,20 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/http/bloqueo.test.ts",
+        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
+      },
+      {
         "fichero": "apps/api/src/http/bonos.test.ts",
         "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/cuenta.test.ts",
+        "de": "origin/us-15-consultar-mi-cuenta"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion.test.ts",
+        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
       },
       {
         "fichero": "apps/api/src/http/incidencias-cola.test.ts",
@@ -139,6 +151,10 @@
       {
         "fichero": "apps/api/src/http/rebalanceo.test.ts",
         "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/zonas.test.ts",
+        "de": "origin/us-10-crear-zonas-de-devolucion-libre"
       }
     ]
   },
@@ -169,7 +185,9 @@
       "codigo": "NO_ENCONTRADO",
       "ficheros": [
         "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
         "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\recogida.ts",
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
@@ -179,7 +197,8 @@
     {
       "codigo": "NO_ES_TITULAR",
       "ficheros": [
-        "apps\\api\\src\\application\\bonos.ts"
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts"
       ]
     },
     {
@@ -187,10 +206,13 @@
       "ficheros": [
         "apps\\api\\src\\app.ts",
         "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
         "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\zonas.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
       ]
     },
@@ -199,7 +221,8 @@
       "ficheros": [
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
-        "apps\\api\\src\\application\\recogida.ts"
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\zonas.ts"
       ]
     },
     {
@@ -248,8 +271,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 162,
-      "pasados": 162,
+      "total": 200,
+      "pasados": 200,
       "fallidos": 0
     },
     {
