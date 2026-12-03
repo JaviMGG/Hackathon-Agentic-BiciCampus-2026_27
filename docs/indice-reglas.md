@@ -26,7 +26,7 @@
 | E3 | R1 | — | US-12 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
 | E3 | R2 | — | US-12 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
 | E3 | R3 | — | US-12, US-9 | — | apps/api/src/domain/cobro.test.ts, apps/api/src/domain/tarifas.test.ts | 7b3aaaa |
-| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/tarifas.test.ts | — |
+| E3 | R4 | — | US-13, US-9 | — | apps/api/src/domain/recargo.test.ts, apps/api/src/domain/tarifas.test.ts | 525536e |
 | E3 | R5 | — | US-16 | — | apps/api/src/domain/penalizacion.test.ts | — |
 | E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts | — |
 | E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts | — |

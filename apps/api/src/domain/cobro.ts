@@ -1,7 +1,7 @@
 // Cobro de un préstamo al devolverlo (US-12, E3 R1–R3). Funciones puras: el reloj no se lee aquí.
-// Compone la tarifa de tarifas.ts y el bono vigente de bonos.ts. El recargo por exceso es de US-13;
-// aquí solo el de devolución libre (CR1 C5).
-import { calcularImporte, minutosFacturables, type TipoVehiculo } from './tarifas.js';
+// Compone la tarifa de tarifas.ts, el bono vigente de bonos.ts y dos recargos: por exceso (US-13, E3 R4)
+// y por devolución libre (CR1 C5).
+import { calcularTotal, esExcedido, minutosFacturables, type TipoVehiculo } from './tarifas.js';
 import { bonoVigente, fechaMadrid, type Bono, type TipoBono } from './bonos.js';
 
 export interface CobroPrestamoEntrada {
@@ -25,20 +25,27 @@ export interface CobroPrestamo {
   recargoCent: number;
   totalCent: number;
   bonoAplicado: TipoBono | null;
+  /** E2 R12: el préstamo duró más de 4 h (exactamente 4 h 00 min no cuenta). */
+  excedido: boolean;
 }
 
-/** Importe del préstamo al devolverlo, más el recargo de devolución libre si aplica (CR1 C5). */
+/**
+ * Cobro del préstamo al devolverlo. Primero tarifa, bono y tope diario (US-12); después los recargos por exceso
+ * (E3 R4) y por devolución libre (CR1 C5). Ninguno cuenta para el tope, porque pagadoEnDia solo suma importeCent.
+ */
 export function cobrarPrestamo(e: CobroPrestamoEntrada): CobroPrestamo {
   const duracionMs = e.fin.getTime() - e.inicio.getTime();
   const bono = bonoVigente(e.bonos, e.inicio);
-  const { importeCent } = calcularImporte({
+  const excedido = esExcedido(duracionMs);
+  const { importeCent, recargoCent: recargoExcesoCent } = calcularTotal({
     tipo: e.tipo,
     minutos: minutosFacturables(duracionMs),
     bono,
     pagadoHoyCent: e.pagadoHoyCent,
+    excedido,
   });
-  const recargoCent = e.devolucionLibre ? RECARGO_DEVOLUCION_LIBRE_CENT : 0;
-  return { importeCent, recargoCent, totalCent: importeCent + recargoCent, bonoAplicado: bono };
+  const recargoCent = recargoExcesoCent + (e.devolucionLibre ? RECARGO_DEVOLUCION_LIBRE_CENT : 0);
+  return { importeCent, recargoCent, totalCent: importeCent + recargoCent, bonoAplicado: bono, excedido };
 }
 
 export interface CobroRegistrado {
