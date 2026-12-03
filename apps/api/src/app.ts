@@ -1,10 +1,13 @@
 import express, { type ErrorRequestHandler } from 'express';
 import { estacionesRouter } from './http/estaciones.js';
+import { rebalanceoRouter } from './http/rebalanceo.js';
 import { vehiculosRouter } from './http/vehiculos.js';
 import type { Db } from './infra/db.js';
 
 export interface AppDeps {
   db: Db;
+  /** Reloj inyectado (ADR-007). Sin él no se montan las rutas que dependen de la hora. */
+  ahora?: () => Date;
 }
 
 // Fábrica de la aplicación Express. Separada de server.ts para poder testearla
@@ -23,6 +26,7 @@ export function createApp(deps?: AppDeps) {
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
+    if (deps.ahora) app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
   }
 
   app.use(manejadorDeErrores);
