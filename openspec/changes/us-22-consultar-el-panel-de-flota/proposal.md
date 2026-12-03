@@ -7,7 +7,7 @@ Historia **[US-22] Consultar el panel de flota** (issue #71, épica E4, modifica
 - Nuevo endpoint `GET /api/panel?usuarioId=…`, solo para el GESTOR (`ROL_NO_AUTORIZADO`, 409).
 - KPI de E4: disponibilidad, viajes de hoy, ingresos de hoy (céntimos), incidencias abiertas con desglose y top 3 de estaciones.
 - KPI añadidos por CR2.W11: «Tareas abiertas» y «Tiempo medio de resolución» (minutos, últimos 7 días).
-- Reglas cubiertas: E4.Panel (sin número) y CR2.W11. Los criterios CA7–CA9 son los que añade CR2 (el comentario de la #71 los numeraba CA9–CA11).
+- Reglas cubiertas: E4.Panel (sin número) y CR2.W11. Los criterios CA9–CA11 son los que añade CR2, con la numeración de docs/historias/CR2.md, que es la que lee verificar (CA7 y CA8 no existen: CR2 numera a continuación de los CA1–CA8 que preveía E4).
 
 ## Capabilities
 

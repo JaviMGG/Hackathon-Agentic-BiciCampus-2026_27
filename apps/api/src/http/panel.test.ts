@@ -4,8 +4,8 @@ import type { Database } from 'better-sqlite3';
 import { createApp } from '../app.js';
 import { abrirBaseDeDatos, sembrarE1 } from '../infra/db.js';
 
-// [US-22] Consultar el panel de flota (E4.Panel + CR2 W11, que añade CA7–CA9).
-// Reloj fijo: martes 1-dic-2026, 09:10 Madrid (CET = UTC+1) = 08:10Z; en CA8 y CA9, 09:00 Madrid = 08:00Z.
+// [US-22] Consultar el panel de flota (E4.Panel + CR2 W11, que añade CA9–CA11).
+// Reloj fijo: martes 1-dic-2026, 09:10 Madrid (CET = UTC+1) = 08:10Z; en CA10 y CA11, 09:00 Madrid = 08:00Z.
 // El estado de otras historias (préstamos, incidencias, tareas) se prepara en el propio test.
 // Usuarios semilla de E0: u1 USUARIO · u4 OPERARIO · u5 GESTOR.
 

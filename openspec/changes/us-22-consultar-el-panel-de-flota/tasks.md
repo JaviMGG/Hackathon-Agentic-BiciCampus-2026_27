@@ -1,6 +1,6 @@
 ## 1. Tests en rojo
 
-- [ ] 1.1 [US-22] Un test por criterio CA1–CA9 en `apps/api/src/http/panel.test.ts`
+- [ ] 1.1 [US-22] Un test por criterio (CA1–CA6 de E4 y CA9–CA11 de CR2) en `apps/api/src/http/panel.test.ts`
 
 ## 2. Implementación
 
