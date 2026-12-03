@@ -19,7 +19,7 @@
 | E2 | R6 | `RESERVA_CADUCADA` | US-4, US-5, US-8 | — | apps/api/src/domain/reserva.test.ts, apps/api/src/http/mantenimiento.test.ts | aa89e4c |
 | E2 | R7 | `NO_ES_TITULAR` | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
 | E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, 637bed4 |
-| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/recoger.test.ts | 870e5f2, 637bed4 |
+| E2 | R9 | `ESTACION_LLENA` | US-11, US-28, US-7 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/recoger.test.ts, apps/api/src/http/tareas-completar-reponer.test.ts | 870e5f2, 637bed4 |
 | E2 | R10 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
 | E2 | R11 | — | US-7 | — | apps/api/src/http/devolucion.test.ts | 637bed4 |
 | E2 | R12 | — | US-7, US-8 | — | apps/api/src/http/devolucion.test.ts, apps/api/src/http/mantenimiento.test.ts | 637bed4, aa89e4c |
