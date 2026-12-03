@@ -11,7 +11,7 @@
 //   docs/evidencias/diagrama_agentes_final.drawio → diagrama v3, el flujo final (ADR-013)
 //   docs/pitch/video-demo.mp4                     → vídeo de la app (se incrusta en base64)
 //
-// Diapositivas: portada, contexto, vídeo, diagramas v1, v2 y v3, cifras y despedida.
+// Diapositivas: portada, contexto, diagramas v1, v2 y v3, vídeo, cifras y despedida.
 //
 // Navegación: ← → o espacio · F pantalla completa · N notas del orador · Inicio/Fin.
 
@@ -252,14 +252,6 @@ const diapositivas = [
       </div>`,
     notas: 'Nacho · 20 s. Qué es BiciCampus: tres roles (usuario, operario y gestor) y el alcance: cuatro épicas y dos cambios de requisitos que llegaron a mitad del hackathon. Reglas de negocio muy precisas (batería mínima, importes en céntimos, orden de los errores). La app no lleva IA.',
   },
-  {
-    tag: 'F · Producto',
-    clase: 'video',
-    html: `
-      <h2>La app funcionando: usuario, operario y gestor</h2>
-      <div class="video-marco">${video ? `<video src="${video}" muted playsinline controls preload="auto"></video>` : '<p>Sin vídeo</p>'}</div>`,
-    notas: 'Nacho. Usuario: reserva y desbloquea P-001, lo devuelve en una zona libre (0,65 € + 1,00 € de recargo), busca, reporta una incidencia y contrata un bono. Operario: pasa la incidencia a reparación, ejecuta el rebalanceo, toma una tarea y recoge el patinete. Gestor: el panel de flota con el viaje y los ingresos.',
-  },
   diapoDiagrama(
     'v1',
     'v1 · El primer diseño: tres puertas humanas',
@@ -275,6 +267,14 @@ const diapositivas = [
     'v3 · El flujo final: 2 puertas humanas, 3 subagentes',
     'Nacho. Por historia: el analista escribe las historias, /spec deja la spec y los tests en rojo, otra persona la aprueba (puerta 1), /implementar las pone en verde, verificar.js comprueba que ningún test se tocó, el revisor da su veredicto sin poder editar y otra persona fusiona (puerta 2). Al cerrar la épica, el auditor de seguridad en Opus. Los pasos mecánicos (descargar la épica, publicar issues, archivar la spec, índice de trazabilidad) son scripts de 0 $ y no salen en el diagrama.',
   ),
+  {
+    tag: 'F · Producto',
+    clase: 'video',
+    html: `
+      <h2>La app funcionando: usuario, operario y gestor</h2>
+      <div class="video-marco">${video ? `<video src="${video}" muted playsinline controls preload="auto"></video>` : '<p>Sin vídeo</p>'}</div>`,
+    notas: 'Nacho. Usuario: reserva y desbloquea P-001, lo devuelve en una zona libre (0,65 € + 1,00 € de recargo), busca, reporta una incidencia y contrata un bono. Operario: pasa la incidencia a reparación, ejecuta el rebalanceo, toma una tarea y recoge el patinete. Gestor: el panel de flota con el viaje y los ingresos.',
+  },
   {
     tag: 'E · Eficiencia · F · Producto',
     html: `
