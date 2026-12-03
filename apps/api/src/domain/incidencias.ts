@@ -1,6 +1,6 @@
 // Incidencias (E4). Funciones puras: el vehículo, las incidencias previas y la hora llegan como parámetros.
 import { fechaMadrid } from './bonos.js';
-import type { TipoVehiculo } from './estaciones.js';
+import type { EstadoVehiculo, TipoVehiculo } from './estaciones.js';
 
 export const TIPOS_INCIDENCIA = ['FRENOS', 'PINCHAZO', 'BATERIA', 'LUCES', 'CADENA', 'OTRO'] as const;
 export type TipoIncidencia = (typeof TIPOS_INCIDENCIA)[number];
@@ -103,3 +103,31 @@ const SIGUIENTE: Record<EstadoIncidencia, EstadoIncidencia | null> = {
 export function validarTransicion(actual: EstadoIncidencia, nueva: EstadoIncidencia): 'TRANSICION_INVALIDA' | null {
   return SIGUIENTE[actual] === nueva ? null : 'TRANSICION_INVALIDA';
 }
+
+// ---------- US-21: resolver una incidencia (E4 R11) ----------
+
+export interface EfectoResolver {
+  /** DISPONIBLE si el vehículo vuelve a servicio (en la estación que conserva); ausente si no cambia. */
+  vehiculoEstado?: 'DISPONIBLE';
+  /** 100 si se resuelve una BATERIA de un patinete; ausente si no cambia. */
+  bateria?: number;
+}
+
+/**
+ * E4 R11: un vehículo AVERIADO vuelve a DISPONIBLE si, tras resolver esta incidencia, no le queda ninguna GRAVE sin
+ * resolver; si la incidencia es de BATERIA, la batería del patinete pasa a 100 %. Un vehículo que no está AVERIADO
+ * no cambia de estado.
+ */
+export function efectoResolver(
+  vehiculo: { tipo: TipoVehiculo; estado: EstadoVehiculo },
+  incidencia: Pick<Incidencia, 'tipo'>,
+  otrasDelVehiculo: Array<Pick<Incidencia, 'gravedad' | 'estado'>>,
+): EfectoResolver {
+  const efecto: EfectoResolver = {};
+  const quedanGraves = otrasDelVehiculo.some((i) => i.gravedad === 'GRAVE' && sinResolver(i.estado));
+  if (vehiculo.estado === 'AVERIADO' && !quedanGraves) efecto.vehiculoEstado = 'DISPONIBLE';
+  if (incidencia.tipo === 'BATERIA' && vehiculo.tipo === 'PATINETE') efecto.bateria = BATERIA_LLENA;
+  return efecto;
+}
+
+const BATERIA_LLENA = 100;
