@@ -166,4 +166,17 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 - **Consecuencias:** quedan 2 puertas humanas; ningún agente se aprueba a sí mismo (ADR-005). Se mantienen los nombres "puerta 2" y "puerta 3" para no romper el historial de `estado.md` ni de los commits.
 - **Límites:** la puerta 2 la aprueba una persona distinta de quien lanzó el ciclo.
 
+---
+
+## ADR-011 · `NO_ENCONTRADO` también cubre «no hay préstamo en curso con ese id»
+
+- **Estado:** Aceptada (decisión del equipo tras la revisión de US-7, 03-dic; la valida la puerta 2 de la PR #59)
+- **Contexto:** E2 no define qué pasa al devolver un préstamo ya `FINALIZADO`. ADR-009 reserva `NO_ENCONTRADO` para «recurso que no existe» y no permite más códigos genéricos sin un ADR nuevo. El revisor rechazó US-7 (`docs/qa/us-7.md`) porque el titular recibía 404 por un préstamo que sí existe, y eso no lo cubría ningún ADR. La guarda no se puede quitar: sin ella, una segunda devolución recalcularía `fin` y `minutos` y movería un vehículo que quizá ya usa otra persona.
+- **Decisión:**
+  - Para devolver, el recurso es **el préstamo en curso**. Si el préstamo no existe, o si su titular lo devuelve cuando ya no está `EN_CURSO` → **404** `{ "code": "NO_ENCONTRADO", "message": "..." }`, sin cambiar el préstamo ni el vehículo.
+  - A otro usuario se le sigue respondiendo E2 R7 (`NO_ES_TITULAR`), que es la primera regla de la tabla.
+  - No es un código nuevo: amplía el alcance de `NO_ENCONTRADO` de ADR-009.
+- **Consecuencias:** US-7 CA20 lo fija con un test. US-9 (devolución en zona libre) comparte la guarda.
+- **Límites:** solo cubre acciones sobre un préstamo en curso (devolver). Cualquier otro caso de «recurso en un estado que no permite la acción» sigue necesitando un código de épica o un ADR nuevo.
+
 Índice de memoria: `.claude/memory/INDEX.md`. La numeración de la propuesta (reloj = ADR-002, 409/422 = ADR-003) no se usa aquí: en este documento la hora es ADR-007 y los errores son ADR-004.

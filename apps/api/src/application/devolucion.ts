@@ -38,8 +38,8 @@ export function devolverVehiculo(
     .prepare('SELECT id, usuario_id AS usuarioId, vehiculo_id AS vehiculoId, inicio, estado FROM prestamo WHERE id = ?')
     .get(prestamoId) as FilaPrestamo | undefined;
   if (!prestamo) return { ok: false, code: 'NO_ENCONTRADO' };
-  // E2 no da código para devolver un préstamo ya cerrado. Para su titular no hay préstamo en curso con ese id
-  // (404, ADR-009); a cualquier otro le sigue contestando R7, primera regla de la tabla.
+  // ADR-011 (US-7 CA20): para su titular, un préstamo ya cerrado es «no hay préstamo en curso con ese id» → 404;
+  // a cualquier otro le sigue contestando R7, primera regla de la tabla. Sin esta guarda se volvería a cerrar.
   if (prestamo.usuarioId === usuarioId && prestamo.estado !== 'EN_CURSO') return { ok: false, code: 'NO_ENCONTRADO' };
 
   const estacion = db.prepare('SELECT capacidad, activa FROM estacion WHERE id = ?').get(estacionId) as
