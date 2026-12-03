@@ -47,7 +47,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-26 | #78 | CR2 | revisada | us-26-consultar-la-cola-de-tareas | puerta 3: fusionar PR #86 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-27 | #79 | CR2 | revisada | us-27-tomar-una-tarea | puerta 3: fusionar PR #87 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-28 | #80 | CR2 | revisada | us-28-completar-una-tarea-de-reposicion | puerta 3: fusionar PR #88 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-29 | #81 | CR2 | spec-aprobada | us-29-completar-una-tarea-de-recogida | /implementar US-29 | — |
+| US-29 | #81 | CR2 | implementada | us-29-completar-una-tarea-de-recogida | verificar US-29 | 2026-12-03 |
 
 ## Bloqueos
 
