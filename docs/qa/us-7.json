@@ -1,6 +1,6 @@
 {
   "historia": "US-7",
-  "generadoEn": "2026-12-03T11:41:27.690Z",
+  "generadoEn": "2026-12-03T12:24:39.752Z",
   "fuenteCriterios": "docs\\historias\\CR1.md, docs\\historias\\E2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -24,7 +24,8 @@
     "CA12",
     "CA13",
     "CA14",
-    "CA15"
+    "CA15",
+    "CA20"
   ],
   "testsPorCriterio": {
     "CA1": {
@@ -161,6 +162,15 @@
           "estado": "passed"
         }
       ]
+    },
+    "CA20": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-7] POST /api/prestamos/:id/devolver [US-7] CA20 devolver un préstamo ya FINALIZADO devuelve 404 NO_ENCONTRADO y no lo vuelve a cerrar",
+          "estado": "passed"
+        }
+      ]
     }
   },
   "testsHuerfanos": [
@@ -182,20 +192,44 @@
     }
   ],
   "testsIntactosDesdeSpec": {
-    "specSha": "c4d44ece9b3f6599b36b70771580d97be9c63ac8",
+    "specSha": "32e916f7eb47836467293da28b722089ee3a53b3",
     "ok": true,
     "modificados": [],
     "heredados": [
       {
-        "fichero": "apps/api/src/app.test.ts",
+        "fichero": "apps/api/src/domain/recargo.test.ts",
         "de": "origin/main"
       },
       {
-        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "fichero": "apps/api/src/http/bonos.test.ts",
         "de": "origin/main"
       },
       {
-        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "fichero": "apps/api/src/http/incidencias-cola.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-estado.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-reportar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-resolver.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/mantenimiento.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/panel.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
         "de": "origin/main"
       }
     ]
@@ -212,6 +246,7 @@
     {
       "codigo": "FECHA_NO_PERMITIDA",
       "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
         "apps\\api\\src\\domain\\bonos.test.ts",
         "apps\\api\\src\\domain\\bonos.ts"
       ]
@@ -225,19 +260,37 @@
     {
       "codigo": "NO_ENCONTRADO",
       "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
         "apps\\api\\src\\application\\desbloqueo.ts",
         "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
         "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ES_TITULAR",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts"
       ]
     },
     {
       "codigo": "PETICION_INVALIDA",
       "ficheros": [
         "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\bonos.ts",
         "apps\\api\\src\\application\\desbloqueo.ts",
         "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    },
+    {
+      "codigo": "ROL_NO_AUTORIZADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts"
       ]
     }
   ],
@@ -280,8 +333,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 100,
-      "pasados": 100,
+      "total": 171,
+      "pasados": 171,
       "fallidos": 0
     },
     {

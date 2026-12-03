@@ -25,7 +25,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
-| US-7 | #21 | E2 | implementada | us-7-devolver-un-vehiculo | verificar US-7 (la implementación ya cumplía CA20; solo cambió el comentario) | 2026-12-03 |
+| US-7 | #21 | E2 | verificada | us-7-devolver-un-vehiculo | revisor US-7 (2.ª vuelta, tras CA20 y ADR-011) | 2026-12-03 |
 | US-8 | #22 | E2 | revisada | us-8-caducar-reservas-y-marcar-prestamos | puerta 3: fusionar PR #60 (otra persona, --merge) | 2026-12-03 |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
