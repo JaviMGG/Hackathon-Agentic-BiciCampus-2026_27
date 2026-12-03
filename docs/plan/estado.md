@@ -40,7 +40,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-19 | #68 | E4 | revisada | us-19-consultar-la-cola-de-incidencias | puerta 3: fusionar PR #97 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-20 | #69 | E4 | revisada | us-20-avanzar-el-estado-de-una | puerta 3: fusionar PR #98 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-21 | #70 | E4 | revisada | us-21-resolver-una-incidencia-y-devolver | puerta 3: fusionar PR #99 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-22 | #71 | E4 | spec-aprobada | us-22-consultar-el-panel-de-flota | /implementar US-22 | — |
+| US-22 | #71 | E4 | implementada | us-22-consultar-el-panel-de-flota | verificar US-22 | 2026-12-03 |
 | US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |
 | US-24 | #76 | CR2 | aprobada | us-24-generar-tareas-de-reposicion-y | /spec US-24 | — |
 | US-25 | #77 | CR2 | aprobada | us-25-generar-tareas-de-recogida-y | /spec US-25 | — |
