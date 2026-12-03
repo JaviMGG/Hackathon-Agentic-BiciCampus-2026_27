@@ -26,10 +26,7 @@ export function createApp(deps?: AppDeps) {
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
-    // Rutas que dependen de la hora: solo con reloj inyectado (ADR-007). server.ts pasa relojReal.
-    if (deps.ahora) {
-      app.use('/api', desbloqueoRouter(deps.db, deps.ahora));
-    }
+    app.use('/api', desbloqueoRouter(deps.db, deps.ahora ?? (() => new Date())));
   }
 
   app.use(manejadorDeErrores);
