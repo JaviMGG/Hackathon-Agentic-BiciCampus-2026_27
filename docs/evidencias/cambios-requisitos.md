@@ -1,34 +1,66 @@
 # Cambios de requisitos
 
-Fuentes: `docs/epicas/CR1.md`, `docs/epicas/CR2.md`, `docs/historias/CR1.md`, `docs/historias/CR2.md`, `docs/plan/cambios-log.md` y las PRs indicadas. Todo a 2026-12-02.
+Evidencia del criterio D (adaptabilidad). Estado de `main` a 2026-12-03: CR1 y CR2 absorbidos y fusionados.
+
+Fuentes: `docs/epicas/CR1.md`, `docs/epicas/CR2.md`, `docs/historias/CR1.md`, `docs/historias/CR2.md`, `docs/plan/cambios-log.md`, `docs/plan/impacto-CR1.md`, `docs/plan/impacto-CR2.md`, `.claude/memory/lecciones.md` (LEC-004), el `git log` y las PRs indicadas. Resumen generado en `generados/cambios-requisitos.md`.
+
+## Cómo entra un CR
+
+Nunca se parchea código. `scripts/epica.mjs CRn` lo descarga → `scripts/impacto.js` lista qué reglas, specs y tests toca (0 tokens) → el `analista` escribe historias nuevas y criterios nuevos para las existentes con `Modifica: US-n` → `/cambio` crea el change de OpenSpec sobre la spec existente, reabre historias y deja los tests en rojo → se sigue el flujo normal desde `/spec`.
 
 ## CR1 · Zonas y devolución libre
 
 | Dato | Valor |
 |---|---|
-| Publicado | día 2, 17:45 (fila de `cambios-log.md`) |
-| Entró en el sistema | 20:36 (fila de `cambios-log.md`, rama `cr-1-cambio-requisitos`, PR #65) |
-| Informe de impacto | `docs/plan/impacto-CR1.md` (en la rama de #65, generado con `npm run impacto -- CR1`) |
-| Change de OpenSpec | `cr-1-zonas-devolucion-libre` |
-| Historias existentes reabiertas | US-12 (recargo de 1,00 €: CA14–CA17 en rojo en `apps/api/src/domain/cobro.test.ts`) y US-7 (devolver en zona libre, por su propia rama, PR #59) |
-| Historias nuevas | US-9, US-10 y US-11 (issues #25, #26 y #27), con specs en las PRs #64, #62 y #63 |
+| Publicado | día 2, 17:45 |
+| Entró con `/cambio` | 20:36 (`cambios-log.md`) |
+| Informe de impacto | `docs/plan/impacto-CR1.md` |
+| Change de OpenSpec | `cr-1-zonas-devolucion-libre` sobre la spec de US-12 (`spec(US-12)` en `9f57eb9`, 21:36; PR #65, archivado) |
+| Historias nuevas | US-9 devolver en zona libre (#64), US-10 crear zonas (#62), US-11 recoger fuera de estación (#63) |
+| Historias existentes modificadas | 6, con 10 criterios nuevos: US-1 CA9, US-3 CA10–CA11, US-4 CA13, US-6 CA11, US-7 CA15 y US-12 CA14–CA17 |
+| Estado | todo fusionado; los 10 criterios nuevos tienen su test `[US-n] CAk` |
 
-- **Cómo entró:** el analista (sonnet) generó `docs/historias/CR1.md` (LEC-004); `/spec US-9`, `/spec US-10` y `/spec US-11` refinaron los criterios y dejaron los tests en rojo; `/cambio CR1` aplicó el CR sobre las historias ya existentes.
-- **El informe de impacto sobrestimaba:** listaba US-18, US-4, US-5, US-6, US-11, US-28, US-14 y US-15 por compartir códigos de error (`VEHICULO_NO_DISPONIBLE`, `ESTACION_LLENA`, `NO_ES_TITULAR`…) con CR1. El alcance real se acotó a mano a US-12 y US-7.
-- **Pendiente:** el HTTP de `DEVOLUCION_LIBRE_NO_PERMITIDA`, `ZONA_PROHIBIDA` y `DEVOLUCION_LIBRE_BLOQUEADA` («pendiente ADR-004»). Los tests de US-9 usan una propuesta (409, 409 y 422) a confirmar con un coach.
-- **Estado:** ninguna de las PRs #58–#65 está fusionada. En `docs/plan/estado.md` de `main` las historias de CR1 siguen en `aprobada`.
-- **Coste:** sin medir por separado. Ver `coste.md` (LEC-004 solo mide el analista).
+- **Por dónde entró cada criterio:** los de US-1, US-3, US-4, US-6 y US-7 entraron en la spec de cada historia al hacer `/spec`, porque ninguna tenía aún la spec aprobada (US-1 en `c1fd73c`, 17:47, y US-3 en `91784ef`, 18:25, antes de fusionarlas). US-12 sí tenía la spec aprobada (PR #48), así que `/cambio` creó un change sobre ella y dejó CA14–CA17 en rojo.
+- **Qué se rehízo:** nada se reescribió. Un patinete `FUERA_DE_ESTACION` deja de contar como disponible (US-1, US-3) y no se puede reservar ni desbloquear (US-4, US-6). Devolver admite `{ zonaId }` además de `{ estacionId }` (US-7). La devolución libre lleva un recargo de 1,00 € que no descuenta el bono ni cuenta para el tope diario (US-12 CA14–CA17, en `apps/api/src/domain/cobro.test.ts`).
+- **El informe de impacto acertó a medias.** Busca por código de error citado: listó 11 historias (US-4, US-5, US-6, US-7, US-11, US-14, US-15, US-18, US-19, US-20, US-28). De las 6 que CR1 modifica de verdad solo encontró 3 (US-4, US-6, US-7), y no encontró US-1, US-3 ni US-12 porque esos cambios no tienen código de error (disponibilidad y recargo). Además, tomó por códigos de error `EN_USO` y `BONO_PLUS`, que son un estado y un tipo de bono. El alcance real lo fijaron el `analista` y una persona.
+- **Agentes que cambiaron por CR1:** el `analista` pasó de Haiku a Sonnet (PR #33). La comparación sobre CR1 (LEC-004) lo justificó: 41 criterios frente a 23, con los valores de E3 y el orden de validación. También se corrigió su formato de `Modifica: US-n` (`a7b4296`) y `publicar.mjs` acepta las dos posiciones.
+- **Pendiente:** el HTTP de `DEVOLUCION_LIBRE_NO_PERMITIDA` (422), `ZONA_PROHIBIDA` (409) y `DEVOLUCION_LIBRE_BLOQUEADA` (409) es una propuesta de la spec de US-9, coherente en `docs/decisiones.md`, `apps/api/src/http/errores.ts` y la spec. ADR-004 lo marca como pendiente de confirmar con un coach.
 
-## CR2 · Rebalanceo y tareas del operario (en curso, Marcos)
+## CR2 · Rebalanceo y tareas del operario
 
 | Dato | Valor |
 |---|---|
-| Publicado | día 2, 18:15 (`docs/epicas/CR2.md`) |
-| Historias | 8, en `docs/historias/CR2.md` (PR #49 de Marcos, fusionado) |
-| Analista | sonnet: 39.303 tokens, 110 s, 49 criterios (LEC-004) |
-| Informe de impacto | `docs/plan/impacto-CR2.md`, generado en local y **sin commit** |
-| Change de OpenSpec y `/cambio CR2` | no existen todavía; `cambios-log.md` de `main` no tiene filas |
+| Publicado | día 2, 18:15 |
+| Descargado | 18:31 (`c0d7e0b`) |
+| Borrador del analista | 18:37 (`c0d7e0b`, PR #49): 8 historias, 49 criterios |
+| Publicado como issues | 21:56 (`eb16009`, PR #82), con `docs/plan/impacto-CR2.md`. Esperó a que E4 estuviera publicada, porque modifica US-22 (E4) y su issue aún no existía |
+| Historias nuevas | US-23 a US-29 (PRs #83 a #89) |
+| Historia existente modificada | US-22 panel de flota: CA9–CA11 (tareas abiertas y tiempo medio de resolución), en su spec `spec(US-22)` (`3666ee0`, 22:39) y PR #90 |
+| Change de OpenSpec propio | no hay: no pasó por `/cambio` |
+| Estado | todo fusionado |
 
-- Según el informe de impacto local, CR2 cruza E1, E2, E4 y CR1 y cita los códigos `VEHICULO_NO_DISPONIBLE` (E2.R2), `ESTACION_LLENA` (E2.R9) y `ROL_NO_AUTORIZADO` (E4.R8). Los códigos nuevos son `FUERA_DE_ESTACION`, `CUPO_OPERARIO` y `VEHICULOS_INSUFICIENTES`.
-- **Lección ya aplicada (LEC-004):** el analista repitió con CR2 los dos defectos de formato que había tenido con CR1 (`Modifica: US-n` mal colocado y `CA` reiniciados en CA1). Se corrigió `analista.md`, `publicar.mjs` acepta ambas posiciones y `publicar.test.mjs` lo fija.
-- **Pendiente de Marcos:** publicar las historias de CR2 y entregar el CR para `/cambio`.
+- **Por qué no hubo `/cambio`:** CR2 solo modificaba una historia, US-22, y su spec aún no estaba aprobada: `/spec` la creó a las 22:15 (`30995bd`) y sus tres criterios nuevos se añadieron a esa misma spec a las 22:39 (`3666ee0`), antes de la puerta 2, en lugar de en un change aparte. El resto de CR2 son historias nuevas que siguieron el flujo normal. La fila de `cambios-log.md` se añadió después, a partir del `git log`, porque la escribe `/cambio`.
+- **El informe de impacto** listó 9 historias por código citado (US-4, US-5, US-6, US-7, US-11, US-18, US-19, US-20 y US-28, todas por `VEHICULO_NO_DISPONIBLE`, `ESTACION_LLENA` o `ROL_NO_AUTORIZADO`) y no listó US-22, la única que CR2 modifica, porque su cambio (W11) no cita ningún código. Es el mismo límite que con CR1.
+- **Lo que CR2 cambió del sistema:**
+  - El `analista` repitió con CR2 los dos defectos de formato de CR1 (`Modifica:` mal colocado y CA reiniciados en CA1). Eso confirmó que la causa estaba en `analista.md` y no en el modelo. Se corrigió el agente y `publicar.mjs` comprueba antes de crear nada que existen los issues de las historias modificadas (LEC-004).
+  - `verificar.js` no reconocía celdas con varios códigos (`A` / `B`) en las tablas de CR2: PR #100.
+  - Historias apiladas (US-24 y US-25 dependían de US-23) hacían saltar `testsIntactos`: PR #102, con dos agujeros que encontró la revisión humana y que ahora tienen test.
+- **Seguridad:** la auditoría de E4 incluye CR2 (`docs/qa/seguridad-E4.md`, APROBADO). Sus hallazgos (`GET /tareas` abierto a cualquier rol, tope de vehículos por tarea) se corrigieron en la PR #112 con el ADR-015.
+- **Pendiente:** el HTTP de `CUPO_OPERARIO` (409) y `VEHICULOS_INSUFICIENTES` (422), igual que los de CR1.
+
+## Coste
+
+No se midió el coste de cada CR por separado: `budget.js` mide por sesión, no por pieza (LEC-001). Lo único medido es el `analista`:
+
+| CR | Modelo | Tokens | Tiempo | Criterios |
+|---|---|---|---|---|
+| CR1 | Haiku (trabajo real) | 63.444 | 134 s | 23 |
+| CR1 | Sonnet (comparación) | 46.486 | 125 s | 41 |
+| CR2 | Sonnet | 39.303 | 110 s | 49 |
+
+Los pasos deterministas (`epica.mjs`, `impacto.js`, `publicar.mjs`, `verificar.js`) cuestan 0 $. El coste por persona está en `coste.md`.
+
+## Qué aprendimos
+
+- **`impacto.js` encuentra lo que tiene código de error, y nada más.** En los dos CR se le escaparon los cambios de comportamiento sin código (disponibilidad, recargo, métricas del panel) y listó historias que solo comparten un código. Sirve como punto de partida, pero el alcance lo cierran el `analista`, que lee el CR entero, y una persona.
+- **`/cambio` solo hace falta cuando la historia ya tiene la spec aprobada.** Si aún no la tiene, sus criterios nuevos entran directamente en su spec al hacer `/spec` (US-1, US-3, US-4, US-6 y US-7 en CR1; US-22 en CR2). Si ya la tiene, `/cambio` crea un change sobre ella y la reabre con tests en rojo (US-12 en CR1).
