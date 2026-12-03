@@ -42,6 +42,39 @@ export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
       creada_en TEXT NOT NULL,
       hecha_en TEXT
     );
+    -- E0 (usuarios semilla) y E2 (diccionario de datos). Fechas en ISO 8601 UTC.
+    CREATE TABLE IF NOT EXISTS usuario (
+      id TEXT PRIMARY KEY,
+      nombre TEXT NOT NULL,
+      rol TEXT NOT NULL CHECK (rol IN ('USUARIO', 'OPERARIO', 'GESTOR'))
+    );
+    -- Préstamo con las columnas de E2 y, nulas hasta que se usen, las de E3 (importe, recargo, bono)
+    -- y CR1 (zona de destino), para que las historias siguientes no tengan que migrar la tabla.
+    CREATE TABLE IF NOT EXISTS prestamo (
+      id TEXT PRIMARY KEY,
+      codigo TEXT UNIQUE,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      estacion_origen_id TEXT REFERENCES estacion(id),
+      estacion_destino_id TEXT REFERENCES estacion(id),
+      zona_destino_id TEXT REFERENCES zona(id),
+      inicio TEXT,
+      fin TEXT,
+      minutos INTEGER,
+      estado TEXT NOT NULL DEFAULT 'EN_CURSO',
+      excedido INTEGER NOT NULL DEFAULT 0,
+      importe_cent INTEGER,
+      recargo_cent INTEGER,
+      bono_aplicado TEXT
+    );
+    CREATE TABLE IF NOT EXISTS reserva (
+      id TEXT PRIMARY KEY,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      creada_en TEXT NOT NULL,
+      expira_en TEXT NOT NULL,
+      estado TEXT NOT NULL DEFAULT 'ACTIVA'
+    );
   `);
   return db;
 }
@@ -93,5 +126,23 @@ export function sembrarE1(db: Db): void {
     insertarZona.run('Z-01', 'Explanada del Ágora', 'LIBRE');
     insertarZona.run('Z-02', 'Paseo peatonal del Rectorado', 'PROHIBIDA');
     insertarZona.run('Z-03', 'Aparcamiento ETSID', 'LIBRE');
+  })();
+}
+
+// Usuarios semilla de E0. Los bonos (E3) y los excesos de u3 los siembra cada historia que los necesita.
+const USUARIOS: Array<[string, string, 'USUARIO' | 'OPERARIO' | 'GESTOR']> = [
+  ['u1', 'Laia Ferrer', 'USUARIO'],
+  ['u2', 'Marc Soler', 'USUARIO'],
+  ['u3', 'Nerea Climent', 'USUARIO'],
+  ['u4', 'Pau Gisbert', 'OPERARIO'],
+  ['u5', 'Joan Martí', 'GESTOR'],
+];
+
+/** Semilla de E2: usuarios u1–u5 sin préstamos ni reservas. Idempotente: borra y vuelve a crear. */
+export function sembrarE2(db: Db): void {
+  const insertarUsuario = db.prepare('INSERT INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
+  db.transaction(() => {
+    db.exec('DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM usuario;');
+    for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }

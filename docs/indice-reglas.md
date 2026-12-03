@@ -11,11 +11,11 @@
 | E1 | R5 | — | US-3 | — | apps/api/src/http/vehiculos.test.ts | 6e86899 |
 | E1 | R6 | — | US-2, US-25, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/vehiculos.test.ts | 6a2bf35, 6e86899 |
 | E1 | R7 | — | US-1, US-2, US-3 | — | apps/api/src/http/estaciones-ficha.test.ts, apps/api/src/http/estaciones.test.ts, apps/api/src/http/vehiculos.test.ts | 98de6f3, 6a2bf35, 6e86899 |
-| E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | — | — |
-| E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-18, US-4, US-5, US-6 | — | — | — |
-| E2 | R3 | `USUARIO_BLOQUEADO` | US-16, US-4, US-5, US-6 | — | — | — |
-| E2 | R4 | `PRESTAMO_ACTIVO` | US-4, US-5, US-6 | — | — | — |
-| E2 | R5 | `BATERIA_INSUFICIENTE` | US-11, US-4, US-5, US-6 | — | — | — |
+| E2 | R1 | `FUERA_DE_SERVICIO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | — |
+| E2 | R2 | `VEHICULO_NO_DISPONIBLE` | US-18, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | — |
+| E2 | R3 | `USUARIO_BLOQUEADO` | US-16, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | — |
+| E2 | R4 | `PRESTAMO_ACTIVO` | US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | — |
+| E2 | R5 | `BATERIA_INSUFICIENTE` | US-11, US-4, US-5, US-6 | — | apps/api/src/http/desbloqueo.test.ts | — |
 | E2 | R6 | `RESERVA_CADUCADA` | US-4, US-5, US-8 | — | apps/api/src/domain/reserva.test.ts | — |
 | E2 | R7 | `NO_ES_TITULAR` | US-7 | — | — | — |
 | E2 | R8 | `ESTACION_NO_OPERATIVA` | US-11, US-7 | — | — | — |

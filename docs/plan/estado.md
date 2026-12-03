@@ -24,13 +24,13 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
-| US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
+| US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
 | US-8 | #22 | E2 | aprobada | us-8-caducar-reservas-y-marcar-prestamos | /spec US-8 | — |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
 | US-11 | #27 | CR1 | aprobada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11 | — |
-| US-12 | #40 | E3 | revisada | us-12-cobrar-el-importe-al-devolver | puerta 3: fusionar PR | — |
+| US-12 | #40 | E3 | revisada | cr-1-cambio-requisitos | puerta 3: fusionar PR #65 | — |
 | US-13 | #41 | E3 | aprobada | us-13-cobrar-el-recargo-por-exceso | /spec US-13 | — |
 | US-14 | #42 | E3 | aprobada | us-14-contratar-un-bono | /spec US-14 | — |
 | US-15 | #43 | E3 | aprobada | us-15-consultar-mi-cuenta | /spec US-15 | — |
