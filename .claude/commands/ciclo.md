@@ -32,8 +32,19 @@ Lee `docs/plan/estado.md`. No leas la épica: las piezas reciben rutas.
 | spec-aprobada | skill `/implementar US-n` |
 | implementada  | `npm run verificar -- US-n`. PASA → fila a `verificada` (commit `estado([US-n]): verificada` con `docs/qa/us-n.json`). Si falla, vuelve a `/implementar` (cuenta como vuelta) |
 | verificada    | agente `revisor` con las rutas del change, `docs/qa/us-n.json` y la rama. APROBADO → guarda el informe en `docs/qa/us-n.md` y fila a `revisada`. RECHAZADO → `/implementar`. Al segundo rechazo → `bloqueada`, PARA |
-| revisada      | **PUERTA 3**: `git push`, título de la PR `[US-n] … · PUERTA 3 (fusionar)` y `Closes #issue` en la DESCRIPCIÓN de la PR (en un comentario no cierra la issue). PARA y pide que otra persona la fusione. Si `gh pr view` ya dice MERGED → fila a `fusionada` |
+| revisada      | Si el change `us-n-…` sigue en `openspec/changes/`, haz antes el **archivado** (sección 3b). Después, **PUERTA 3**: `git push`, título de la PR `[US-n] … · PUERTA 3 (fusionar)` y `Closes #issue` en la DESCRIPCIÓN de la PR (en un comentario no cierra la issue). PARA y pide que otra persona la fusione. Si `gh pr view` ya dice MERGED → fila a `fusionada` |
 | fusionada     | Siguiente historia. Si no queda ninguna: `npm run indices`, agente `auditor-seguridad`, épica `cerrada` |
+
+## 3b. Archivado (tras el veredicto APROBADO, antes de la PUERTA 3, en la rama de la historia)
+Va después del revisor porque este lee el change en `openspec/changes/`, y antes del merge para que `main` lleve la spec ya consolidada.
+1. `openspec list --json`: el change `us-n-…` tiene `completedTasks` = `totalTasks`. Si no, marca las tareas que el código ya cumple; si alguna no se cumple, PARA.
+2. `openspec archive us-n-<slug> -y`. Si falla, PARA y muestra la salida. Nunca edites `openspec/specs/` a mano.
+3. Comprueba que el change está en `openspec/changes/archive/` y que `openspec validate --specs` pasa.
+4. `npm run indices` (la columna Spec sale de `openspec/specs/`).
+5. Commit `archivar([US-n]): consolida la spec`. Después, PUERTA 3.
+
+Un change de CR (`cr-n-…`) se archiva igual, en la rama de la última historia que reabre, cuando esta tiene APROBADO.
+Si dos changes tocan la misma capacidad, archiva primero el que la crea (p. ej. `us-12` antes que `cr-1`).
 
 ## 4. Después de cada paso
 Actualiza la fila en `estado.md` y sigue con el siguiente, salvo que haya una puerta o un error.
