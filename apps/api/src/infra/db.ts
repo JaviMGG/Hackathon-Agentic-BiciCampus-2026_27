@@ -75,6 +75,19 @@ export function abrirBaseDeDatos(ruta: string = ':memory:'): Db {
       expira_en TEXT NOT NULL,
       estado TEXT NOT NULL DEFAULT 'ACTIVA'
     );
+    -- E4 (diccionario de datos de Incidencia), una tabla para toda la épica (US-17 a US-22):
+    -- resuelta_en queda nula hasta RESUELTA (US-21). La gravedad se guarda derivada del tipo.
+    CREATE TABLE IF NOT EXISTS incidencia (
+      id TEXT PRIMARY KEY,
+      vehiculo_id TEXT NOT NULL REFERENCES vehiculo(id),
+      usuario_id TEXT NOT NULL REFERENCES usuario(id),
+      tipo TEXT NOT NULL CHECK (tipo IN ('FRENOS', 'PINCHAZO', 'BATERIA', 'LUCES', 'CADENA', 'OTRO')),
+      gravedad TEXT NOT NULL CHECK (gravedad IN ('GRAVE', 'LEVE')),
+      descripcion TEXT NOT NULL,
+      estado TEXT NOT NULL DEFAULT 'ABIERTA' CHECK (estado IN ('ABIERTA', 'EN_REPARACION', 'RESUELTA')),
+      creada_en TEXT NOT NULL,
+      resuelta_en TEXT
+    );
   `);
   return db;
 }
@@ -109,6 +122,9 @@ export function sembrarE1(db: Db): void {
   );
 
   db.transaction(() => {
+    // Las incidencias (E4) apuntan a vehiculo: se borran antes para que la FK no impida volver a sembrar.
+    db.exec('DELETE FROM incidencia;');
+    db.exec('DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
     db.exec('DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
 
     for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
@@ -138,11 +154,11 @@ const USUARIOS: Array<[string, string, 'USUARIO' | 'OPERARIO' | 'GESTOR']> = [
   ['u5', 'Joan Martí', 'GESTOR'],
 ];
 
-/** Semilla de E2: usuarios u1–u5 sin préstamos ni reservas. Idempotente: borra y vuelve a crear. */
+/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas ni incidencias. Idempotente: borra y vuelve a crear. */
 export function sembrarE2(db: Db): void {
   const insertarUsuario = db.prepare('INSERT INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
   db.transaction(() => {
-    db.exec('DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM usuario;');
+    db.exec('DELETE FROM incidencia; DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM usuario;');
     for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }
