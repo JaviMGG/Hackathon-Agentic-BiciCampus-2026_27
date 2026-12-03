@@ -131,9 +131,7 @@ export function sembrarE1(db: Db): void {
 
   db.transaction(() => {
     // Las incidencias (E4) apuntan a vehiculo: se borran antes para que la FK no impida volver a sembrar.
-    db.exec('DELETE FROM incidencia;');
-    db.exec('DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
-    db.exec('DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
+    db.exec('DELETE FROM incidencia; DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
 
     for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
       insertarEstacion.run(id, nombre, capacidad, activa ? 1 : 0);
@@ -162,13 +160,12 @@ const USUARIOS: Array<[string, string, 'USUARIO' | 'OPERARIO' | 'GESTOR']> = [
   ['u5', 'Joan Martí', 'GESTOR'],
 ];
 
-/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas ni bonos. Idempotente: borra y vuelve a crear. */
+/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas, bonos ni incidencias. Idempotente: borra y vuelve a crear. */
 export function sembrarE2(db: Db): void {
   const insertarUsuario = db.prepare('INSERT INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
   db.transaction(() => {
-    db.exec('DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM bono; DELETE FROM usuario;');
-/** Semilla de E2: usuarios u1–u5 sin préstamos, reservas ni incidencias. Idempotente: borra y vuelve a crear. */
-    db.exec('DELETE FROM incidencia; DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM usuario;');
+    // Primero lo que apunta a usuario (FK): incidencias, reservas, préstamos y bonos.
+    db.exec('DELETE FROM incidencia; DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM bono; DELETE FROM usuario;');
     for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }
