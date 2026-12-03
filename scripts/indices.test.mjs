@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { citas, seccionesDeHistoria } from './indices.mjs';
+import { citas, esSpec, seccionesDeHistoria } from './indices.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const leer = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');
@@ -30,6 +30,20 @@ describe('citas de reglas', () => {
 
   it('no inventa reglas sin rango', () => {
     assert.deepEqual(citas('E3 R3 sin rango'), ['E3 R3']);
+  });
+});
+
+describe('qué cuenta como spec', () => {
+  it('cuenta las specs consolidadas y los deltas de changes (activos y archivados)', () => {
+    assert.equal(esSpec('openspec/specs/estaciones/spec.md'), true);
+    assert.equal(esSpec('openspec/changes/us-3-buscar-vehiculos/specs/busqueda-vehiculos/spec.md'), true);
+    assert.equal(esSpec('openspec/changes/archive/2026-12-03-us-3/specs/busqueda/spec.md'), true);
+  });
+
+  it('no cuenta proposal, design ni tasks de un change', () => {
+    assert.equal(esSpec('openspec/changes/us-3-buscar-vehiculos/proposal.md'), false);
+    assert.equal(esSpec('openspec/changes/us-3-buscar-vehiculos/design.md'), false);
+    assert.equal(esSpec('openspec/changes/us-3-buscar-vehiculos/tasks.md'), false);
   });
 });
 
