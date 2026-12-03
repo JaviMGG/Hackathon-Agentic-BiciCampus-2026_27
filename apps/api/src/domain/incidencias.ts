@@ -69,3 +69,24 @@ export function validarReporte({ tipo, descripcion, vehiculo, previasDelUsuario,
   if (previasDelUsuario.filter((i) => fechaMadrid(i.creadaEn) === hoy).length >= MAX_INCIDENCIAS_DIA) return 'LIMITE_INCIDENCIAS';
   return null;
 }
+
+// ---------- US-19: cola de incidencias (E4 R8, R10) ----------
+
+export type Rol = 'USUARIO' | 'OPERARIO' | 'GESTOR';
+
+/** E4 R8: solo el OPERARIO ve la cola y cambia el estado de las incidencias. */
+export function puedeAtenderIncidencias(rol: Rol): boolean {
+  return rol === 'OPERARIO';
+}
+
+const PESO_GRAVEDAD: Record<Gravedad, number> = { GRAVE: 0, LEVE: 1 };
+
+/** E4 R10: GRAVE primero; a igual gravedad, la más antigua primero; el id deja el orden estable en los empates. */
+export function ordenarCola<T extends Pick<Incidencia, 'id' | 'gravedad' | 'creadaEn'>>(incidencias: T[]): T[] {
+  return [...incidencias].sort(
+    (a, b) =>
+      PESO_GRAVEDAD[a.gravedad] - PESO_GRAVEDAD[b.gravedad] ||
+      Date.parse(a.creadaEn) - Date.parse(b.creadaEn) ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+}
