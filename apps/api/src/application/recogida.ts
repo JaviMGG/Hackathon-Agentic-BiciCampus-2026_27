@@ -24,8 +24,9 @@ export type ResultadoRecogida =
     };
 
 /**
- * Orden de comprobación (design): usuario inexistente (422) → rol (409) → vehículo inexistente (404)
- * → vehículo no FUERA_DE_ESTACION (409 VEHICULO_NO_DISPONIBLE, CR1 C4/C7) → E2 R8 → E2 R9.
+ * Orden de comprobación de design.md: usuario inexistente (422) → rol (409) → vehículo inexistente (404) → E2 R8 → E2 R9.
+ * Además, tras la existencia, un vehículo que no está FUERA_DE_ESTACION da 409 VEHICULO_NO_DISPONIBLE (CR1 C4/C7):
+ * lo pidió el revisor y no está en la spec aprobada; falta su criterio en /spec y la puerta 2 (docs/qa/us-11.md).
  */
 export function recogerVehiculo(db: Db, vehiculoId: string, usuarioId: string, estacionId: string): ResultadoRecogida {
   const usuario = db.prepare('SELECT rol FROM usuario WHERE id = ?').get(usuarioId) as { rol: Rol } | undefined;
