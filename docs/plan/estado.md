@@ -10,10 +10,10 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | Épica | Estado     | Historias         | Notas |
 |-------|------------|-------------------|-------|
 | E0    | descargada | —                 |       |
-| E1    | cerrada    | US-1–US-3         | Auditor de seguridad pendiente (JaviMGG) |
-| E2    | publicada  | US-4–US-8         |  |
-| E3    | publicada  | US-12–US-16       | Issues #40–#44 |
-| E4    | publicada  | US-17–US-22       | Issues #66–#71 (sin puerta 1, ADR-010) |
+| E1    | cerrada    | US-1–US-3         | Auditoría de seguridad hecha (docs/qa/seguridad-E1.md) |
+| E2    | cerrada    | US-4–US-8         | Auditoría de seguridad APROBADA, incluye CR1 (docs/qa/seguridad-E2.md) |
+| E3    | cerrada    | US-12–US-16       | Issues #40–#44 · auditoría de seguridad APROBADA (docs/qa/seguridad-E3.md) |
+| E4    | cerrada    | US-17–US-22       | Issues #66–#71 · auditoría de seguridad APROBADA, incluye CR2 (docs/qa/seguridad-E4.md) |
 
 ## Historias
 
@@ -36,7 +36,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-15 | #43 | E3 | fusionada | us-15-consultar-mi-cuenta | — | 2026-12-03 |
 | US-16 | #44 | E3 | fusionada | us-16-bloquear-al-usuario-tras-dos | — | 2026-12-03 |
 | US-17 | #66 | E4 | fusionada | us-17-reportar-una-incidencia-sobre-un | — | 2026-12-03 |
-| US-18 | #67 | E4 | revisada | us-18-reportar-una-incidencia-grave-sobre | puerta 3: fusionar PR #96 (otra persona, --merge; main ya tiene el resto del tren) | 2026-12-03 |
+| US-18 | #67 | E4 | fusionada | us-18-reportar-una-incidencia-grave-sobre | — | 2026-12-03 |
 | US-19 | #68 | E4 | fusionada | us-19-consultar-la-cola-de-incidencias | — | 2026-12-03 |
 | US-20 | #69 | E4 | fusionada | us-20-avanzar-el-estado-de-una | — | 2026-12-03 |
 | US-21 | #70 | E4 | fusionada | us-21-resolver-una-incidencia-y-devolver | — | 2026-12-03 |
