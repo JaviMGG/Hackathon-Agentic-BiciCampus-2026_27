@@ -15,7 +15,8 @@ import type { Db } from '../infra/db.js';
 export interface DatosNuevaIncidencia {
   usuarioId: string;
   tipo: TipoIncidencia;
-  descripcion: string | undefined;
+  /** Sin descripción (o no textual) es DESCRIPCION_INVALIDA (E4 R1). */
+  descripcion?: string;
 }
 
 export type ResultadoReporte =
