@@ -1,6 +1,6 @@
 {
   "historia": "US-27",
-  "generadoEn": "2026-12-03T12:52:15.570Z",
+  "generadoEn": "2026-12-03T13:06:17.450Z",
   "fuenteCriterios": "docs\\historias\\CR2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -82,6 +82,10 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/domain/reserva-vehiculo.test.ts",
+        "de": "origin/us-26-consultar-la-cola-de-tareas"
+      },
+      {
         "fichero": "apps/api/src/http/bloqueo.test.ts",
         "de": "origin/main"
       },
@@ -130,12 +134,24 @@
         "de": "origin/main"
       },
       {
+        "fichero": "apps/api/src/http/rebalanceo-recoger-recargar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-reponer-retirar.test.ts",
+        "de": "origin/main"
+      },
+      {
         "fichero": "apps/api/src/http/rebalanceo.test.ts",
         "de": "origin/main"
       },
       {
         "fichero": "apps/api/src/http/recoger.test.ts",
         "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/reservas.test.ts",
+        "de": "origin/us-26-consultar-la-cola-de-tareas"
       },
       {
         "fichero": "apps/api/src/http/tareas-cola.test.ts",
@@ -171,6 +187,12 @@
       ]
     },
     {
+      "codigo": "FUERA_DE_SERVICIO",
+      "ficheros": [
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
       "codigo": "INTERNAL_ERROR",
       "ficheros": [
         "apps\\api\\src\\app.ts"
@@ -185,9 +207,11 @@
         "apps\\api\\src\\application\\devolucion.ts",
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
         "apps\\api\\src\\domain\\tareas.ts",
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
-        "apps\\api\\src\\http\\estaciones.ts"
+        "apps\\api\\src\\http\\estaciones.ts",
+        "apps\\api\\src\\http\\reservas.test.ts"
       ]
     },
     {
@@ -208,6 +232,7 @@
         "apps\\api\\src\\application\\incidencias.ts",
         "apps\\api\\src\\application\\panel.ts",
         "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
         "apps\\api\\src\\application\\tareas.ts",
         "apps\\api\\src\\application\\zonas.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
@@ -271,8 +296,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 221,
-      "pasados": 221,
+      "total": 272,
+      "pasados": 272,
       "fallidos": 0
     },
     {
