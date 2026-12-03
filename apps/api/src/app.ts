@@ -1,10 +1,24 @@
 import express, { type ErrorRequestHandler } from 'express';
+import { bonosRouter } from './http/bonos.js';
+import { cuentaRouter } from './http/cuenta.js';
+import { desbloqueoRouter } from './http/desbloqueo.js';
+import { devolucionRouter } from './http/devolucion.js';
 import { estacionesRouter } from './http/estaciones.js';
+import { recogerRouter } from './http/recoger.js';
+import { incidenciasRouter } from './http/incidencias.js';
+import { mantenimientoRouter } from './http/mantenimiento.js';
+import { panelRouter } from './http/panel.js';
+import { rebalanceoRouter } from './http/rebalanceo.js';
+import { completarTareasRouter, tareasRouter } from './http/tareas.js';
+import { reservasRouter } from './http/reservas.js';
 import { vehiculosRouter } from './http/vehiculos.js';
+import { zonasRouter } from './http/zonas.js';
 import type { Db } from './infra/db.js';
 
 export interface AppDeps {
   db: Db;
+  /** Reloj inyectado (ADR-007). Sin él no se montan las rutas que dependen de la hora. */
+  ahora?: () => Date;
 }
 
 // Fábrica de la aplicación Express. Separada de server.ts para poder testearla
@@ -23,6 +37,22 @@ export function createApp(deps?: AppDeps) {
   if (deps) {
     app.use('/api', estacionesRouter(deps.db));
     app.use('/api', vehiculosRouter(deps.db));
+    app.use('/api', recogerRouter(deps.db));
+    app.use('/api', zonasRouter(deps.db));
+    app.use('/api', tareasRouter(deps.db));
+    // Rutas que dependen de la hora: solo con reloj inyectado (ADR-007). server.ts pasa relojReal.
+    if (deps.ahora) {
+      app.use('/api', desbloqueoRouter(deps.db, deps.ahora));
+      app.use('/api', reservasRouter(deps.db, deps.ahora));
+      app.use('/api', devolucionRouter(deps.db, deps.ahora));
+      app.use('/api', bonosRouter(deps.db, deps.ahora));
+      app.use('/api', cuentaRouter(deps.db, deps.ahora));
+      app.use('/api', incidenciasRouter(deps.db, deps.ahora));
+      app.use('/api', mantenimientoRouter(deps.db, deps.ahora));
+      app.use('/api', panelRouter(deps.db, deps.ahora));
+      app.use('/api', rebalanceoRouter(deps.db, deps.ahora));
+      app.use('/api', completarTareasRouter(deps.db, deps.ahora));
+    }
   }
 
   app.use(manejadorDeErrores);

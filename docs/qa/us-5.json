@@ -1,0 +1,384 @@
+{
+  "historia": "US-5",
+  "generadoEn": "2026-12-03T13:39:52.199Z",
+  "fuenteCriterios": "docs\\historias\\E2.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA1 desbloquear mi reserva vigente inicia el préstamo",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA2 desbloquear a los 9 minutos de la reserva se acepta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA3 desbloquear una reserva caducada por el proceso devuelve RESERVA_CADUCADA",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA4 desbloquear fuera de servicio se rechaza aunque la reserva siga vigente",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA5 desbloquear una reserva de otro usuario se rechaza (VEHICULO_NO_DISPONIBLE)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA6 un usuario bloqueado no puede desbloquear (USUARIO_BLOQUEADO)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA7 con un préstamo en curso no se puede desbloquear otro vehículo (PRESTAMO_ACTIVO)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA8 un patinete reservado con 19 % de batería no se desbloquea (BATERIA_INSUFICIENTE)",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA9 una reserva vencida se rechaza aunque el proceso de mantenimiento no haya corrido",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA10 a los 10 minutos justos la reserva ya está caducada (valor límite)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA11 si fallan R5 y R6 se devuelve la primera de la tabla (BATERIA_INSUFICIENTE)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-5] POST /api/vehiculos/:id/desbloquear con reserva [US-5] CA12 la caducidad solo afecta al titular de la reserva",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "e09ccc7bfc4a029a07f159dd6999459b961fcb91",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/recargo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/reserva-vehiculo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/bloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/bonos.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/cuenta.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion-libre.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-cola.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-estado.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-reportar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-resolver.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/mantenimiento.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/panel.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-recoger-recargar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo-reponer-retirar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/recoger.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/reservas.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/tareas-cola.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/tareas-completar-recoger.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/tareas-completar-reponer.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/tareas-tomar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/zonas.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "CUPO_OPERARIO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\tareas.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FUERA_DE_SERVICIO",
+      "ficheros": [
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
+        "apps\\api\\src\\application\\tareas.ts",
+        "apps\\api\\src\\domain\\tareas.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts",
+        "apps\\api\\src\\http\\reservas.test.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ES_TITULAR",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\cuenta.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\reservas.ts",
+        "apps\\api\\src\\application\\tareas.ts",
+        "apps\\api\\src\\application\\zonas.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    },
+    {
+      "codigo": "ROL_NO_AUTORIZADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\zonas.ts",
+        "apps\\api\\src\\domain\\tareas.ts"
+      ]
+    },
+    {
+      "codigo": "VEHICULO_NO_DISPONIBLE",
+      "ficheros": [
+        "apps\\api\\src\\application\\recogida.ts",
+        "apps\\api\\src\\application\\tareas.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "CUPO_OPERARIO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULOS_INSUFICIENTES",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 296,
+      "pasados": 296,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}

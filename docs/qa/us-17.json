@@ -1,0 +1,307 @@
+{
+  "historia": "US-17",
+  "generadoEn": "2026-12-03T11:54:30.458Z",
+  "fuenteCriterios": "docs\\historias\\E4.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8",
+    "CA9",
+    "CA10",
+    "CA11",
+    "CA12",
+    "CA13",
+    "CA14",
+    "CA15"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA1 descripción de 3 caracteres se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA2 descripción de 4 caracteres se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA3 descripción de 5 caracteres se acepta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA4 descripción de 200 caracteres se acepta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA5 descripción de 201 caracteres se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA6 BATERIA sobre una bici se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA7 BATERIA sobre un patinete se acepta como LEVE",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA8 el mismo tipo sobre el mismo vehículo con una incidencia suya sin resolver se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA9": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA9 el mismo tipo cuando la anterior ya está RESUELTA se acepta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA10": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA10 otro tipo sobre el mismo vehículo no es duplicada",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA11": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA11 el mismo tipo reportado por otro usuario no es duplicada",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA12": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA12 la quinta incidencia del día de u1 se acepta",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA13": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA13 la sexta incidencia del día de u1 se rechaza",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA14": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA14 el límite diario se reinicia al cambiar de día",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA15": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA15 una incidencia LEVE no cambia el estado del vehículo",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-17] POST /api/vehiculos/:id/incidencias [US-17] CA16 si fallan varias reglas, se devuelve la primera de la tabla",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "938a265202b110b5eff3da5df041f0e2bb70f6dc",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/recargo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/mantenimiento.test.ts",
+        "de": "origin/us-8-caducar-reservas-y-marcar-prestamos"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 121,
+      "pasados": 121,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
