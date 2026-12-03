@@ -13,6 +13,6 @@ const here = dirname(fileURLToPath(import.meta.url));
 const dbPath = resolve(here, '../data/bicicampus.db');
 mkdirSync(dirname(dbPath), { recursive: true });
 
-createApp({ db: abrirBaseDeDatos(dbPath) }).listen(PORT, HOST, () => {
+createApp({ db: abrirBaseDeDatos(dbPath), ahora: () => new Date() }).listen(PORT, HOST, () => {
   console.log(`API escuchando en http://${HOST}:${PORT}/api`);
 });
