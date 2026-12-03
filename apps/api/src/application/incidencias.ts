@@ -1,8 +1,9 @@
-// Casos de uso de incidencias: reportar (US-17), consultar la cola (US-19) y cambiar de estado (US-20). Leen el estado,
-// llaman al dominio y guardan.
+// Casos de uso de incidencias: reportar (US-17), consultar la cola (US-19), cambiar de estado (US-20) y resolver
+// (US-21). Leen el estado, llaman al dominio y guardan.
 import { randomUUID } from 'node:crypto';
-import type { TipoVehiculo } from '../domain/estaciones.js';
+import type { EstadoVehiculo, TipoVehiculo } from '../domain/estaciones.js';
 import {
+  efectoResolver,
   gravedadDe,
   normalizarDescripcion,
   ordenarCola,
@@ -137,12 +138,16 @@ export type ResultadoCambioEstado =
   | { ok: true; incidencia: Incidencia }
   | { ok: false; code: 'ROL_NO_AUTORIZADO' | 'TRANSICION_INVALIDA' | 'NO_ENCONTRADO' | 'PETICION_INVALIDA' };
 
-/** US-20: el OPERARIO avanza el estado de una incidencia. Primero el rol (R8) y después la transición (R9). */
+/**
+ * US-20: el OPERARIO avanza el estado de una incidencia. Primero el rol (R8) y después la transición (R9).
+ * US-21: al pasar a RESUELTA se guarda resueltaEn y se aplica E4 R11 al vehículo, en la misma transacción.
+ */
 export function cambiarEstadoIncidencia(
   db: Db,
   incidenciaId: string,
   usuarioId: string,
   nuevo: EstadoIncidencia,
+  now: Date,
 ): ResultadoCambioEstado {
   const rol = rolDe(db, usuarioId);
   if (!rol) return { ok: false, code: 'PETICION_INVALIDA' };
@@ -156,7 +161,27 @@ export function cambiarEstadoIncidencia(
   const error = validarTransicion(fila.estado, nuevo);
   if (error) return { ok: false, code: error };
 
-  // Pasar a EN_REPARACION no toca el vehículo. Los efectos de RESUELTA (resueltaEn, vehículo, batería) son de US-21.
-  db.prepare('UPDATE incidencia SET estado = ? WHERE id = ?').run(nuevo, incidenciaId);
-  return { ok: true, incidencia: { ...aIncidencia(fila), estado: nuevo } };
+  // Pasar a EN_REPARACION no toca el vehículo (US-20).
+  if (nuevo !== 'RESUELTA') {
+    db.prepare('UPDATE incidencia SET estado = ? WHERE id = ?').run(nuevo, incidenciaId);
+    return { ok: true, incidencia: { ...aIncidencia(fila), estado: nuevo } };
+  }
+
+  // US-21 (E4 R11): el vehículo conserva su estación (estacion_id); solo cambian su estado y su batería.
+  const vehiculo = db.prepare('SELECT tipo, estado FROM vehiculo WHERE id = ?').get(fila.vehiculo_id) as {
+    tipo: TipoVehiculo;
+    estado: EstadoVehiculo;
+  };
+  const otras = db
+    .prepare('SELECT gravedad, estado FROM incidencia WHERE vehiculo_id = ? AND id <> ?')
+    .all(fila.vehiculo_id, incidenciaId) as Array<{ gravedad: Gravedad; estado: EstadoIncidencia }>;
+  const efecto = efectoResolver(vehiculo, fila, otras);
+  const resueltaEn = now.toISOString();
+
+  db.transaction(() => {
+    db.prepare("UPDATE incidencia SET estado = 'RESUELTA', resuelta_en = ? WHERE id = ?").run(resueltaEn, incidenciaId);
+    if (efecto.vehiculoEstado) db.prepare('UPDATE vehiculo SET estado = ? WHERE id = ?').run(efecto.vehiculoEstado, fila.vehiculo_id);
+    if (efecto.bateria !== undefined) db.prepare('UPDATE vehiculo SET bateria = ? WHERE id = ?').run(efecto.bateria, fila.vehiculo_id);
+  })();
+  return { ok: true, incidencia: { ...aIncidencia(fila), estado: 'RESUELTA', resueltaEn } };
 }
