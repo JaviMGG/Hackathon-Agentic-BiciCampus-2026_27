@@ -127,4 +127,29 @@ describe('[US-18] incidencia GRAVE sobre un vehículo reservado o en uso', () =>
     expect(res.status).toBe(409);
     expect(res.body.code).toBe('VEHICULO_NO_DISPONIBLE');
   });
+
+  it('[US-18] CA9 devolver en zona libre tras una GRAVE del titular no cobra el viaje y deja el patinete AVERIADO en la zona', async () => {
+    // P-002 EN_USO con un préstamo EN_CURSO de u1 iniciado a las 09:00 (sin incidencia: 50 + 15 × 22 + 100 de recargo libre).
+    db.prepare("UPDATE vehiculo SET estado = 'EN_USO', estacion_id = NULL WHERE id = 'P-002'").run();
+    db.prepare(
+      `INSERT INTO prestamo (id, codigo, vehiculo_id, usuario_id, estacion_origen_id, estacion_destino_id,
+         inicio, fin, minutos, estado, excedido)
+       VALUES ('pr02', 'BC-PR02', 'P-002', 'u1', 'ST-01', NULL, ?, NULL, NULL, 'EN_CURSO', 0)`,
+    ).run(new Date(dia('09:00:00')).toISOString());
+    await reportar(dia('09:10:00'), 'P-002', 'u1', 'FRENOS', 'Freno delantero sin respuesta');
+
+    const res = await request(appA(dia('09:22:00'))).post('/api/prestamos/pr02/devolver').send({ usuarioId: 'u1', zonaId: 'Z-01' });
+
+    expect(res.status).toBe(200);
+    expect(db.prepare("SELECT estado, importe_cent AS importe, recargo_cent AS recargo FROM prestamo WHERE id = 'pr02'").get()).toEqual({
+      estado: 'FINALIZADO',
+      importe: 0,
+      recargo: 0,
+    });
+    expect(db.prepare("SELECT estado, estacion_id AS estacion, zona_id AS zona FROM vehiculo WHERE id = 'P-002'").get()).toEqual({
+      estado: 'AVERIADO',
+      estacion: null,
+      zona: 'Z-01',
+    });
+  });
 });
