@@ -74,6 +74,18 @@ function estilo(s = '') {
   return e;
 }
 
+// Paleta oscura para proyectar: los drawio se editan en claro y al convertirlos se pasan a oscuro.
+const OSCURO = {
+  '#d5e8d4': '#10281a', '#82b366': '#5cc27a', // script
+  '#dae8fc': '#11243d', '#6c8ebf': '#6ea6f0', // IA
+  '#f8cecc': '#3a1412', '#b85450': '#f07f78', // persona y vueltas atrás
+  '#fff2cc': '#33290b', '#d6b656': '#e8c160', // CR
+  '#f5f5f5': '#1a2531', '#666666': '#93a4b5', // inicio, fin y «siguiente historia»
+  '#999999': '#5f6c79', '#888888': '#7d8a98',
+  '#333333': '#c6d1db', '#1a1a1a': '#eef2f6',
+};
+const oscuro = (c) => OSCURO[String(c).toLowerCase()] ?? c;
+
 function drawioASvg(xml) {
   const celdas = [];
   for (const m of xml.matchAll(/<mxCell\b([^>]*?)(?:\/>|>([\s\S]*?)<\/mxCell>)/g)) {
@@ -109,17 +121,18 @@ function drawioASvg(xml) {
 
   for (const v of vertices) {
     const { e } = v;
-    const relleno = e.fillColor && e.fillColor !== 'none' ? e.fillColor : 'none';
-    const trazo = e.strokeColor || '#333333';
+    const relleno = e.fillColor && e.fillColor !== 'none' ? oscuro(e.fillColor) : 'none';
+    const trazo = oscuro(e.strokeColor || '#333333');
+    const sombra = relleno === 'none' ? '' : ' filter="url(#sombra)"';
     const grosor = e.strokeWidth || 1;
     const discontinua = e.dashed === '1' ? ' stroke-dasharray="6 4"' : '';
     if (e.ellipse) {
-      out.push(`<ellipse cx="${v.x + v.w / 2}" cy="${v.y + v.h / 2}" rx="${v.w / 2}" ry="${v.h / 2}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor}"${discontinua}/>`);
+      out.push(`<ellipse cx="${v.x + v.w / 2}" cy="${v.y + v.h / 2}" rx="${v.w / 2}" ry="${v.h / 2}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor * 1.4}"${discontinua}${sombra}/>`);
     } else if (!e.text) {
-      const r = e.rounded === '1' ? Math.min(10, v.h * 0.15) : 0;
-      out.push(`<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" rx="${r}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor}"${discontinua}/>`);
+      const r = e.rounded === '1' ? Math.min(12, v.h * 0.22) : 0;
+      out.push(`<rect x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}" rx="${r}" fill="${relleno}" stroke="${trazo}" stroke-width="${grosor * 1.4}"${discontinua}${sombra}/>`);
     }
-    const color = e.fontColor || '#1a1a1a';
+    const color = oscuro(e.fontColor || '#1a1a1a');
     const tam = e.fontSize || 12;
     out.push(
       `<foreignObject x="${v.x}" y="${v.y}" width="${v.w}" height="${v.h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt" style="color:${color};font-size:${tam}px"><div>${v.valor}</div></div></foreignObject>`,
@@ -159,11 +172,11 @@ function drawioASvg(xml) {
       const sale = e.exitX === '0' || e.exitX === '1' ? 'h' : 'v';
       pts = [p0, sale === 'h' ? { x: p1.x, y: p0.y } : { x: p0.x, y: p1.y }, p1];
     }
-    const trazo = e.strokeColor || '#333333';
+    const trazo = oscuro(e.strokeColor || '#333333');
     colores.add(trazo);
     const flecha = e.endArrow === 'none' ? '' : ` marker-end="url(#fl-${trazo.slice(1)})"`;
     const discontinua = e.dashed === '1' ? ' stroke-dasharray="6 4"' : '';
-    out.push(`<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="${trazo}" stroke-width="1.3"${discontinua}${flecha}/>`);
+    out.push(`<polyline points="${pts.map((p) => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="${trazo}" stroke-width="1.7"${discontinua}${flecha}/>`);
 
     if (a.valor) {
       // Etiqueta en el punto medio del recorrido, como hace drawio.
@@ -177,7 +190,7 @@ function drawioASvg(xml) {
       const w = 130;
       const h = 30;
       out.push(
-        `<foreignObject x="${m.x - w / 2}" y="${m.y - h / 2}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt"><span class="dio-etq" style="color:${e.fontColor || '#333'};font-size:${e.fontSize || 11}px">${a.valor}</span></div></foreignObject>`,
+        `<foreignObject x="${m.x - w / 2}" y="${m.y - h / 2}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="dio-txt"><span class="dio-etq" style="color:${oscuro(e.fontColor || '#333333')};font-size:${e.fontSize || 11}px">${a.valor}</span></div></foreignObject>`,
       );
     }
   }
@@ -185,7 +198,7 @@ function drawioASvg(xml) {
   const marcadores = [...colores]
     .map((c) => `<marker id="fl-${c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`)
     .join('');
-  return `<svg class="dio" viewBox="${minX} ${minY} ${maxX - minX} ${maxY - minY}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del flujo /ciclo"><defs>${marcadores}</defs>${out.join('')}</svg>`;
+  return `<svg class="dio" viewBox="${minX} ${minY} ${maxX - minX} ${maxY - minY}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama del flujo /ciclo"><defs>${marcadores}<filter id="sombra" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".55"/></filter></defs>${out.join('')}</svg>`;
 }
 
 const svg = (f) => (existsSync(f) ? drawioASvg(readFileSync(f, 'utf8')) : (aviso(`no existe ${f}`), '<p>Sin diagrama</p>'));
@@ -230,7 +243,7 @@ const diapositivas = [
   ),
   diapoDiagrama(
     'v2',
-    'v2 · Quitamos la puerta 1 (ADR-010)',
+    'v2 · Quitamos la aprobación de historias (ADR-010)',
     'Nacho. El stakeholder pidió quitar la aprobación de historias, que era el principal atasco: el refinado de criterios pasó a /spec. Cada paso tiene responsable y cada vuelta atrás tiene tope; si se agota, para y decide una persona.',
   ),
   diapoDiagrama(
@@ -259,8 +272,9 @@ const diapositivas = [
         <div class="kpi"><div class="big">${esc(costeTotal)} $</div><p>coste total ${etiquetaCoste}</p></div>
         <div class="kpi"><div class="big">${esc(costeHist)} $</div><p>por historia ${etiquetaCoste}</p></div>
       </div>
+      <blockquote class="cita">«Creo que la mayoría de la gente subestima lo radical que puede llegar a ser el lado positivo de la IA, igual que subestima lo graves que pueden ser los riesgos.»<cite>Dario Amodei · <i>Machines of Loving Grace</i>, 2024 (traducción)</cite></blockquote>
       <p class="fuente">Presupuesto: 50 $ por persona. Si una cifra no está en <code>cifras.md</code>, no se dice.</p>`,
-    notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar.',
+    notas: 'Héctor · tramo 4 · 1 min. Leer solo lo que hay en pantalla. Regenerar con npm run evidencias && npm run pitch justo antes de congelar. Cierre con la cita de Amodei: por eso el sistema tiene puertas humanas y topes; el potencial es enorme y los riesgos también.',
   },
 ];
 
@@ -284,12 +298,12 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .evento{color:var(--ocre);letter-spacing:.1em;text-transform:uppercase;font-size:15px}
 .lema{font-size:26px;line-height:1.4;color:#cfd8e1;max-width:900px}.equipo{margin-top:36px;font-size:20px;color:var(--suave)}
 .pie-portada{position:absolute;bottom:40px;font-size:15px;color:var(--suave)}
-.dio-marco{flex:1;min-height:0;background:#fff;border-radius:12px;padding:8px;display:flex;justify-content:center}
+.dio-marco{flex:1;min-height:0;background:radial-gradient(ellipse at 50% -10%,#16273a 0,#0b1219 62%);border:1px solid #ffffff17;border-radius:14px;padding:10px;display:flex;justify-content:center;box-shadow:0 18px 40px #0008}
 .dio{height:100%;width:auto;max-width:100%}
 .video{padding:30px 40px 34px}.video h2{font-size:26px;margin-bottom:8px}.video .fuente{margin-top:6px}
 .video-marco{flex:1;min-height:0;display:flex;justify-content:center}.video-marco video{height:100%;max-width:100%;border-radius:12px;background:#000}
 .dio-txt{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;font-family:system-ui,sans-serif;padding:2px 4px}
-.dio-etq{background:#fff;padding:0 3px;line-height:1.15}
+.dio-etq{background:#0d1620;padding:0 4px;border-radius:4px;line-height:1.15}
 .diagrama{padding:30px 40px 34px}.diagrama h2{font-size:26px;margin-bottom:8px}.diagrama .fuente{margin-top:6px}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .col{background:var(--panel);border:1px solid #ffffff14;border-top-width:4px;border-radius:12px;padding:18px 20px;border-top:4px solid}.col p{font-size:17px;color:#cfd8e1;line-height:1.45;margin:6px 0 0}
@@ -316,7 +330,8 @@ code{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:.88em;b
 .galeria{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
 .galeria figure{min-height:0;margin:0;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
 .galeria img{width:100%;height:0;flex:1;min-height:0;object-fit:cover;object-position:top}.galeria figcaption{font-size:13px;color:var(--suave);padding:6px 10px;text-transform:capitalize}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cita{margin:30px auto 0;max-width:1000px;font-size:23px;line-height:1.45;font-style:italic;color:var(--txt);border-left:4px solid var(--ocre);padding:4px 0 4px 24px}.cita cite{display:block;margin-top:12px;font-size:15px;font-style:normal;letter-spacing:.04em;color:var(--ocre)}
 .kpi{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:28px 24px}.kpi p{margin:6px 0 0;color:var(--suave);font-size:19px}.kpi .big{font-size:64px}
 .parcial{display:block;margin-top:6px;color:var(--rojo);font-size:13px;font-weight:600}
 .lecciones{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lecciones div{background:var(--panel);border:1px solid #ffffff14;border-radius:12px;padding:20px 22px}.lecciones{margin-bottom:22px}
