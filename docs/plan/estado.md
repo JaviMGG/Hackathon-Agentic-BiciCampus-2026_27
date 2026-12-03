@@ -10,7 +10,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | Épica | Estado     | Historias         | Notas |
 |-------|------------|-------------------|-------|
 | E0    | descargada | —                 |       |
-| E1    | publicada  | US-1–US-3         |  |
+| E1    | cerrada    | US-1–US-3         | Auditor de seguridad pendiente (JaviMGG) |
 | E2    | publicada  | US-4–US-8         |  |
 | E3    | publicada  | US-12–US-16       | Issues #40–#44 |
 | E4    | publicada  | US-17–US-22       | Issues #66–#71 (sin puerta 1, ADR-010) |
@@ -20,8 +20,8 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | Historia | Issue | Épica | Estado | Rama | Siguiente paso | Dueño |
 |----------|-------|-------|--------|------|----------------|-------|
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
-| US-2 | #10 | E1 | revisada | us-2-impl-no-encontrado | puerta 3: fusionar PR (otra persona) | — |
-| US-3 | #11 | E1 | revisada | us-3-buscar-vehiculos-con-filtros-combinables | puerta 3: una persona acepta y fusiona la PR | — |
+| US-2 | #10 | E1 | fusionada | us-2-impl-no-encontrado | — | — |
+| US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
 | US-4 | #18 | E2 | aprobada | us-4-reservar-un-vehiculo | /spec US-4 | — |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
