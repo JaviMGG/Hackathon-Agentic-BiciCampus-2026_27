@@ -15,6 +15,7 @@ const Cuerpo = z.object({
 const MENSAJES = {
   ROL_NO_AUTORIZADO: 'Solo un OPERARIO puede recoger vehículos',
   NO_ENCONTRADO: 'Vehículo no encontrado',
+  VEHICULO_NO_DISPONIBLE: 'Solo se puede recoger un vehículo que está fuera de estación',
   ESTACION_NO_OPERATIVA: 'La estación no existe o no está activa',
   ESTACION_LLENA: 'La estación no tiene docks libres',
   PETICION_INVALIDA: 'Hacen falta un usuario válido y una estación',
