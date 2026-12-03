@@ -26,7 +26,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | aprobada | us-6-desbloquear-un-vehiculo-disponible-sin | /spec US-6 | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
-| US-8 | #22 | E2 | spec | us-8-caducar-reservas-y-marcar-prestamos | puerta 2: revisar spec | — |
+| US-8 | #22 | E2 | spec-aprobada | us-8-caducar-reservas-y-marcar-prestamos | /implementar US-8 | — |
 | US-9 | #25 | CR1 | aprobada | us-9-devolver-un-patinete-en-zona | /spec US-9 | — |
 | US-10 | #26 | CR1 | aprobada | us-10-crear-zonas-de-devolucion-libre | /spec US-10 | — |
 | US-11 | #27 | CR1 | aprobada | us-11-recoger-un-vehiculo-fuera-de | /spec US-11 | — |
