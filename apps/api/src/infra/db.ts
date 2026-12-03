@@ -148,6 +148,11 @@ export function sembrarE1(db: Db): void {
     insertarZona.run('Z-01', 'Explanada del Ágora', 'LIBRE');
     insertarZona.run('Z-02', 'Paseo peatonal del Rectorado', 'PROHIBIDA');
     insertarZona.run('Z-03', 'Aparcamiento ETSID', 'LIBRE');
+
+    // Usuarios de E0 (u1–u5): forman parte de la semilla base, porque préstamos, incidencias y tareas apuntan a
+    // ellos (FK) y los roles salen de esta tabla (US-22). OR IGNORE: si ya existen, sembrarE2 es quien los reinicia.
+    const insertarUsuario = db.prepare('INSERT OR IGNORE INTO usuario (id, nombre, rol) VALUES (?, ?, ?)');
+    for (const [id, nombre, rol] of USUARIOS) insertarUsuario.run(id, nombre, rol);
   })();
 }
 
