@@ -228,17 +228,22 @@ export function devolverEnZona(
   const fin = now.toISOString();
 
   // Mismo cobro que en estación, con el recargo de devolución libre (CR1 C5); E4 R7 también lo anula.
-  const cobro = cobroDeDevolucion(db, prestamo, vehiculo.tipo, incidenciasDelVehiculo(db, prestamo.vehiculoId), now, true);
+  const incidencias = incidenciasDelVehiculo(db, prestamo.vehiculoId);
+  const cobro = cobroDeDevolucion(db, prestamo, vehiculo.tipo, incidencias, now, true);
+  // E4 R5 en zona (US-18 CA9): con una GRAVE sin resolver queda AVERIADO en la zona, no FUERA_DE_ESTACION,
+  // para que la recogida (US-11) no lo devuelva a servicio.
+  const estadoFinal = estadoTrasDevolver(incidencias) === 'AVERIADO' ? 'AVERIADO' : 'FUERA_DE_ESTACION';
 
-  // CR1 C4: el préstamo se cierra con su zona y el patinete queda FUERA_DE_ESTACION en ella, sin estación ni dock
-  // (E2 R11: batería rebajada). E4 R5 solo cambia DISPONIBLE por AVERIADO; en zona no hay DISPONIBLE que cambiar.
+  // CR1 C4: el préstamo se cierra con su zona y el patinete se queda en ella, sin estación ni dock
+  // (E2 R11: batería rebajada).
   db.transaction(() => {
     db.prepare(
       `UPDATE prestamo SET estado = 'FINALIZADO', fin = ?, estacion_destino_id = NULL, zona_destino_id = ?, minutos = ?,
          excedido = ?, importe_cent = ?, recargo_cent = ?, bono_aplicado = ?
        WHERE id = ?`,
     ).run(fin, zonaId, minutos, excedido ? 1 : 0, cobro.importeCent, cobro.recargoCent, cobro.bonoAplicado, prestamo.id);
-    db.prepare("UPDATE vehiculo SET estado = 'FUERA_DE_ESTACION', estacion_id = NULL, zona_id = ?, bateria = ? WHERE id = ?").run(
+    db.prepare('UPDATE vehiculo SET estado = ?, estacion_id = NULL, zona_id = ?, bateria = ? WHERE id = ?').run(
+      estadoFinal,
       zonaId,
       bateriaTrasDevolver(vehiculo.bateria, minutos),
       prestamo.vehiculoId,
