@@ -148,26 +148,91 @@ function shaSpec(id) {
   return null;
 }
 
+const lineas = (texto) =>
+  texto
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/**
+ * Ramas en origin de las demás historias (columna Rama de docs/plan/estado.md). Excluye la rama propia
+ * de la fila y la rama actual, para no perdonar nunca los commits de la historia que se verifica.
+ */
+function ramasDeOtrasHistorias(id) {
+  let texto;
+  try {
+    texto = fs.readFileSync(path.join(RAIZ, 'docs', 'plan', 'estado.md'), 'utf8');
+  } catch {
+    return [];
+  }
+  const filas = texto
+    .split('\n')
+    .map((l) => l.split('|').map((c) => c.trim()))
+    .filter((c) => /^US-\d+$/.test(c[1] ?? ''));
+  const propias = new Set(filas.filter((c) => c[1] === id).map((c) => c[5]));
+  propias.add(run('git', ['rev-parse', '--abbrev-ref', 'HEAD']).stdout.trim());
+  const remotas = new Set(lineas(run('git', ['for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin']).stdout));
+  const ramas = new Set();
+  for (const c of filas) {
+    if (c[1] === id || propias.has(c[5])) continue;
+    if (remotas.has(`origin/${c[5]}`)) ramas.add(`origin/${c[5]}`);
+  }
+  return [...ramas].sort();
+}
+
 function testsIntactos(id) {
   const sha = shaSpec(id);
   if (!sha) {
     return { specSha: null, ok: false, motivo: `no hay commit spec(${id}) en HEAD`, modificados: [] };
   }
-  // Solo cuentan commits propios de la rama: se excluyen merges y lo que ya está en origin/main
-  // (tests heredados de otras historias). Sin origin/main, se compara el diff completo.
+  const sinCommit = lineas(run('git', ['diff', '--name-only', 'HEAD', '--', ...GLOB_TESTS]).stdout);
+  // Sin origin/main, se compara el diff completo.
   const hayMain = run('git', ['rev-parse', '--verify', '--quiet', 'origin/main']).code === 0;
-  const desdeSpec = hayMain
-    ? run('git', ['log', '--no-merges', '--name-only', '--pretty=format:', `${sha}..HEAD`, '--not', 'origin/main', '--', ...GLOB_TESTS])
-    : run('git', ['diff', '--name-only', `${sha}..HEAD`, '--', ...GLOB_TESTS]);
-  const sinCommit = run('git', ['diff', '--name-only', 'HEAD', '--', ...GLOB_TESTS]);
-  const modificados = [...new Set([...desdeSpec.stdout.split('\n'), ...sinCommit.stdout.split('\n')])]
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .sort();
+  if (!hayMain) {
+    const diff = lineas(run('git', ['diff', '--name-only', `${sha}..HEAD`, '--', ...GLOB_TESTS]).stdout);
+    const modificados = [...new Set([...diff, ...sinCommit])].sort();
+    return { specSha: sha, ok: modificados.length === 0, modificados };
+  }
+
+  // Cuentan los commits desde la spec que no están en origin/main (lo de main ya pasó sus puertas). Se excluyen
+  // los merges. Una historia que depende de otra aún sin fusionar trae su rama con un merge; esos commits los
+  // cubren la puerta 2 y el verificar de la otra historia. Se perdona un commit solo si cumple las tres:
+  //   1. no está en la cadena de primeros padres de HEAD (no se hizo en esta rama: llegó por un merge);
+  //   2. está en la rama de otra historia de estado.md;
+  //   3. no toca un test con la etiqueta [US-n] de esta historia.
+  const rango = [`${sha}..HEAD`, '--not', 'origin/main'];
+  const directos = new Set(lineas(run('git', ['rev-list', '--no-merges', '--first-parent', ...rango]).stdout));
+  const otras = ramasDeOtrasHistorias(id);
+  const enOtras = otras.length
+    ? new Set(lineas(run('git', ['rev-list', '--no-merges', ...otras, '--not', 'origin/main']).stdout))
+    : new Set();
+
+  const log = run('git', ['log', '--no-merges', '--name-only', '--format=%x01%H', ...rango, '--', ...GLOB_TESTS]).stdout;
+  const etiqueta = `[${id}]`;
+  const tocaEstaHistoria = (f) => {
+    try {
+      return fs.readFileSync(path.join(RAIZ, f), 'utf8').includes(etiqueta);
+    } catch {
+      return false; // borrado: si era de esta historia, la puerta de criterios lo detecta
+    }
+  };
+  const modificados = new Set(sinCommit);
+  const heredados = new Set();
+  for (const bloque of log.split('\x01').filter((b) => b.trim())) {
+    const [commit, ...ficheros] = lineas(bloque);
+    const deOtraHistoria = !directos.has(commit) && enOtras.has(commit);
+    for (const f of ficheros) {
+      if (deOtraHistoria && !tocaEstaHistoria(f)) heredados.add(f);
+      else modificados.add(f);
+    }
+  }
+  for (const f of modificados) heredados.delete(f);
   return {
     specSha: sha,
-    ok: modificados.length === 0,
-    modificados,
+    ok: modificados.size === 0,
+    modificados: [...modificados].sort(),
+    // Tests de otras historias que llegan con su rama sin fusionar: no cuentan, pero quedan a la vista.
+    heredadosDeOtrasHistorias: [...heredados].sort(),
   };
 }
 
