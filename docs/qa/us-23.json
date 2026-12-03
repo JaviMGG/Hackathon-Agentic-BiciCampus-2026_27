@@ -1,6 +1,6 @@
 {
   "historia": "US-23",
-  "generadoEn": "2026-12-03T09:15:36.855Z",
+  "generadoEn": "2026-12-03T11:28:31.255Z",
   "fuenteCriterios": "docs\\historias\\CR2.md",
   "veredicto": "PASA",
   "puertas": {
@@ -132,7 +132,21 @@
   "testsIntactosDesdeSpec": {
     "specSha": "8ec814431b97c15ae0a145591f1043b5778104f9",
     "ok": true,
-    "modificados": []
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      }
+    ]
   },
   "codigosDesconocidos": [],
   "codigosUsados": [
@@ -159,6 +173,7 @@
     {
       "codigo": "NO_ENCONTRADO",
       "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
         "apps\\api\\src\\http\\estaciones-ficha.test.ts",
         "apps\\api\\src\\http\\estaciones.ts"
       ]
@@ -167,6 +182,7 @@
       "codigo": "PETICION_INVALIDA",
       "ficheros": [
         "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
         "apps\\api\\src\\http\\vehiculos.ts"
       ]
     }
@@ -210,8 +226,8 @@
     {
       "workspace": "apps\\api",
       "exitCode": 0,
-      "total": 74,
-      "pasados": 74,
+      "total": 93,
+      "pasados": 93,
       "fallidos": 0
     },
     {
