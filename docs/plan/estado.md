@@ -43,7 +43,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-22 | #71 | E4 | revisada | us-22-consultar-el-panel-de-flota | puerta 3: fusionar PR #90 (otra persona, --merge, en orden del tren) | 2026-12-03 |
 | US-23 | #75 | CR2 | revisada | us-23-ejecutar-el-proceso-de-rebalanceo | puerta 3: fusionar PR | — |
 | US-24 | #76 | CR2 | revisada | us-24-generar-tareas-de-reposicion-y | puerta 3: fusionar PR #84 (otra persona, --merge, en orden del tren) | 2026-12-03 |
-| US-25 | #77 | CR2 | bloqueada | us-25-generar-tareas-de-recogida-y | fusionar #83 y #84, merge de main, verificar y revisor | — |
+| US-25 | #77 | CR2 | verificada | us-25-generar-tareas-de-recogida-y | revisor US-25 | 2026-12-03 |
 | US-26 | #78 | CR2 | aprobada | us-26-consultar-la-cola-de-tareas | /spec US-26 | — |
 | US-27 | #79 | CR2 | aprobada | us-27-tomar-una-tarea | /spec US-27 | — |
 | US-28 | #80 | CR2 | aprobada | us-28-completar-una-tarea-de-reposicion | /spec US-28 | — |
@@ -51,7 +51,6 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 
 ## Bloqueos
 
-- US-25: `verificar` FALLA solo en `testsIntactos` (los tests de US-23 y US-24 llegan con el merge de la rama de US-24, aún fuera de `main`). Código sin hallazgos (`docs/qa/us-25.md`). Decide: una persona (fusionar #83 y #84, o ajustar `verificar.js`).
 
 <!-- - US-n: motivo · quién decide -->
 - US-11: el revisor rechaza (2 vueltas) porque recoger un vehículo que no está FUERA_DE_ESTACION no tiene criterio: el código ya responde 409 VEHICULO_NO_DISPONIBLE, falta añadir el escenario y su test a la spec y aprobarlo en la puerta 2 · equipo (coach para el código)
