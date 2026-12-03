@@ -1,0 +1,260 @@
+{
+  "historia": "US-10",
+  "generadoEn": "2026-12-03T12:29:58.270Z",
+  "fuenteCriterios": "docs\\historias\\CR1.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-10] POST y GET /api/zonas [US-10] CA1 el GESTOR crea una zona de tipo LIBRE",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-10] POST y GET /api/zonas [US-10] CA2 un USUARIO no puede crear zonas (ROL_NO_AUTORIZADO)",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-10] POST y GET /api/zonas [US-10] CA3 las tres zonas sembradas existen con su tipo",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA4 el GESTOR crea una zona de tipo PROHIBIDA",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA5 un OPERARIO tampoco puede crear zonas (ROL_NO_AUTORIZADO)",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA6 una zona creada aparece al consultar las zonas",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA7 un tipo de zona desconocido se rechaza con PETICION_INVALIDA",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA8 una zona sin nombre se rechaza con PETICION_INVALIDA",
+      "estado": "passed"
+    },
+    {
+      "nombre": "[US-10] POST y GET /api/zonas [US-10] CA9 una petición sin usuario válido se rechaza con PETICION_INVALIDA",
+      "estado": "passed"
+    }
+  ],
+  "testsIntactosDesdeSpec": {
+    "specSha": "bc1f835bf080c82dfb07a9f9394e3c07e1eb9cf6",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/recargo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/bloqueo.test.ts",
+        "de": "origin/us-16-bloquear-al-usuario-tras-dos"
+      },
+      {
+        "fichero": "apps/api/src/http/bonos.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/devolucion.test.ts",
+        "de": "origin/us-16-bloquear-al-usuario-tras-dos"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-cola.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-estado.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-reportar.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/incidencias-resolver.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/mantenimiento.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/panel.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/rebalanceo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ES_TITULAR",
+      "ficheros": [
+        "apps\\api\\src\\application\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\bonos.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\application\\devolucion.ts",
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\zonas.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    },
+    {
+      "codigo": "ROL_NO_AUTORIZADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\incidencias.ts",
+        "apps\\api\\src\\application\\panel.ts",
+        "apps\\api\\src\\application\\zonas.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 185,
+      "pasados": 185,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}

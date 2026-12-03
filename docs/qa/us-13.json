@@ -1,0 +1,178 @@
+{
+  "historia": "US-13",
+  "generadoEn": "2026-12-03T11:29:28.427Z",
+  "fuenteCriterios": "docs\\historias\\E3.md",
+  "veredicto": "PASA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": true,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "E3 R4 · recargo por exceso [US-13] CA1 préstamo de 4 h 20 min excedido suma 5,00 € de recargo",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "E3 R4 · recargo por exceso [US-13] CA2 préstamo de exactamente 4 h 00 min no está excedido",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "E3 R4 · recargo por exceso [US-13] CA3 préstamo de 4 h 01 min está excedido",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "E3 R4 · recargo por exceso [US-13] CA4 el recargo no cuenta para el tope diario",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [],
+  "testsIntactosDesdeSpec": {
+    "specSha": "261be63f1c970987896f4817a8f964c92521d635",
+    "ok": true,
+    "modificados": [],
+    "heredados": [
+      {
+        "fichero": "apps/api/src/app.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/domain/cobro.test.ts",
+        "de": "origin/main"
+      },
+      {
+        "fichero": "apps/api/src/http/desbloqueo.test.ts",
+        "de": "origin/main"
+      }
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\application\\desbloqueo.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 85,
+      "pasados": 85,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}

@@ -135,8 +135,8 @@ function testsPorCriterio(id, criterios, resultados) {
 }
 
 // ---------- 3. Tests intactos desde la spec ----------
-function shaSpec(id) {
-  const r = run('git', ['log', '--format=%H%x09%s', 'HEAD']);
+function shaSpec(id, raiz = RAIZ) {
+  const r = run('git', ['log', '--format=%H%x09%s', 'HEAD'], { cwd: raiz });
   if (r.code !== 0) return null;
   for (const linea of r.stdout.split('\n')) {
     const tab = linea.indexOf('\t');
@@ -148,26 +148,108 @@ function shaSpec(id) {
   return null;
 }
 
-function testsIntactos(id) {
-  const sha = shaSpec(id);
+const lineas = (texto) =>
+  texto
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/**
+ * Ramas en origin de las demás historias (columna Rama de docs/plan/estado.md en HEAD). Excluye la rama
+ * de la propia fila y la rama actual, para no perdonar nunca lo que llega de la historia que se verifica.
+ */
+function ramasDeOtrasHistorias(id, raiz) {
+  const estado = run('git', ['show', 'HEAD:docs/plan/estado.md'], { cwd: raiz });
+  if (estado.code !== 0) return [];
+  const filas = estado.stdout
+    .split('\n')
+    .map((l) => l.split('|').map((c) => c.trim()))
+    .filter((c) => /^US-\d+$/.test(c[1] ?? ''));
+  const propias = new Set(filas.filter((c) => c[1] === id).map((c) => c[5]));
+  propias.add(run('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: raiz }).stdout.trim());
+  const remotas = new Set(
+    lineas(run('git', ['for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin'], { cwd: raiz }).stdout),
+  );
+  const ramas = new Set();
+  for (const c of filas) {
+    if (c[1] === id || propias.has(c[5])) continue;
+    if (remotas.has(`origin/${c[5]}`)) ramas.add(`origin/${c[5]}`);
+  }
+  // Primero las ya mezcladas en HEAD: así cada heredado se atribuye a la rama de la que vino de verdad.
+  const mezcladas = new Set(
+    lineas(run('git', ['for-each-ref', '--merged', 'HEAD', '--format=%(refname:short)', 'refs/remotes/origin'], { cwd: raiz }).stdout),
+  );
+  return [...ramas].sort((a, b) => Number(mezcladas.has(b)) - Number(mezcladas.has(a)) || a.localeCompare(b));
+}
+
+/** Blob de cada fichero en la revisión `rev` (null si no existe allí). Un solo ls-tree por revisión. */
+function blobs(rev, ficheros, raiz) {
+  const mapa = new Map(ficheros.map((f) => [f, null]));
+  if (ficheros.length === 0) return mapa;
+  for (const l of lineas(run('git', ['ls-tree', '-r', rev, '--', ...ficheros], { cwd: raiz }).stdout)) {
+    const tab = l.indexOf('\t'); // "<modo> blob <sha>\t<ruta>"
+    const [, tipo, sha] = l.slice(0, tab).split(' ');
+    if (tipo === 'blob') mapa.set(l.slice(tab + 1), sha);
+  }
+  return mapa;
+}
+
+/**
+ * Los tests no cambian desde la spec. Se comparan árboles (spec contra HEAD), no commits, así que cuenta
+ * cualquier cambio: en un commit, dentro de un merge, renombrados y borrados. Un fichero cambiado solo se
+ * perdona si no es de esta historia y llega tal cual de otro sitio ya revisado:
+ *   - ni en la spec ni en HEAD lleva la etiqueta [US-n] de la historia verificada, y
+ *   - existe en HEAD con el mismo contenido que en origin/main (ya pasó sus puertas) o que en la rama de
+ *     otra historia de estado.md (lo cubren la puerta 2 y el verificar de esa historia).
+ * Lo que no está commiteado cuenta siempre. Ante la duda, la puerta falla.
+ */
+function testsIntactos(id, raiz = RAIZ) {
+  const git = (args) => run('git', args, { cwd: raiz });
+  const sha = shaSpec(id, raiz);
   if (!sha) {
     return { specSha: null, ok: false, motivo: `no hay commit spec(${id}) en HEAD`, modificados: [] };
   }
-  // Solo cuentan commits propios de la rama: se excluyen merges y lo que ya está en origin/main
-  // (tests heredados de otras historias). Sin origin/main, se compara el diff completo.
-  const hayMain = run('git', ['rev-parse', '--verify', '--quiet', 'origin/main']).code === 0;
-  const desdeSpec = hayMain
-    ? run('git', ['log', '--no-merges', '--name-only', '--pretty=format:', `${sha}..HEAD`, '--not', 'origin/main', '--', ...GLOB_TESTS])
-    : run('git', ['diff', '--name-only', `${sha}..HEAD`, '--', ...GLOB_TESTS]);
-  const sinCommit = run('git', ['diff', '--name-only', 'HEAD', '--', ...GLOB_TESTS]);
-  const modificados = [...new Set([...desdeSpec.stdout.split('\n'), ...sinCommit.stdout.split('\n')])]
-    .map((s) => s.trim())
-    .filter(Boolean)
-    .sort();
+  const modificados = new Set(lineas(git(['diff', '--name-only', 'HEAD', '--', ...GLOB_TESTS]).stdout));
+  const cambiados = lineas(git(['diff', '--no-renames', '--name-only', sha, 'HEAD', '--', ...GLOB_TESTS]).stdout);
+  const heredados = [];
+
+  const enSpec = blobs(sha, cambiados, raiz);
+  const enHead = blobs('HEAD', cambiados, raiz);
+  const hayMain = git(['rev-parse', '--verify', '--quiet', 'origin/main']).code === 0;
+  const enMain = hayMain ? blobs('origin/main', cambiados, raiz) : new Map();
+  const etiqueta = `[${id}]`;
+  const leer = (blob) => (blob ? git(['cat-file', '-p', blob]).stdout : '');
+
+  let pendientes = [];
+  for (const f of cambiados) {
+    const head = enHead.get(f);
+    if (head === null || leer(enSpec.get(f)).includes(etiqueta) || leer(head).includes(etiqueta)) {
+      modificados.add(f); // borrado, renombrado o test de esta historia: nunca se perdona
+    } else if (hayMain && head === enMain.get(f)) {
+      heredados.push({ fichero: f, de: 'origin/main' });
+    } else {
+      pendientes.push(f);
+    }
+  }
+  if (hayMain && pendientes.length) {
+    for (const rama of ramasDeOtrasHistorias(id, raiz)) {
+      const enRama = blobs(rama, pendientes, raiz);
+      pendientes = pendientes.filter((f) => {
+        if (enHead.get(f) !== enRama.get(f)) return true;
+        heredados.push({ fichero: f, de: rama });
+        return false;
+      });
+      if (pendientes.length === 0) break;
+    }
+  }
+  for (const f of pendientes) modificados.add(f);
+
   return {
     specSha: sha,
-    ok: modificados.length === 0,
-    modificados,
+    ok: modificados.size === 0,
+    modificados: [...modificados].sort(),
+    // Tests que cambian respecto a la spec pero llegan idénticos de main o de la rama de otra historia.
+    heredados: heredados.sort((a, b) => a.fichero.localeCompare(b.fichero)),
   };
 }
 
@@ -313,4 +395,6 @@ function main() {
   return pasa ? 0 : 1;
 }
 
-process.exitCode = main();
+// Como script, ejecuta la verificación; como módulo, expone testsIntactos para sus tests.
+if (require.main === module) process.exitCode = main();
+module.exports = { testsIntactos };
