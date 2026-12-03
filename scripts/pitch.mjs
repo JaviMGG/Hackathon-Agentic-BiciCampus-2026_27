@@ -77,7 +77,8 @@ function estilo(s = '') {
 // Paleta oscura para proyectar: los drawio se editan en claro y al convertirlos se pasan a oscuro.
 const OSCURO = {
   '#d5e8d4': '#10281a', '#82b366': '#5cc27a', // script
-  '#dae8fc': '#11243d', '#6c8ebf': '#6ea6f0', // IA
+  '#dae8fc': '#11243d', '#6c8ebf': '#6ea6f0', // skill
+  '#e1d5e7': '#2c1c50', '#9673a6': '#bb96f2', // subagente
   '#f8cecc': '#3a1412', '#b85450': '#f07f78', // persona y vueltas atrás
   '#fff2cc': '#33290b', '#d6b656': '#e8c160', // CR
   '#f5f5f5': '#1a2531', '#666666': '#93a4b5', // inicio, fin y «siguiente historia»

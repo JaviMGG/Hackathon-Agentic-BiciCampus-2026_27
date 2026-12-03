@@ -13,7 +13,7 @@
         <mxCell id="n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;1 · Descargar épica&lt;/b&gt;&lt;br&gt;epica.mjs · Nacho" vertex="1">
           <mxGeometry height="50" width="260" x="300" y="130" as="geometry" />
         </mxCell>
-        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;2 · Escribir historias&lt;/b&gt;&lt;br&gt;agente analista · Marcos" vertex="1">
+        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;2 · Escribir historias&lt;/b&gt;&lt;br&gt;agente analista · Marcos" vertex="1">
           <mxGeometry height="50" width="260" x="300" y="210" as="geometry" />
         </mxCell>
         <mxCell id="n3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;3 · Publicar issues&lt;/b&gt;&lt;br&gt;publicar.mjs · Marcos" vertex="1">
@@ -31,7 +31,7 @@
         <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;6 · Verificar&lt;/b&gt;&lt;br&gt;verificar.js · Javier · tests intactos, CA↔test" vertex="1">
           <mxGeometry height="50" width="260" x="300" y="614" as="geometry" />
         </mxCell>
-        <mxCell id="n7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;7 · Revisar&lt;/b&gt;&lt;br&gt;agente revisor · Javier · solo lectura" vertex="1">
+        <mxCell id="n7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;7 · Revisar&lt;/b&gt;&lt;br&gt;agente revisor · Javier · solo lectura" vertex="1">
           <mxGeometry height="50" width="260" x="300" y="694" as="geometry" />
         </mxCell>
         <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="&lt;b&gt;PUERTA 2&lt;/b&gt;&amp;nbsp;· otra persona fusiona el PR" vertex="1">
@@ -49,17 +49,20 @@
         <mxCell id="lg1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Script (0 $)" vertex="1">
           <mxGeometry height="26" width="160" x="30" y="560" as="geometry" />
         </mxCell>
-        <mxCell id="lg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="IA (skill o agente)" vertex="1">
+        <mxCell id="lg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Skill (en la sesión)" vertex="1">
           <mxGeometry height="26" width="160" x="30" y="592" as="geometry" />
         </mxCell>
-        <mxCell id="lg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Persona (puerta)" vertex="1">
+        <mxCell id="lgS" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="Subagente (contexto aislado)" vertex="1">
           <mxGeometry height="26" width="160" x="30" y="624" as="geometry" />
         </mxCell>
+        <mxCell id="lg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Persona (puerta)" vertex="1">
+          <mxGeometry height="26" width="160" x="30" y="656" as="geometry" />
+        </mxCell>
         <mxCell id="lg4" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#b85450;" value="Vuelta atrás (con tope)" vertex="1">
-          <mxGeometry height="22" width="160" x="30" y="656" as="geometry" />
+          <mxGeometry height="22" width="160" x="30" y="688" as="geometry" />
         </mxCell>
         <mxCell id="lg5" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#666666;" value="Si se agota el tope → PARA y decide una persona" vertex="1">
-          <mxGeometry height="34" width="160" x="30" y="680" as="geometry" />
+          <mxGeometry height="34" width="160" x="30" y="712" as="geometry" />
         </mxCell>
         <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" target="n1">
           <mxGeometry relative="1" as="geometry" />

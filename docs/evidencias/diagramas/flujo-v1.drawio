@@ -13,7 +13,7 @@
         <mxCell id="n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;1 · Descargar épica&lt;/b&gt;&lt;br&gt;epica.mjs" vertex="1">
           <mxGeometry height="50" width="240" x="300" y="140" as="geometry" />
         </mxCell>
-        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;2 · Escribir historias&lt;/b&gt;&lt;br&gt;agente analista" vertex="1">
+        <mxCell id="n2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;2 · Escribir historias&lt;/b&gt;&lt;br&gt;agente analista" vertex="1">
           <mxGeometry height="50" width="240" x="300" y="220" as="geometry" />
         </mxCell>
         <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="&lt;b&gt;PUERTA 1&lt;/b&gt; · aprobar historias" vertex="1">
@@ -31,7 +31,7 @@
         <mxCell id="n5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;5 · Implementar&lt;/b&gt;&lt;br&gt;skill /implementar" vertex="1">
           <mxGeometry height="50" width="240" x="300" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;6 · Verificar y revisar&lt;/b&gt;&lt;br&gt;verificar.mjs + agente revisor" vertex="1">
+        <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;6 · Verificar y revisar&lt;/b&gt;&lt;br&gt;verificar.mjs + agente revisor" vertex="1">
           <mxGeometry height="50" width="240" x="300" y="680" as="geometry" />
         </mxCell>
         <mxCell id="p3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="&lt;b&gt;PUERTA 3&lt;/b&gt; · fusionar PR" vertex="1">
@@ -46,11 +46,14 @@
         <mxCell id="lg1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" value="Script (0 $)" vertex="1">
           <mxGeometry height="26" width="140" x="40" y="740" as="geometry" />
         </mxCell>
-        <mxCell id="lg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="IA (skill o agente)" vertex="1">
+        <mxCell id="lg2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Skill (en la sesión)" vertex="1">
           <mxGeometry height="26" width="140" x="40" y="772" as="geometry" />
         </mxCell>
-        <mxCell id="lg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Persona" vertex="1">
+        <mxCell id="lgS" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="Subagente (contexto aislado)" vertex="1">
           <mxGeometry height="26" width="140" x="40" y="804" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" value="Persona" vertex="1">
+          <mxGeometry height="26" width="140" x="40" y="836" as="geometry" />
         </mxCell>
         <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;" target="n1">
           <mxGeometry relative="1" as="geometry" />
