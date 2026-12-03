@@ -20,7 +20,8 @@
     "verificar": "node verificar.js",
     "impacto": "node scripts/impacto.js",
     "indices": "node scripts/indices.mjs",
-    "evidencias": "node scripts/evidencias.mjs"
+    "evidencias": "node scripts/evidencias.mjs",
+    "pitch": "node scripts/pitch.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"
