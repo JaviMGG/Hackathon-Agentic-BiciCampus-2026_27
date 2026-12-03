@@ -30,9 +30,9 @@ Lee `docs/plan/estado.md`. No leas la épica: las piezas reciben rutas.
 | aprobada      | skill `/spec US-n` |
 | spec          | **PUERTA 2**: PARA |
 | spec-aprobada | skill `/implementar US-n` |
-| implementada  | `npm run verificar -- US-n`. Si falla, vuelve a `/implementar` (cuenta como vuelta) |
-| verificada    | agente `revisor` con las rutas del change, `docs/qa/us-n.json` y la rama. RECHAZADO → `/implementar`. Al segundo rechazo → `bloqueada`, PARA |
-| revisada      | **PUERTA 3**: PARA y pide fusionar el PR |
+| implementada  | `npm run verificar -- US-n`. PASA → fila a `verificada` (commit `estado([US-n]): verificada` con `docs/qa/us-n.json`). Si falla, vuelve a `/implementar` (cuenta como vuelta) |
+| verificada    | agente `revisor` con las rutas del change, `docs/qa/us-n.json` y la rama. APROBADO → guarda el informe en `docs/qa/us-n.md` y fila a `revisada`. RECHAZADO → `/implementar`. Al segundo rechazo → `bloqueada`, PARA |
+| revisada      | **PUERTA 3**: `git push`, título de la PR `[US-n] … · PUERTA 3 (fusionar)` y `Closes #issue` en la DESCRIPCIÓN de la PR (en un comentario no cierra la issue). PARA y pide que otra persona la fusione. Si `gh pr view` ya dice MERGED → fila a `fusionada` |
 | fusionada     | Siguiente historia. Si no queda ninguna: `npm run indices`, agente `auditor-seguridad`, épica `cerrada` |
 
 ## 4. Después de cada paso

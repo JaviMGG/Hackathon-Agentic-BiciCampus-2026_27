@@ -49,8 +49,8 @@ Si la historia toca la web, lo mismo desde `apps/web`.
 ## 4. Commit y estado
 
 1. Commits en la rama de la historia con el prefijo `[US-n]`, uno por paso lógico (dominio, caso de uso, ruta). Ejemplo: `[US-7] dominio: caducidad de reserva`.
-2. En `docs/plan/estado.md`, en la fila de $ARGUMENTS: estado `qa` y siguiente paso `revisor independiente`. Commit `estado([US-n]): qa`.
-3. No abras la PR ni fusiones: eso lo hace una persona (puerta 3).
+2. En `docs/plan/estado.md`, en la fila de $ARGUMENTS: estado `implementada` y siguiente paso `npm run verificar -- US-n`. Commit `estado([US-n]): implementada`. Son los nombres de estado que espera `/ciclo`.
+3. No abras otra PR ni fusiones: la PR ya existe desde `/spec` y la fusiona una persona (puerta 3).
 
 ## 5. Respuesta final (breve)
 
