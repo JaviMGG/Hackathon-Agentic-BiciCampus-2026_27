@@ -30,8 +30,8 @@
 | E3 | R5 | — | US-16 | — | apps/api/src/domain/penalizacion.test.ts, apps/api/src/http/bloqueo.test.ts | dcbc753 |
 | E3 | R6 | `FECHA_NO_PERMITIDA` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | 69eea5d |
 | E3 | R7 | `BONO_YA_ACTIVO` | US-14 | — | apps/api/src/domain/bonos.test.ts, apps/api/src/http/bonos.test.ts | 69eea5d |
-| E3 | R8 | `NO_ES_TITULAR` | US-14, US-15 | — | apps/api/src/http/bonos.test.ts | 69eea5d |
-| E3 | R9 | — | US-15 | — | — | — |
+| E3 | R8 | `NO_ES_TITULAR` | US-14, US-15 | — | apps/api/src/http/bonos.test.ts, apps/api/src/http/cuenta.test.ts | 69eea5d, decbadc |
+| E3 | R9 | — | US-15 | — | apps/api/src/http/cuenta.test.ts | decbadc |
 | E4 | R1 | `DESCRIPCION_INVALIDA` | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | 1128798 |
 | E4 | R2 | `TIPO_NO_APLICABLE` | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | 1128798 |
 | E4 | R3 | `INCIDENCIA_DUPLICADA` | US-17 | — | apps/api/src/http/incidencias-reportar.test.ts | 1128798 |
