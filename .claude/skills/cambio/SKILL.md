@@ -7,6 +7,7 @@ Absorbe el cambio de requisitos $ARGUMENTS (CR1, CR2…) con Spec-Driven Develop
 1. **Lectura acotada.** Lee solo `docs/epicas/$ARGUMENTS.md` y `docs/plan/impacto-$ARGUMENTS.md`, y después solo las specs y tests que este último liste. Si falta el informe de impacto → PARA y pide `npm run impacto -- $ARGUMENTS`. Pide a Marcos la hora de descarga del CR si no consta. No edites nunca `docs/epicas/`.
 2. **Change de OpenSpec.** Slug `cr-n-<tema>`. `/opsx:propose` con deltas en `openspec/changes/<slug>/specs/`: MODIFIED (requisito completo con valores nuevos), ADDED, REMOVED. Cada requisito con `#### Scenario:` basado en los ejemplos del CR. Ejecuta `openspec validate <slug>`.
 3. **Estado.** En `docs/plan/estado.md`: historias afectadas → `aprobada` (vuelven a entrar por `/spec`); historias nuevas → `aprobada` en la misma fila de estado, con la nota «nueva por CRn». Añade además una línea al registro `docs/plan/cambios-log.md` con columnas fijas:
-   `| CR | hora descarga | hora entrada (TZ=Europe/Madrid date +%H:%M) | change | historias | ficheros |`
+   `| CR | hora descarga | hora entrada | change | historias | ficheros |`
+   Las horas van en hora de Madrid. Sácalas con `node -e "console.log(new Date().toLocaleTimeString('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'}))"`: no uses `TZ=Europe/Madrid date`, que en Windows devuelve la hora UTC (así se registró mal la entrada de CR1).
 4. **Tests en rojo.** Actualiza/añade tests con el formato `[US-n] CAk …`, citando la regla. Ejecuta solo los tests afectados (`npx vitest run <ficheros>`): deben FALLAR. Commit `spec(US-n): CRn <resumen>` por historia afectada.
 5. **PARA.** No toques `apps/api` ni `apps/web`. Indica: "Puerta 2: aprobar el change antes de /implementar".
