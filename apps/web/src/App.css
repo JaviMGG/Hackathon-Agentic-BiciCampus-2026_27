@@ -1,141 +1,768 @@
-/* Estilos de la interfaz. Una columna en móvil; tarjetas y formularios que se reparten en pantallas anchas. */
+/* BiciCampus: cabecera azul de pista, suelo de madera, estaciones como calles de docks.
+   Una columna en móvil; dos en pantallas anchas. Todo el movimiento vive al final, bajo prefers-reduced-motion: no-preference. */
+
+/* ---------- Cabecera y líneas del velódromo ---------- */
 
 .cabecera {
-  background: var(--cabecera);
+  background: var(--azul);
   color: #fff;
 }
 .cabecera-interior {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 18px 24px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px 24px;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.marca-rueda {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  color: var(--azul);
 }
 .cabecera h1 {
-  color: #fff;
   margin: 0;
-  font-size: 1.75rem;
+  color: #fff;
+  font-size: 2.6rem;
+  font-weight: 900;
+  font-stretch: 72%;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 .subtitulo {
-  margin: 2px 0 0;
-  color: #dbe7f3;
+  margin: 4px 0 0;
+  color: #d9edf9;
+  font-weight: 500;
 }
 .cabecera :focus-visible {
-  outline-color: #ffbf47;
+  outline-color: #ffd54a;
 }
 .selector-usuario {
-  flex: 0 1 20rem;
+  flex: 0 1 22rem;
 }
+.cabecera .campo > span {
+  color: #fff;
+}
+.cabecera select {
+  border-color: #fff;
+}
+
+.velodromo {
+  position: relative;
+  height: 44px;
+  overflow: hidden;
+  /* Banda côte d'azur y, debajo, la madera de la pista. */
+  background: linear-gradient(var(--azul-cielo) 0 16px, var(--madera) 16px);
+}
+.velodromo-linea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+.velodromo-negra {
+  top: 16px;
+  background: var(--linea-negra);
+}
+.velodromo-roja {
+  top: 26px;
+  background: var(--linea-roja);
+}
+.velodromo-azul {
+  top: 37px;
+  background: var(--linea-azul);
+}
+.velodromo-ciclista {
+  position: absolute;
+  right: max(24px, calc((100% - 1200px) / 2 + 24px));
+  top: 0;
+  width: 40px;
+  color: var(--linea-negra);
+}
+.velodromo-ciclista svg {
+  display: block;
+  width: 40px;
+  height: 28px;
+}
+
+/* ---------- Contenido y tableros por rol ---------- */
 
 .contenido {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 16px 140px;
+  padding: 18px 24px 168px;
 }
 .rol {
-  margin: 0 0 12px;
-  color: var(--texto-suave);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 20px;
+  color: var(--tinta-suave);
+}
+.rol strong {
+  color: var(--tinta);
+}
+.rol-insignia {
+  padding: 3px 12px 2px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--tinta);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rol-usuario {
+  background: var(--azul);
+}
+.rol-operario {
+  background: #9a3c06;
 }
 
-.seccion {
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
+.tablero {
+  display: grid;
+  gap: 28px;
+  align-items: start;
 }
+.tablero > * {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .tablero-usuario {
+    grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas:
+      'prestamo estaciones'
+      'incidencia estaciones'
+      'cuenta estaciones'
+      'cuenta busqueda';
+    column-gap: 32px;
+  }
+  .seccion-prestamo {
+    grid-area: prestamo;
+  }
+  .seccion-estaciones {
+    grid-area: estaciones;
+  }
+  .seccion-busqueda {
+    grid-area: busqueda;
+  }
+  .seccion-incidencia {
+    grid-area: incidencia;
+  }
+  .seccion-cuenta {
+    grid-area: cuenta;
+  }
+
+  .tablero-operario {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 32px;
+  }
+}
+
+/* ---------- Secciones: zonas abiertas sobre la madera; las de formulario van en un panel ---------- */
+
 .seccion-cabecera {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  /* Las tres líneas de la pista bajo cada título. */
+  background:
+    linear-gradient(var(--linea-negra), var(--linea-negra)) left bottom 8px / 100% 2px no-repeat,
+    linear-gradient(var(--linea-roja), var(--linea-roja)) left bottom 4px / 100% 2px no-repeat,
+    linear-gradient(var(--linea-azul), var(--linea-azul)) left bottom 0 / 100% 2px no-repeat;
 }
 .seccion h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 850;
+  font-stretch: 72%;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 .seccion h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-stretch: 85%;
 }
+
+.seccion-prestamo,
+.seccion-busqueda,
+.seccion-incidencia,
+.seccion-cuenta,
+.seccion-procesos {
+  background: var(--papel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px 20px 20px;
+  box-shadow: var(--sombra);
+}
+
+.nota {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+}
+
+/* ---------- Botones ---------- */
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 2px solid var(--azul);
+  border-radius: var(--radio-s);
+  background: var(--azul);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.12s ease;
+}
+button:hover {
+  background: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+  box-shadow: 0 6px 14px -8px rgb(8 74 130 / 0.8);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.boton-secundario {
+  background: #fff;
+  color: var(--azul);
+}
+.boton-secundario:hover {
+  background: var(--azul-tinte);
+  color: var(--azul-oscuro);
+}
+.boton-terciario {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tinta-suave);
+  padding-inline: 10px;
+  text-decoration: underline;
+  text-decoration-color: rgb(91 74 44 / 0.4);
+  text-underline-offset: 3px;
+}
+.boton-terciario:hover {
+  background: var(--papel-2);
+  border-color: transparent;
+  color: var(--tinta);
+  box-shadow: none;
+}
+.boton-pequeno {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 0.92rem;
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.icono {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+}
+.flecha-desplegar {
+  transition: transform 0.22s var(--ease-salida);
+}
+[aria-expanded='true'] > .flecha-desplegar {
+  transform: rotate(90deg);
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.formulario > .campos,
+.formulario > .campo,
+.formulario > fieldset {
+  justify-self: stretch;
+}
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 14px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.campo > span {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--borde-campo);
+  border-radius: var(--radio-s);
+  background: #fff;
+  color: var(--tinta);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+select {
+  appearance: none;
+  padding-right: 38px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b5fa5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center / 18px;
+}
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--azul);
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgb(11 95 165 / 0.15);
+}
+input::placeholder,
+textarea::placeholder {
+  color: #7b6c4f;
+}
+textarea {
+  resize: vertical;
+}
+input[type='checkbox'],
+input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--azul);
+}
+.campo-check {
+  flex-direction: row;
+  align-items: center;
+  align-self: end;
+  gap: 10px;
+  min-height: 44px;
+}
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 8px 14px 12px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-s);
+}
+.opciones legend {
+  padding: 0 6px;
+  font-weight: 650;
+}
+.opciones label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+/* ---------- Etiquetas de estado: color + forma + texto ---------- */
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.etiqueta::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  flex: none;
+  background: currentColor;
+}
+.etiqueta.tono-ok {
+  color: var(--ok);
+  background: var(--ok-fondo);
+}
+.etiqueta.tono-ok::before {
+  border-radius: 50%;
+}
+.etiqueta.tono-aviso {
+  color: var(--aviso);
+  background: var(--aviso-fondo);
+}
+.etiqueta.tono-aviso::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  width: 9px;
+}
+.etiqueta.tono-mal {
+  color: var(--mal);
+  background: var(--mal-fondo);
+}
+.etiqueta.tono-mal::before {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  width: 9px;
+  height: 9px;
+}
+.etiqueta.tono-info {
+  color: var(--info);
+  background: var(--info-fondo);
+}
+.etiqueta.tono-info::before {
+  border-radius: 2px;
+}
+.etiqueta.tono-neutro {
+  color: var(--neutro);
+  background: var(--neutro-fondo);
+}
+.etiqueta.tono-neutro::before {
+  background: none;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+/* ---------- Dorsal: el código de vehículo o de préstamo, con sus cuatro imperdibles ---------- */
+
+.dorsal {
+  --pin: #a3967b;
+  display: inline-block;
+  padding: 3px 13px 2px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 5px;
+  background:
+    radial-gradient(circle at 5px 5px, var(--pin) 1.4px, transparent 1.9px),
+    radial-gradient(circle at calc(100% - 5px) 5px, var(--pin) 1.4px, transparent 1.9px),
+    radial-gradient(circle at 5px calc(100% - 5px), var(--pin) 1.4px, transparent 1.9px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), var(--pin) 1.4px, transparent 1.9px),
+    #fff;
+  color: var(--tinta);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-stretch: 70%;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dorsal-grande {
+  --pin: #8d8167;
+  padding: 7px 22px 5px;
+  border-width: 2px;
+  border-radius: 7px;
+  font-size: 2.3rem;
+  line-height: 1;
+  background:
+    radial-gradient(circle at 7px 7px, var(--pin) 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 7px) 7px, var(--pin) 2px, transparent 2.6px),
+    radial-gradient(circle at 7px calc(100% - 7px), var(--pin) 2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--pin) 2px, transparent 2.6px),
+    #fff;
+  box-shadow: 0 8px 18px -12px rgb(29 26 20 / 0.6);
+}
+
+/* ---------- Dibujos ---------- */
+
+.dibujo .rueda {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.dibujo-bici {
+  color: var(--bici);
+}
+.dibujo-patinete {
+  color: var(--patinete);
+}
+.dibujo-dock {
+  color: var(--dock);
+}
+
+/* ---------- Mi préstamo ---------- */
+
+.seccion-prestamo .tarjeta {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.tarjeta-reserva {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px dashed var(--borde);
+}
+.tarjeta-prestamo p,
+.tarjeta-reserva p {
+  margin: 0;
+}
+.tarjeta-prestamo > .campos,
+.tarjeta-prestamo > fieldset {
+  justify-self: stretch;
+}
+.billete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.billete-dibujo {
+  width: 52px;
+  height: 36px;
+}
+.en-ruta {
+  position: relative;
+  justify-self: stretch;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--radio-s);
+  background: linear-gradient(var(--azul-tinte) 0 70%, var(--madera) 70%);
+}
+.en-ruta-carretera {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 17px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--linea-roja) 0 18px, transparent 18px 30px);
+}
+.en-ruta-vehiculo {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 58px;
+  height: 40px;
+  margin-left: -29px;
+}
+.dibujo-patinete.en-ruta-vehiculo {
+  width: 46px;
+  margin-left: -23px;
+}
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px 14px;
+  border: 1.5px dashed var(--borde);
+  border-radius: var(--radio-s);
+  text-align: center;
+}
+.vacio-dibujo {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 0 8px;
+  border-bottom: 3px solid var(--tinta);
+}
+.vacio-dibujo .dibujo-patinete {
+  width: 40px;
+  height: 34px;
+}
+.vacio-icono {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+.vacio-dibujo .dibujo-dock {
+  width: 20px;
+  height: 28px;
+}
+.vacio-dibujo .dibujo-bici {
+  width: 52px;
+  height: 36px;
+}
+
+/* ---------- Estaciones: cada una es una calle de docks ---------- */
 
 .lista,
 .vehiculos {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 12px 0 0;
   display: grid;
   gap: 12px;
 }
-.tarjeta {
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  padding: 12px;
-  display: grid;
-  gap: 8px;
-  margin-top: 12px;
-}
-.lista .tarjeta {
-  margin-top: 0;
-}
-.tarjeta p {
-  margin: 0;
-}
-
 .estacion {
-  border: 1px solid var(--borde);
-  border-radius: 6px;
-  padding: 12px;
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'nombre boton'
+    'calle calle'
+    'cifras cifras'
+    'ficha ficha';
   align-items: center;
-  gap: 8px 16px;
+  gap: 10px 16px;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.estacion:hover {
+  border-color: rgb(11 95 165 / 0.45);
+}
+.estacion-abierta {
+  border-color: var(--azul);
+  box-shadow:
+    0 0 0 1px var(--azul),
+    0 18px 36px -20px rgb(11 95 165 / 0.6);
 }
 .estacion-nombre {
+  grid-area: nombre;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 10px;
 }
-.ficha {
-  grid-column: 1 / -1;
+.estacion h3 {
+  font-size: 1.4rem;
+  font-stretch: 80%;
+}
+.boton-desplegar {
+  grid-area: boton;
+  align-self: start;
 }
 
-.cifras {
+.calle {
+  grid-area: calle;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 8px 0 0;
+  row-gap: 8px;
 }
-.cifras div {
+.plaza {
+  display: grid;
+  place-items: end center;
+  width: 42px;
+  height: 32px;
+  border-bottom: 3px solid var(--tinta);
+}
+.plaza-bici svg {
+  width: 40px;
+  height: 28px;
+}
+.plaza-patinete svg {
+  width: 31px;
+  height: 27px;
+}
+.plaza-libre svg {
+  width: 19px;
+  height: 27px;
+}
+
+.estacion .cifras {
+  grid-area: cifras;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+}
+.estacion .cifras div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 6px;
 }
 .cifras dt {
-  font-size: 0.85rem;
-  color: var(--texto-suave);
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+  font-weight: 600;
 }
 .cifras dd {
   margin: 0;
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-stretch: 72%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
+.cifra-bici dd {
+  color: var(--bici);
+}
+.cifra-patinete dd {
+  color: var(--patinete-texto);
+}
+.cifra-libre dd {
+  color: var(--tinta-suave);
+}
+
+.ficha {
+  grid-area: ficha;
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--borde);
+}
+
+/* ---------- Vehículos (ficha de estación y resultados de búsqueda) ---------- */
 
 .vehiculos {
   gap: 0;
 }
 .vehiculo {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 0;
+  gap: 10px 14px;
+  padding: 12px 0;
   border-top: 1px solid var(--borde);
+}
+.vehiculos > .vehiculo:first-child {
+  border-top: 0;
+}
+.vehiculo-dibujo {
+  width: 46px;
+  height: 32px;
+}
+.dibujo-patinete.vehiculo-dibujo {
+  width: 38px;
 }
 .vehiculo-datos {
   display: flex;
@@ -143,264 +770,757 @@
   align-items: center;
   gap: 6px 10px;
 }
-.marca {
-  color: #8a1c1c;
+.marca-vehiculo,
+.ubicacion {
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+}
+.resultados {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--borde);
+}
+.recuento {
+  font-weight: 650;
+  color: var(--tinta);
+}
+
+.bateria {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.93rem;
   font-weight: 600;
 }
-
-.botones {
+.bateria-pila {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  width: 30px;
+  height: 15px;
+  padding: 2px;
+  border: 2px solid var(--tinta);
+  border-radius: 4px;
 }
-button {
-  min-height: 40px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--primario);
-  background: var(--primario);
-  color: #fff;
-  cursor: pointer;
-  justify-self: start;
+.bateria-pila::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: -5px;
+  width: 3px;
+  height: 5px;
+  border-radius: 0 1px 1px 0;
+  background: var(--tinta);
 }
-button:hover {
-  background: var(--primario-hover);
+.bateria-pila > span {
+  display: block;
+  border-radius: 1px;
+  transform-origin: left;
 }
-.boton-secundario {
-  background: var(--superficie);
-  color: var(--primario);
+.bateria.tono-ok .bateria-pila > span {
+  background: var(--ok-barra);
 }
-.boton-secundario:hover {
-  background: #e8effc;
+.bateria.tono-aviso .bateria-pila > span {
+  background: var(--aviso-barra);
 }
-.boton-pequeno {
-  min-height: 32px;
-  padding: 4px 10px;
-}
-.boton-cerrar {
-  min-height: 32px;
-  padding: 0 8px;
-  background: transparent;
-  border: none;
-  color: inherit;
-  font-size: 1.25rem;
-  line-height: 1;
-}
-.boton-cerrar:hover {
-  background: rgb(0 0 0 / 0.08);
+.bateria.tono-mal .bateria-pila > span {
+  background: var(--linea-roja);
 }
 
-.formulario {
+/* ---------- Mi cuenta ---------- */
+
+.cifras-cuenta {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
-  margin-top: 12px;
+  margin: 0 0 18px;
 }
-.campos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 8px;
-}
-.campo {
+.cifras-cuenta div {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex: 1 1 12rem;
-  font-weight: 600;
+  padding: 12px 14px;
+  border-radius: var(--radio-s);
+  background: var(--papel-2);
 }
-.campo-check {
-  flex-direction: row;
-  align-items: center;
-  align-self: flex-end;
-  min-height: 40px;
+.cifras-cuenta dd {
+  font-size: 1.45rem;
 }
-input,
-select,
-textarea {
-  padding: 8px;
-  min-height: 40px;
-  border: 1px solid var(--borde-campo);
-  border-radius: 6px;
-  background: var(--superficie);
-  color: var(--texto);
-  font-weight: 400;
-  width: 100%;
+.cifra-bloqueo {
+  background: var(--mal-fondo) !important;
 }
-input[type='checkbox'],
-input[type='radio'] {
-  min-height: 0;
-  width: 20px;
-  height: 20px;
-  margin: 0 6px 0 0;
-  accent-color: var(--primario);
+.cifra-bloqueo dd {
+  color: var(--mal);
 }
-.opciones {
+.formulario-bono {
+  padding-top: 16px;
+  border-top: 1.5px dashed var(--borde);
+}
+
+/* ---------- Operario: tarjetas de la cola, recorrido de la incidencia, tareas y procesos ---------- */
+
+.tarjeta {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 16px 18px;
   border: 1px solid var(--borde);
-  border-radius: 6px;
-  padding: 8px 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+.tarjeta p {
   margin: 0;
 }
-.opciones legend {
-  font-weight: 600;
-  padding: 0 4px;
+.tarjeta > .formulario,
+.tarjeta > form {
+  justify-self: stretch;
 }
-.opciones label {
-  display: flex;
-  align-items: center;
-}
-
-.nota {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-  margin: 4px 0;
-}
-.resultados {
+.lista + .nota,
+.nota + .lista {
   margin-top: 12px;
 }
-
-.etiqueta {
-  display: inline-block;
-  padding: 1px 8px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  background: #e5e7eb;
-  color: #374151;
+.seccion-incidencias > .campos {
+  max-width: 260px;
+  margin-bottom: 14px;
 }
-.etiqueta-normal,
-.etiqueta-disponible,
-.etiqueta-resuelta,
-.etiqueta-hecha {
-  background: #dcfce7;
-  color: #166534;
+.incidencia-tipo {
+  font-weight: 700;
 }
-.etiqueta-llena,
-.etiqueta-reservado,
-.etiqueta-leve,
-.etiqueta-en_reparacion,
-.etiqueta-media {
-  background: #fef3c7;
-  color: #92400e;
-}
-.etiqueta-vacia,
-.etiqueta-averiado,
-.etiqueta-grave,
-.etiqueta-abierta,
-.etiqueta-alta {
-  background: #fee2e2;
-  color: #991b1b;
-}
-.etiqueta-en_uso,
-.etiqueta-asignada {
-  background: #dbeafe;
-  color: #1e3a8a;
-}
-.etiqueta-fuera_de_estacion {
-  background: #ede9fe;
-  color: #5b21b6;
+.incidencia-descripcion {
+  font-size: 1.05rem;
 }
 
-.codigo {
-  font-size: 0.85em;
-  background: rgb(0 0 0 / 0.07);
-  padding: 1px 4px;
-  border-radius: 4px;
-}
-.pista {
-  font-weight: 400;
-}
-
-.avisos {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 0 16px 16px;
-  pointer-events: none;
-  z-index: 10;
-}
-.aviso {
-  pointer-events: auto;
-  max-width: 928px;
-  margin: 8px auto 0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 1px solid;
+.recorrido {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  width: 100%;
+  max-width: 440px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recorrido li {
+  position: relative;
+  flex: 1;
+  padding-top: 22px;
+  color: var(--tinta-suave);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
+.recorrido li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 2px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border: 2px solid var(--borde-campo);
+  border-radius: 50%;
+  background: #fff;
+}
+.recorrido li:not(:first-child)::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--borde-campo);
+}
+.recorrido .recorrido-hecho::before {
+  border-color: var(--tinta-suave);
+  background: var(--tinta-suave);
+}
+.recorrido .recorrido-actual {
+  color: var(--tinta);
+  font-weight: 800;
+}
+.recorrido .recorrido-actual::before {
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-width: 3px;
+  border-color: #fff;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.recorrido-actual.tono-mal {
+  --pulso: 216 35 42;
+}
+.recorrido-actual.tono-aviso {
+  --pulso: 217 154 0;
+}
+.recorrido .recorrido-actual.tono-mal::before {
+  background: var(--linea-roja);
+  box-shadow: 0 0 0 2px var(--linea-roja);
+}
+.recorrido .recorrido-actual.tono-aviso::before {
+  background: var(--aviso-barra);
+  box-shadow: 0 0 0 2px var(--aviso-barra);
+}
+.recorrido .recorrido-actual.tono-ok::before {
+  background: var(--ok-barra);
+  box-shadow: 0 0 0 2px var(--ok-barra);
+}
+
+.tarea-cabecera,
+.fuera-cabecera {
+  display: flex;
+  align-items: center;
   gap: 12px;
 }
-.avisos .aviso {
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+.tarea-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radio-s);
+  background: var(--azul-tinte);
+  color: var(--azul);
 }
-.aviso-ok {
-  background: #e7f6ec;
-  color: #14532d;
-  border-color: #2f855a;
+.tarea-icono .icono {
+  width: 24px;
+  height: 24px;
 }
-.aviso-error {
-  background: #fdecec;
-  color: #8a1c1c;
-  border-color: #c53030;
+.tarea-recargar .tarea-icono {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
 }
+.tarea-recoger .tarea-icono {
+  background: #fde7d6;
+  color: var(--patinete-texto);
+}
+.tarea-tipo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-stretch: 80%;
+}
+.tarea-lugar {
+  font-weight: 650;
+}
+.tarea-cantidad {
+  margin-left: 12px;
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.procesos {
+  display: grid;
+  gap: 6px;
+}
+.proceso {
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  text-align: left;
+}
+.proceso-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.16);
+}
+.proceso-icono .icono {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.4s var(--ease-salida);
+}
+.procesos .nota {
+  margin: 0 0 14px;
+}
+.procesos .nota:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Gestor: panel de flota ---------- */
 
 .kpis {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 12px 0 16px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 0 0 32px;
 }
-.kpis div {
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
   border: 1px solid var(--borde);
-  border-radius: 6px;
-  padding: 12px;
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: var(--sombra);
 }
-.kpis dt {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-}
-.kpis dd {
-  margin: 0;
-  font-size: 1.5rem;
+.kpi dt {
+  color: var(--tinta-suave);
   font-weight: 700;
 }
-.detalle {
+.kpi dd {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 850;
+  font-stretch: 72%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.kpi .detalle {
   display: block;
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--texto-suave);
+  margin-top: 8px;
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  line-height: 1.35;
+}
+.kpi-disponibilidad {
+  grid-column: 1 / -1;
+}
+.kpi-disponibilidad dd {
+  font-size: 3.4rem;
+  color: var(--azul);
+}
+.flota {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.unidad {
+  width: 12px;
+  height: 22px;
+  border: 2px solid var(--dock);
+  border-radius: 6px;
+}
+.unidad-disponible {
+  border-color: var(--bici);
+  background: var(--bici);
+}
+.reparto {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.reparto-grave {
+  background: var(--linea-roja);
+}
+.reparto-leve {
+  background: var(--aviso-barra);
+}
+
+.seccion-panel h3 {
+  margin-bottom: 14px;
 }
 .ranking {
-  margin: 8px 0 0;
-  padding-left: 1.5rem;
-}
-
-.solo-lector {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  display: grid;
+  gap: 10px;
+  margin: 0;
   padding: 0;
-  margin: -1px;
+  list-style: none;
+  counter-reset: puesto;
+}
+.ranking li {
+  counter-increment: puesto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'puesto texto'
+    'puesto barra';
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 16px 14px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+.ranking li::before {
+  content: counter(puesto);
+  grid-area: puesto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--tinta);
+  border-radius: 7px;
+  background: #fff;
+  font-size: 1.6rem;
+  font-weight: 850;
+  font-stretch: 70%;
+}
+.ranking-texto {
+  grid-area: texto;
+  font-weight: 650;
+}
+.ranking-barra {
+  grid-area: barra;
+  height: 10px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  border-radius: 5px;
+  background: var(--papel-2);
+}
+.ranking-barra > span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--azul);
+  transform-origin: left;
 }
 
-/* Móvil: una sola columna. */
+/* ---------- Avisos (resultado de la última acción) y estados de carga ---------- */
+
+.avisos {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 20px;
+  display: grid;
+  gap: 8px;
+  width: min(660px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 10px 12px 14px;
+  border: 1.5px solid;
+  border-radius: var(--radio);
+  font-weight: 550;
+  pointer-events: auto;
+}
+.avisos .aviso {
+  box-shadow: 0 18px 40px -18px rgb(29 26 20 / 0.65);
+}
+.aviso > .icono {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+.aviso > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.aviso-ok {
+  border-color: #79c08f;
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+.aviso-error {
+  border-color: #e7928e;
+  background: var(--mal-fondo);
+  color: var(--mal);
+}
+.aviso-en-linea {
+  margin: 0 0 12px;
+}
+.codigo {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.7);
+  font-size: 0.85em;
+}
+.pista {
+  display: block;
+  margin-top: 2px;
+  color: var(--tinta);
+  font-weight: 500;
+}
+.boton-cerrar {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.boton-cerrar:hover {
+  border: 0;
+  background: rgb(29 26 20 / 0.08);
+  box-shadow: none;
+}
+
+.cargando {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cargando-barra {
+  width: 56px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--azul) 0 35%, var(--azul-tinte) 35%);
+}
+
+/* ---------- Móvil ---------- */
+
 @media (max-width: 640px) {
-  .estacion {
-    grid-template-columns: 1fr;
-  }
-  .selector-usuario,
-  .campo {
-    flex-basis: 100%;
+  .cabecera-interior {
+    padding: 14px 16px 12px;
   }
   .cabecera h1 {
-    font-size: 1.5rem;
+    font-size: 2.2rem;
+  }
+  .marca-rueda {
+    width: 46px;
+    height: 46px;
+  }
+  .selector-usuario {
+    flex: 1 1 100%;
+  }
+  .contenido {
+    padding: 16px 16px 180px;
+  }
+  .seccion-prestamo,
+  .seccion-busqueda,
+  .seccion-incidencia,
+  .seccion-cuenta,
+  .seccion-procesos {
+    padding: 16px 14px 18px;
+  }
+  .estacion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'nombre'
+      'calle'
+      'cifras'
+      'boton'
+      'ficha';
+    padding: 12px 12px 14px;
+  }
+  .boton-desplegar {
+    justify-self: start;
+  }
+  .plaza {
+    width: 32px;
+  }
+  .plaza-bici svg {
+    width: 31px;
+    height: 22px;
+  }
+  .plaza-patinete svg {
+    width: 25px;
+    height: 22px;
+  }
+  .vehiculo {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .vehiculo > .botones {
+    grid-column: 1 / -1;
+  }
+  .dorsal-grande {
+    font-size: 2rem;
+  }
+  .kpi-disponibilidad dd {
+    font-size: 2.8rem;
+  }
+  .avisos {
+    bottom: 12px;
+  }
+}
+
+/* ---------- Movimiento: solo si no se ha pedido reducirlo ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* La rueda de la marca da una vuelta y la bici entra por la pista hasta su sitio. */
+  .marca-radios {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: girar-frenando-marca 1.6s var(--ease-salida) both;
+  }
+  .velodromo-ciclista {
+    animation: rodar-cabecera 2.6s var(--ease-salida) 0.15s both;
+  }
+  .velodromo-ciclista .rueda {
+    animation: girar-cabecera 2.6s var(--ease-salida) 0.15s both;
+  }
+
+  /* Firma: cada calle se llena rodando; las bicis y patinetes llegan desde la izquierda con las ruedas girando
+     (el giro corresponde a la distancia recorrida) y los docks libres se levantan. */
+  .plaza > svg {
+    animation: rodar-a-dock 0.75s var(--ease-salida) both;
+    animation-delay: calc(var(--e, 0) * 70ms + var(--i, 0) * 32ms + 120ms);
+  }
+  .plaza-bici .rueda {
+    animation: girar-bici 0.75s var(--ease-salida) both;
+    animation-delay: calc(var(--e, 0) * 70ms + var(--i, 0) * 32ms + 120ms);
+  }
+  .plaza-patinete .rueda {
+    animation: girar-patinete 0.75s var(--ease-salida) both;
+    animation-delay: calc(var(--e, 0) * 70ms + var(--i, 0) * 32ms + 120ms);
+  }
+  .plaza-libre > svg {
+    transform-origin: bottom;
+    animation-name: dock-sube;
+  }
+
+  /* Préstamo en curso: la carretera corre y las ruedas giran mientras dura. */
+  .en-ruta-carretera {
+    animation: carretera 0.5s linear infinite;
+  }
+  .en-ruta-vehiculo .rueda {
+    animation: girar-continuo 1s linear infinite;
+  }
+  .dibujo-patinete.en-ruta-vehiculo .rueda {
+    animation-duration: 0.58s;
+  }
+  .en-ruta-vehiculo {
+    animation: traqueteo 0.5s ease-in-out infinite alternate;
+  }
+
+  .ficha {
+    animation: abrir 0.28s var(--ease-salida) both;
+  }
+  .avisos .aviso {
+    animation: aviso-entra 0.32s var(--ease-salida) both;
+  }
+  .recorrido-actual:not(.tono-ok)::before {
+    animation: latido 1.8s ease-out infinite;
+  }
+  .bateria-pila > span {
+    animation: llenar 0.7s var(--ease-salida) 0.1s both;
+  }
+  .unidad {
+    animation: unidad-entra 0.45s var(--ease-salida) both;
+    animation-delay: calc(var(--i, 0) * 9ms);
+  }
+  .ranking-barra > span {
+    animation: llenar 0.9s var(--ease-salida) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 200ms);
+  }
+  .cargando-barra {
+    background-size: 200% 100%;
+    animation: cargando 0.9s linear infinite;
+  }
+  .vacio-dibujo .dibujo-bici,
+  .vacio-dibujo .dibujo-patinete {
+    animation: rodar-a-dock 0.9s var(--ease-salida) 0.1s both;
+  }
+  .vacio-dibujo .dibujo-bici .rueda {
+    animation: girar-bici 0.9s var(--ease-salida) 0.1s both;
+  }
+  .vacio-dibujo .dibujo-patinete .rueda {
+    animation: girar-patinete 0.9s var(--ease-salida) 0.1s both;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+  .proceso:hover .icono {
+    transform: rotate(-12deg);
+  }
+  .proceso:active .icono {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes girar-frenando-marca {
+  from {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes rodar-cabecera {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+@keyframes girar-cabecera {
+  from {
+    transform: rotate(-3600deg);
+  }
+}
+@keyframes rodar-a-dock {
+  from {
+    transform: translateX(-56px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes girar-bici {
+  from {
+    transform: rotate(-540deg);
+  }
+}
+@keyframes girar-patinete {
+  from {
+    transform: rotate(-990deg);
+  }
+}
+@keyframes dock-sube {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+@keyframes girar-continuo {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes carretera {
+  to {
+    background-position-x: -30px;
+  }
+}
+@keyframes traqueteo {
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes abrir {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@keyframes latido {
+  from {
+    outline: 2px solid rgb(var(--pulso) / 0.55);
+    outline-offset: 1px;
+  }
+  to {
+    outline: 2px solid rgb(var(--pulso) / 0);
+    outline-offset: 9px;
+  }
+}
+@keyframes llenar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes unidad-entra {
+  from {
+    opacity: 0;
+    transform: scaleY(0.3);
+  }
+}
+@keyframes cargando {
+  to {
+    background-position-x: -112px;
   }
 }

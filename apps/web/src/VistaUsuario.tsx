@@ -1,5 +1,5 @@
 // Vista del rol USUARIO: estaciones, búsqueda, reservar/desbloquear/devolver, mi cuenta, bono e incidencias.
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import {
   api,
   TIPOS_INCIDENCIA,
@@ -16,7 +16,8 @@ import {
   type Vehiculo,
   type VehiculoFicha,
 } from './api';
-import { BotonActualizar, EstadoCarga, Etiqueta, Seccion, SelectorEstacion } from './comun';
+import { Bateria, BotonActualizar, CalleDocks, DibujoVehiculo, Dorsal, EstadoCarga, Etiqueta, Seccion, SelectorEstacion } from './comun';
+import { Icono, IconoBici, IconoDock } from './iconos';
 import { bateria, dia, etiqueta, euros, fechaHora, hoyMadrid, nombreEstacion } from './formato';
 import { useCarga, useGuardado, type Carga } from './useApi';
 
@@ -77,7 +78,7 @@ export function VistaUsuario({ usuario, informar }: Props) {
   };
 
   return (
-    <>
+    <div className="tablero tablero-usuario">
       <MiPrestamo
         usuario={usuario}
         informar={informar}
@@ -99,7 +100,7 @@ export function VistaUsuario({ usuario, informar }: Props) {
         refrescar={refrescar}
       />
       <MiCuenta usuario={usuario} informar={informar} version={version} />
-    </>
+    </div>
   );
 }
 
@@ -149,7 +150,12 @@ function MiPrestamo({
   return (
     <Seccion id="prestamo" titulo="Mi préstamo">
       {reserva && (
-        <div className="tarjeta">
+        <div className="tarjeta tarjeta-reserva">
+          <div className="billete">
+            <DibujoVehiculo tipo={reserva.tipo} clase="billete-dibujo" />
+            <Dorsal texto={reserva.reserva.vehiculoId} grande />
+            <span className="etiqueta tono-info">Reserva activa</span>
+          </div>
           <p>
             Reserva activa de <strong>{reserva.reserva.vehiculoId}</strong> hasta el {fechaHora(reserva.reserva.expiraEn)}.
           </p>
@@ -164,10 +170,27 @@ function MiPrestamo({
         </div>
       )}
 
-      {!prestamo && <p className="nota">No tienes ningún préstamo en curso. Desbloquea un vehículo desde una estación o la búsqueda.</p>}
+      {!prestamo && (
+        <div className="vacio">
+          <span className="vacio-dibujo" aria-hidden="true">
+            <IconoDock />
+            <IconoBici />
+            <IconoDock />
+          </span>
+          <p className="nota">No tienes ningún préstamo en curso. Desbloquea un vehículo desde una estación o la búsqueda.</p>
+        </div>
+      )}
 
       {prestamo && (
-        <form className="tarjeta formulario" onSubmit={devolver}>
+        <form className="tarjeta formulario tarjeta-prestamo" onSubmit={devolver}>
+          <div className="en-ruta" aria-hidden="true">
+            <span className="en-ruta-carretera" />
+            <DibujoVehiculo tipo={prestamo.tipo} clase="en-ruta-vehiculo" />
+          </div>
+          <div className="billete">
+            <Dorsal texto={prestamo.prestamo.codigo} grande />
+            <span className="etiqueta tono-info">En curso</span>
+          </div>
           <p>
             Préstamo <strong>{prestamo.prestamo.codigo}</strong> con {etiqueta(prestamo.tipo).toLowerCase()}{' '}
             <strong>{prestamo.prestamo.vehiculoId}</strong>, desde el {fechaHora(prestamo.prestamo.inicio)}
@@ -205,7 +228,9 @@ function MiPrestamo({
           </div>
           {enZona && <EstadoCarga carga={zonas} />}
           <div className="botones">
-            <button type="submit">Devolver</button>
+            <button type="submit" className="boton-principal">
+              Devolver
+            </button>
             <button type="button" className="boton-secundario" onClick={olvidarPrestamo}>
               Quitar de la vista
             </button>
@@ -234,35 +259,37 @@ function Estaciones({ estaciones, acciones, version }: { estaciones: Carga<Estac
     <Seccion id="estaciones" titulo="Estaciones" extra={<BotonActualizar onClick={estaciones.recargar} que="estaciones" />}>
       <EstadoCarga carga={estaciones} />
       <ul className="lista">
-        {estaciones.datos?.map((e) => (
-          <li key={e.id} className="estacion">
+        {estaciones.datos?.map((e, n) => (
+          <li key={e.id} className={`estacion ${abierta === e.id ? 'estacion-abierta' : ''}`} style={{ '--e': n } as CSSProperties}>
             <div className="estacion-nombre">
               <h3>{e.nombre}</h3>
               <Etiqueta valor={e.semaforo} />
             </div>
+            <CalleDocks bicis={e.bicisDisponibles} patinetes={e.patinetesDisponibles} libres={e.docksLibres} nombre={e.nombre} />
             <dl className="cifras">
-              <div>
+              <div className="cifra-bici">
                 <dt>Bicis</dt>
                 <dd>{e.bicisDisponibles}</dd>
               </div>
-              <div>
+              <div className="cifra-patinete">
                 <dt>Patinetes</dt>
                 <dd>{e.patinetesDisponibles}</dd>
               </div>
-              <div>
+              <div className="cifra-libre">
                 <dt>Docks libres</dt>
                 <dd>{e.docksLibres}</dd>
               </div>
             </dl>
             <button
               type="button"
-              className="boton-secundario"
+              className="boton-secundario boton-desplegar"
               aria-expanded={abierta === e.id}
               aria-controls={`ficha-${e.id}`}
               onClick={() => setAbierta(abierta === e.id ? null : e.id)}
             >
               {abierta === e.id ? 'Ocultar vehículos' : 'Ver vehículos'}
               <span className="solo-lector"> de {e.nombre}</span>
+              <Icono nombre="flecha" clase="flecha-desplegar" />
             </button>
             {abierta === e.id && (
               <div id={`ficha-${e.id}`} className="ficha">
@@ -306,17 +333,18 @@ function ListaVehiculos({
   return (
     <ul className="vehiculos">
       {vehiculos.map((v) => (
-        <li key={v.id} className="vehiculo">
+        <li key={v.id} className={`vehiculo vehiculo-${v.tipo.toLowerCase()}`}>
+          <DibujoVehiculo tipo={v.tipo} clase="vehiculo-dibujo" />
           <div className="vehiculo-datos">
-            <strong>{v.id}</strong>
+            <Dorsal texto={v.id} />
             <span>{etiqueta(v.tipo)}</span>
             <Etiqueta valor={v.estado} />
-            {v.tipo === 'PATINETE' && <span>Batería {bateria(v.bateria)}</span>}
-            {v.marca && <span className="marca">{v.marca}</span>}
-            {ubicacion && 'estacionId' in v && <span>{ubicacion(v)}</span>}
+            {v.tipo === 'PATINETE' && (v.bateria === null ? <span>Batería {bateria(v.bateria)}</span> : <Bateria pct={v.bateria} />)}
+            {v.marca && <span className="marca-vehiculo">{v.marca}</span>}
+            {ubicacion && 'estacionId' in v && <span className="ubicacion">{ubicacion(v)}</span>}
           </div>
           <div className="botones">
-            <button type="button" onClick={() => acciones.desbloquear(v)} aria-label={`Desbloquear ${v.id}`}>
+            <button type="button" className="boton-principal" onClick={() => acciones.desbloquear(v)} aria-label={`Desbloquear ${v.id}`}>
               Desbloquear
             </button>
             <button type="button" className="boton-secundario" onClick={() => acciones.reservar(v)} aria-label={`Reservar ${v.id}`}>
@@ -324,7 +352,7 @@ function ListaVehiculos({
             </button>
             <button
               type="button"
-              className="boton-secundario"
+              className="boton-terciario"
               onClick={() => acciones.reportar(v)}
               aria-label={`Reportar una incidencia de ${v.id}`}
             >
@@ -401,7 +429,10 @@ function Busqueda({ estaciones, acciones, version }: { estaciones: Estacion[] | 
         <p id="ayuda-bateria" className="nota">
           Con batería mínima solo salen patinetes (las bicis no tienen batería).
         </p>
-        <button type="submit">Buscar</button>
+        <button type="submit" className="boton-principal">
+          <Icono nombre="buscar" />
+          Buscar
+        </button>
       </form>
       {busqueda && (
         <Resultados
@@ -432,7 +463,7 @@ function Resultados({
       <EstadoCarga carga={resultado} />
       {resultado.datos && (
         <>
-          <p className="nota" role="status">
+          <p className="nota recuento" role="status">
             {resultado.datos.length} vehículos encontrados.
           </p>
           <ListaVehiculos
@@ -504,7 +535,9 @@ function ReportarIncidencia({
         <p id="ayuda-descripcion" className="nota">
           Entre 5 y 200 caracteres ({descripcion.length}/200).
         </p>
-        <button type="submit">Reportar</button>
+        <button type="submit" className="boton-principal">
+          Reportar
+        </button>
       </form>
     </Seccion>
   );
@@ -528,8 +561,8 @@ function MiCuenta({ usuario, informar, version }: Props & { version: number }) {
     <Seccion id="cuenta" titulo="Mi cuenta" extra={<BotonActualizar onClick={cuenta.recargar} que="mi cuenta" />}>
       <EstadoCarga carga={cuenta} />
       {cuenta.datos && (
-        <dl className="cifras">
-          <div>
+        <dl className="cifras cifras-cuenta">
+          <div className={cuenta.datos.bloqueo ? 'cifra-bloqueo' : ''}>
             <dt>Bloqueo</dt>
             <dd>{cuenta.datos.bloqueo ? `Hasta el ${fechaHora(cuenta.datos.bloqueo.hasta)}` : 'Sin bloqueo'}</dd>
           </div>
@@ -539,7 +572,7 @@ function MiCuenta({ usuario, informar, version }: Props & { version: number }) {
           </div>
         </dl>
       )}
-      <form className="formulario" onSubmit={contratar}>
+      <form className="formulario formulario-bono" onSubmit={contratar}>
         <h3>Contratar un bono</h3>
         <div className="campos">
           <label className="campo">
@@ -555,7 +588,9 @@ function MiCuenta({ usuario, informar, version }: Props & { version: number }) {
           </label>
         </div>
         <p className="nota">El bono dura 30 días a partir de la fecha de inicio.</p>
-        <button type="submit">Contratar bono</button>
+        <button type="submit" className="boton-principal">
+          Contratar bono
+        </button>
       </form>
     </Seccion>
   );
