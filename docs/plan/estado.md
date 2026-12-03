@@ -22,7 +22,7 @@ Estados de historia: aprobada → spec → spec-aprobada → implementada → ve
 | US-1 | #9 | E1 | fusionada | us-1-consultar-estaciones-con-su-disponibilidad | — | — |
 | US-2 | #10 | E1 | fusionada | us-2-impl-no-encontrado | — | — |
 | US-3 | #11 | E1 | fusionada | us-3-buscar-vehiculos-con-filtros-combinables | — | — |
-| US-4 | #18 | E2 | spec | us-4-reservar-un-vehiculo | puerta 2: revisar spec | — |
+| US-4 | #18 | E2 | spec | us-4-reservar-un-vehiculo | puerta 2: revisar spec (alineada con main, CA13 y CA14–CA19 del issue) | 2026-12-03 |
 | US-5 | #19 | E2 | aprobada | us-5-desbloquear-un-vehiculo-reservado-por | /spec US-5 | — |
 | US-6 | #20 | E2 | revisada | us-6-desbloquear-un-vehiculo-disponible-sin | puerta 3: fusionar PR (otra persona) | — |
 | US-7 | #21 | E2 | aprobada | us-7-devolver-un-vehiculo | /spec US-7 | — |
