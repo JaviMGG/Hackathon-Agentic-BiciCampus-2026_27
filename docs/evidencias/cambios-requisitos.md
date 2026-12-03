@@ -12,15 +12,16 @@ Nunca se parchea código. `scripts/epica.mjs CRn` lo descarga → `scripts/impac
 
 | Dato | Valor |
 |---|---|
-| Publicado | día 2, 17:45 |
-| Entró con `/cambio` | 20:36 (`cambios-log.md`) |
+| Descargado | día 2, 17:25 (`8005fc2`; la épica anuncia la publicación a las 17:45) |
+| Historias publicadas | 17:34 (`8005fc2`): US-9 a US-11 y comentario en las 5 historias existentes que modifica |
+| Entró con `/cambio` | 21:36 (`9f57eb9`). `cambios-log.md` decía 20:36: era la hora UTC (ver «Qué aprendimos») |
 | Informe de impacto | `docs/plan/impacto-CR1.md` |
 | Change de OpenSpec | `cr-1-zonas-devolucion-libre` sobre la spec de US-12 (`spec(US-12)` en `9f57eb9`, 21:36; PR #65, archivado) |
 | Historias nuevas | US-9 devolver en zona libre (#64), US-10 crear zonas (#62), US-11 recoger fuera de estación (#63) |
 | Historias existentes modificadas | 6, con 10 criterios nuevos: US-1 CA9, US-3 CA10–CA11, US-4 CA13, US-6 CA11, US-7 CA15 y US-12 CA14–CA17 |
 | Estado | todo fusionado; los 10 criterios nuevos tienen su test `[US-n] CAk` |
 
-- **Por dónde entró cada criterio:** los de US-1, US-3, US-4, US-6 y US-7 entraron en la spec de cada historia al hacer `/spec`, porque ninguna tenía aún la spec aprobada (US-1 en `c1fd73c`, 17:47, y US-3 en `91784ef`, 18:25, antes de fusionarlas). US-12 sí tenía la spec aprobada (PR #48), así que `/cambio` creó un change sobre ella y dejó CA14–CA17 en rojo.
+- **Por dónde entró cada criterio:** los de US-1, US-3, US-4, US-6 y US-7 entraron en la spec de cada historia al hacer `/spec`, porque ninguna tenía aún la spec aprobada (US-1 en `c1fd73c`, 17:47, y US-3 en `91784ef`, 18:25, antes de fusionarlas). US-12 sí tenía la spec aprobada (PR #48), así que `/cambio` creó un change sobre ella y dejó CA14–CA17 en rojo; en la misma pasada precisó CA19 de US-7 (`c4d44ec`).
 - **Qué se rehízo:** nada se reescribió. Un patinete `FUERA_DE_ESTACION` deja de contar como disponible (US-1, US-3) y no se puede reservar ni desbloquear (US-4, US-6). Devolver admite `{ zonaId }` además de `{ estacionId }` (US-7). La devolución libre lleva un recargo de 1,00 € que no descuenta el bono ni cuenta para el tope diario (US-12 CA14–CA17, en `apps/api/src/domain/cobro.test.ts`).
 - **El informe de impacto acertó a medias.** Busca por código de error citado: listó 11 historias (US-4, US-5, US-6, US-7, US-11, US-14, US-15, US-18, US-19, US-20, US-28). De las 6 que CR1 modifica de verdad solo encontró 3 (US-4, US-6, US-7), y no encontró US-1, US-3 ni US-12 porque esos cambios no tienen código de error (disponibilidad y recargo). Además, tomó por códigos de error `EN_USO` y `BONO_PLUS`, que son un estado y un tipo de bono. El alcance real lo fijaron el `analista` y una persona.
 - **Agentes que cambiaron por CR1:** el `analista` pasó de Haiku a Sonnet (PR #33). La comparación sobre CR1 (LEC-004) lo justificó: 41 criterios frente a 23, con los valores de E3 y el orden de validación. También se corrigió su formato de `Modifica: US-n` (`a7b4296`) y `publicar.mjs` acepta las dos posiciones.
@@ -30,7 +31,7 @@ Nunca se parchea código. `scripts/epica.mjs CRn` lo descarga → `scripts/impac
 
 | Dato | Valor |
 |---|---|
-| Publicado | día 2, 18:15 |
+| Publicado | día 2, 18:15 (según la épica) |
 | Descargado | 18:31 (`c0d7e0b`) |
 | Borrador del analista | 18:37 (`c0d7e0b`, PR #49): 8 historias, 49 criterios |
 | Publicado como issues | 21:56 (`eb16009`, PR #82), con `docs/plan/impacto-CR2.md`. Esperó a que E4 estuviera publicada, porque modifica US-22 (E4) y su issue aún no existía |
@@ -61,6 +62,8 @@ No se midió el coste de cada CR por separado: `budget.js` mide por sesión, no 
 Los pasos deterministas (`epica.mjs`, `impacto.js`, `publicar.mjs`, `verificar.js`) cuestan 0 $. El coste por persona está en `coste.md`.
 
 ## Qué aprendimos
+
+- **La hora del registro salía en UTC.** `/cambio` pedía la hora con `TZ=Europe/Madrid date`, que en Windows no respeta la zona y devuelve UTC: la entrada de CR1 quedó como 20:36 cuando el commit es de las 21:36 +0100. Se corrigió el registro y la skill usa ahora `node` con `timeZone: 'Europe/Madrid'`, igual que la regla de dominio de la hora.
 
 - **`impacto.js` encuentra lo que tiene código de error, y nada más.** En los dos CR se le escaparon los cambios de comportamiento sin código (disponibilidad, recargo, métricas del panel) y listó historias que solo comparten un código. Sirve como punto de partida, pero el alcance lo cierran el `analista`, que lee el CR entero, y una persona.
 - **`/cambio` solo hace falta cuando la historia ya tiene la spec aprobada.** Si aún no la tiene, sus criterios nuevos entran directamente en su spec al hacer `/spec` (US-1, US-3, US-4, US-6 y US-7 en CR1; US-22 en CR2). Si ya la tiene, `/cambio` crea un change sobre ella y la reabre con tests en rojo (US-12 en CR1).

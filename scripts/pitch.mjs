@@ -64,7 +64,7 @@ const filasCR = leer('docs/plan/cambios-log.md')
   .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
 const hora = (s) => (s.match(/\d{1,2}:\d{2}/) || ['—'])[0];
 const horas = (s) => s.match(/\d{1,2}:\d{2}/g) || [];
-const crs = Object.fromEntries(filasCR.map((f) => [f[0], { publicado: hora(f[1]), entrada: hora(f[2]), publicacion: horas(f[2])[1], change: f[3], historias: f[4] }]));
+const crs = Object.fromEntries(filasCR.map((f) => [f[0], { descarga: hora(f[1]), entrada: horas(f[2]), change: f[3], historias: f[4] }]));
 
 function capturas() {
   const dir = 'docs/pitch/capturas';
@@ -327,15 +327,16 @@ const diapositivas = [
       <div class="cols2">
         <div class="cr">
           <div class="col-tit">CR1 · Zonas y devolución libre</div>
-          <div class="linea"><span>${esc(crs.CR1?.publicado ?? '—')}</span>publicado</div>
-          <div class="linea"><span>${esc(crs.CR1?.entrada ?? '—')}</span>entra con <code>/cambio</code></div>
-          <p>Change <code>${esc(crs.CR1?.change ?? '—')}</code>: reabre US-12 y US-7 con tests en rojo; nuevas US-9, US-10 y US-11.</p>
+          <div class="linea"><span>${esc(crs.CR1?.descarga ?? '—')}</span>descargado</div>
+          <div class="linea"><span>${esc(crs.CR1?.entrada[0] ?? '—')}</span>historias publicadas</div>
+          <div class="linea"><span>${esc(crs.CR1?.entrada[1] ?? '—')}</span><code>/cambio</code> sobre la spec ya aprobada de US-12</div>
+          <p>Nuevas US-9, US-10 y US-11; 10 criterios nuevos en 6 historias existentes; change <code>${esc(crs.CR1?.change ?? '—')}</code>.</p>
         </div>
         <div class="cr">
           <div class="col-tit">CR2 · Rebalanceo y tareas del operario</div>
-          <div class="linea"><span>${esc(crs.CR2?.publicado ?? '—')}</span>publicado</div>
-          <div class="linea"><span>${esc(crs.CR2?.entrada ?? '—')}</span>borrador del analista</div>
-          ${crs.CR2?.publicacion ? `<div class="linea"><span>${esc(crs.CR2.publicacion)}</span>publicado con informe de impacto (esperó a que E4 estuviera publicada)</div>` : ''}
+          <div class="linea"><span>${esc(crs.CR2?.descarga ?? '—')}</span>descargado</div>
+          <div class="linea"><span>${esc(crs.CR2?.entrada[0] ?? '—')}</span>borrador del analista</div>
+          <div class="linea"><span>${esc(crs.CR2?.entrada[1] ?? '—')}</span>publicado con informe de impacto (esperó a E4)</div>
           <p>Cruza E1, E2, E4 y CR1. Añade US-23 a US-29 y modifica US-22 dentro de su propia spec, sin change aparte.</p>
         </div>
       </div>
