@@ -1,0 +1,205 @@
+{
+  "historia": "US-25",
+  "generadoEn": "2026-12-03T10:11:08.099Z",
+  "fuenteCriterios": "docs\\historias\\CR2.md",
+  "veredicto": "FALLA",
+  "puertas": {
+    "criterios": true,
+    "testsIntactos": false,
+    "codigos": true,
+    "vitest": true
+  },
+  "criterios": [
+    "CA1",
+    "CA2",
+    "CA3",
+    "CA4",
+    "CA5",
+    "CA6",
+    "CA7",
+    "CA8"
+  ],
+  "testsPorCriterio": {
+    "CA1": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA1 un vehículo FUERA_DE_ESTACION genera RECOGER BAJA",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA2": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA2 P-018 con 19 % genera RECARGAR BAJA",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA3": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA3 P-017 con 20 % no genera RECARGAR",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA4": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA4 un patinete EN_USO con batería baja no genera RECARGAR",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA5": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA5 una bici (batería null) no genera RECARGAR",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA6": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA6 se crea una RECOGER por cada vehículo fuera de estación",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA7": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA7 no se duplica una RECOGER abierta del mismo vehículo",
+          "estado": "passed"
+        }
+      ]
+    },
+    "CA8": {
+      "estado": "ok",
+      "tests": [
+        {
+          "nombre": "[US-25] Tareas RECOGER y RECARGAR del proceso de rebalanceo [US-25] CA8 no se duplica una RECARGAR abierta del mismo vehículo",
+          "estado": "passed"
+        }
+      ]
+    }
+  },
+  "testsHuerfanos": [],
+  "testsIntactosDesdeSpec": {
+    "specSha": "cce9ca13800bd52b6c2c83088aaa264b9a25a382",
+    "ok": false,
+    "modificados": [
+      "apps/api/src/http/rebalanceo-reponer-retirar.test.ts",
+      "apps/api/src/http/rebalanceo.test.ts"
+    ]
+  },
+  "codigosDesconocidos": [],
+  "codigosUsados": [
+    {
+      "codigo": "BONO_YA_ACTIVO",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "FECHA_NO_PERMITIDA",
+      "ficheros": [
+        "apps\\api\\src\\domain\\bonos.test.ts",
+        "apps\\api\\src\\domain\\bonos.ts"
+      ]
+    },
+    {
+      "codigo": "INTERNAL_ERROR",
+      "ficheros": [
+        "apps\\api\\src\\app.ts"
+      ]
+    },
+    {
+      "codigo": "NO_ENCONTRADO",
+      "ficheros": [
+        "apps\\api\\src\\http\\estaciones-ficha.test.ts",
+        "apps\\api\\src\\http\\estaciones.ts"
+      ]
+    },
+    {
+      "codigo": "PETICION_INVALIDA",
+      "ficheros": [
+        "apps\\api\\src\\app.ts",
+        "apps\\api\\src\\http\\vehiculos.ts"
+      ]
+    }
+  ],
+  "codigosContrato": [
+    "BATERIA_INSUFICIENTE",
+    "BICI",
+    "BONO_BASICO",
+    "BONO_PLUS",
+    "BONO_YA_ACTIVO",
+    "DESCRIPCION_INVALIDA",
+    "DEVOLUCION_LIBRE_BLOQUEADA",
+    "DEVOLUCION_LIBRE_NO_PERMITIDA",
+    "DISPONIBLE",
+    "ESTACION_LLENA",
+    "ESTACION_NO_OPERATIVA",
+    "FECHA_NO_PERMITIDA",
+    "FUERA_DE_SERVICIO",
+    "GESTOR",
+    "GRAVE",
+    "INCIDENCIA_DUPLICADA",
+    "INTERNAL_ERROR",
+    "LEVE",
+    "LIMITE_INCIDENCIAS",
+    "NO_ENCONTRADO",
+    "NO_ES_TITULAR",
+    "OPERARIO",
+    "PATINETE",
+    "PETICION_INVALIDA",
+    "PRESTAMO_ACTIVO",
+    "RESERVA_CADUCADA",
+    "ROL_NO_AUTORIZADO",
+    "TIPO_NO_APLICABLE",
+    "TRANSICION_INVALIDA",
+    "USUARIO",
+    "USUARIO_BLOQUEADO",
+    "VEHICULO_NO_DISPONIBLE",
+    "ZONA_PROHIBIDA"
+  ],
+  "vitest": [
+    {
+      "workspace": "apps\\api",
+      "exitCode": 0,
+      "total": 91,
+      "pasados": 91,
+      "fallidos": 0
+    },
+    {
+      "workspace": "apps\\web",
+      "exitCode": 0,
+      "total": 1,
+      "pasados": 1,
+      "fallidos": 0
+    }
+  ],
+  "npmAudit": {
+    "exitCode": 0,
+    "resumen": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "paquetes": []
+  }
+}
