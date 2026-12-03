@@ -41,6 +41,7 @@ const MENSAJES_COMPLETAR = {
   ESTACION_LLENA: 'La estación de destino no tiene docks libres para todos los vehículos',
   NO_ENCONTRADO: 'No tienes ninguna tarea asignada con ese id, o su vehículo no existe',
   PETICION_INVALIDA: 'Faltan un usuario válido, la estación que pide el tipo de tarea o una lista de vehículos sin repetir',
+  TIPO_NO_APLICABLE: 'Solo se puede recargar un patinete',
 } as const;
 
 export function tareasRouter(db: Db): Router {

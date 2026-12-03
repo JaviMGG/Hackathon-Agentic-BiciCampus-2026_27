@@ -85,9 +85,12 @@ export function extremosMovimiento(
   datos: { origenId?: string; destinoId?: string },
 ): { origenId: string; destinoId: string } | null {
   if (tarea.estacionId === null) return null;
-  if (tarea.tipo === 'REPONER') return datos.origenId ? { origenId: datos.origenId, destinoId: tarea.estacionId } : null;
-  if (tarea.tipo === 'RETIRAR') return datos.destinoId ? { origenId: tarea.estacionId, destinoId: datos.destinoId } : null;
-  return null;
+  let extremos: { origenId: string; destinoId: string } | null = null;
+  if (tarea.tipo === 'REPONER' && datos.origenId) extremos = { origenId: datos.origenId, destinoId: tarea.estacionId };
+  if (tarea.tipo === 'RETIRAR' && datos.destinoId) extremos = { origenId: tarea.estacionId, destinoId: datos.destinoId };
+  // Origen y destino iguales no es un movimiento: la petición es inválida (422), no un ESTACION_LLENA falso.
+  if (extremos && extremos.origenId === extremos.destinoId) return null;
+  return extremos;
 }
 
 export type ErrorMovimiento = 'VEHICULOS_INSUFICIENTES' | 'VEHICULO_NO_DISPONIBLE' | 'ESTACION_NO_OPERATIVA' | 'ESTACION_LLENA';
