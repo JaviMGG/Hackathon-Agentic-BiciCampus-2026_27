@@ -130,8 +130,11 @@ export function sembrarE1(db: Db): void {
   );
 
   db.transaction(() => {
-    // Las incidencias (E4) apuntan a vehiculo: se borran antes para que la FK no impida volver a sembrar.
-    db.exec('DELETE FROM incidencia; DELETE FROM tarea; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;');
+    // Incidencias (E4), reservas y préstamos (E2) apuntan a vehiculo, estacion y zona: se borran antes para que la FK
+    // no impida volver a sembrar una base ya usada (npm run seed tras una demo). sembrarE2 los deja vacíos igualmente.
+    db.exec(
+      'DELETE FROM incidencia; DELETE FROM tarea; DELETE FROM reserva; DELETE FROM prestamo; DELETE FROM vehiculo; DELETE FROM zona; DELETE FROM estacion;',
+    );
 
     for (const [id, nombre, capacidad, activa, bicis, primeraBici, patinetes, primerPatinete] of ESTACIONES) {
       insertarEstacion.run(id, nombre, capacidad, activa ? 1 : 0);
