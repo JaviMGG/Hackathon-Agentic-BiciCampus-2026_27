@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T14:03:17.604189Z",
+  "title": "Design System: BiciCampus",
+  "extensions": {
+    "colorMeta": {
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta de dorsal",
+        "canonical": "#1d1a14",
+        "tonalRamp": [
+          "#2a2822",
+          "#4e483c",
+          "#736954",
+          "#998a6b",
+          "#afa692",
+          "#c7c2b7",
+          "#dfddd8",
+          "#f3f3f1"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#5b4a2c",
+        "tonalRamp": [
+          "#2e281f",
+          "#564a33",
+          "#826c45",
+          "#ad8e57",
+          "#bca885",
+          "#cfc4b0",
+          "#e2ddd4",
+          "#f4f3f0"
+        ]
+      },
+      "madera": {
+        "role": "neutral",
+        "displayName": "Madera de pista",
+        "canonical": "#efd9ab",
+        "tonalRamp": [
+          "#352c17",
+          "#675123",
+          "#9e7829",
+          "#d6a02e",
+          "#d7b46b",
+          "#decaa1",
+          "#e9e0ce",
+          "#f6f4ee"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel de dorsal",
+        "canonical": "#fffdf8",
+        "tonalRamp": [
+          "#3c3010",
+          "#775a13",
+          "#ba880d",
+          "#feb707",
+          "#f0c351",
+          "#ecd293",
+          "#f0e4c7",
+          "#f8f5ec"
+        ]
+      },
+      "papel-2": {
+        "role": "neutral",
+        "displayName": "Papel tostado",
+        "canonical": "#f8f0df",
+        "tonalRamp": [
+          "#342b18",
+          "#655025",
+          "#9b772c",
+          "#d19f33",
+          "#d4b36e",
+          "#dccaa3",
+          "#e8e0ce",
+          "#f6f4ee"
+        ]
+      },
+      "borde-campo": {
+        "role": "neutral",
+        "displayName": "Trazo de campo",
+        "canonical": "#7a6a4c",
+        "tonalRamp": [
+          "#2b2821",
+          "#504839",
+          "#786a4f",
+          "#9f8b65",
+          "#b3a68e",
+          "#cac2b5",
+          "#e0ddd7",
+          "#f4f3f1"
+        ]
+      },
+      "azul": {
+        "role": "primary",
+        "displayName": "Azul pista",
+        "canonical": "#0b5fa5",
+        "tonalRamp": [
+          "#13283a",
+          "#194970",
+          "#186aaf",
+          "#168cee",
+          "#5ba7e6",
+          "#98c3e6",
+          "#cadded",
+          "#edf3f7"
+        ]
+      },
+      "azul-oscuro": {
+        "role": "primary",
+        "displayName": "Azul pista hondo",
+        "canonical": "#084a82",
+        "tonalRamp": [
+          "#13283a",
+          "#194871",
+          "#176ab0",
+          "#158bef",
+          "#5aa6e7",
+          "#98c2e7",
+          "#c9dded",
+          "#edf3f7"
+        ]
+      },
+      "azul-cielo": {
+        "role": "primary",
+        "displayName": "Banda côte d'azur",
+        "canonical": "#7cc6ea",
+        "tonalRamp": [
+          "#162c36",
+          "#215169",
+          "#2579a2",
+          "#29a1db",
+          "#67b5da",
+          "#9fcae0",
+          "#cde0ea",
+          "#eef4f6"
+        ]
+      },
+      "azul-tinte": {
+        "role": "primary",
+        "displayName": "Tinte de pista",
+        "canonical": "#e1f0fa",
+        "tonalRamp": [
+          "#162936",
+          "#214c68",
+          "#2670a1",
+          "#2a94da",
+          "#68acda",
+          "#9fc6df",
+          "#cddeea",
+          "#eef3f6"
+        ]
+      },
+      "linea-negra": {
+        "role": "secondary",
+        "displayName": "Línea negra",
+        "canonical": "#14130f",
+        "tonalRamp": [
+          "#292823",
+          "#4c493e",
+          "#706b57",
+          "#948d70",
+          "#aca795",
+          "#c6c3b9",
+          "#deddd8",
+          "#f3f3f1"
+        ]
+      },
+      "linea-roja": {
+        "role": "secondary",
+        "displayName": "Línea roja",
+        "canonical": "#d8232a",
+        "tonalRamp": [
+          "#361617",
+          "#692124",
+          "#a2252a",
+          "#db2930",
+          "#da676c",
+          "#df9fa2",
+          "#eacdce",
+          "#f6eeee"
+        ]
+      },
+      "linea-azul": {
+        "role": "secondary",
+        "displayName": "Línea azul",
+        "canonical": "#1446c8",
+        "tonalRamp": [
+          "#141e38",
+          "#1c336e",
+          "#1d44aa",
+          "#1d55e7",
+          "#5f84e2",
+          "#9bafe4",
+          "#cbd4ec",
+          "#edf0f7"
+        ]
+      },
+      "bici": {
+        "role": "secondary",
+        "displayName": "Azul bici",
+        "canonical": "#1352c4",
+        "tonalRamp": [
+          "#142139",
+          "#1c396e",
+          "#1c4fab",
+          "#1c65e8",
+          "#5f8ee2",
+          "#9bb5e4",
+          "#cbd6ec",
+          "#edf1f7"
+        ]
+      },
+      "patinete": {
+        "role": "secondary",
+        "displayName": "Naranja valenciano",
+        "canonical": "#d2550a",
+        "tonalRamp": [
+          "#3a2112",
+          "#723a18",
+          "#b25015",
+          "#f26612",
+          "#e98f58",
+          "#e8b597",
+          "#eed7c9",
+          "#f8f1ed"
+        ]
+      },
+      "patinete-texto": {
+        "role": "secondary",
+        "displayName": "Naranja patinete (texto)",
+        "canonical": "#b54708",
+        "tonalRamp": [
+          "#3b2112",
+          "#723817",
+          "#b24e14",
+          "#f36311",
+          "#ea8d58",
+          "#e8b496",
+          "#eed6c9",
+          "#f8f1ed"
+        ]
+      },
+      "dock": {
+        "role": "neutral",
+        "displayName": "Ocre de dock",
+        "canonical": "#9b8862",
+        "tonalRamp": [
+          "#2b2821",
+          "#50493a",
+          "#776a50",
+          "#9e8b66",
+          "#b3a78f",
+          "#c9c3b5",
+          "#e0ddd7",
+          "#f4f3f1"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Verde ok",
+        "canonical": "#14602e",
+        "tonalRamp": [
+          "#183522",
+          "#24663b",
+          "#2b9c52",
+          "#31d369",
+          "#6cd590",
+          "#a2dcb6",
+          "#cee9d7",
+          "#eef6f1"
+        ]
+      },
+      "ok-fondo": {
+        "role": "status",
+        "displayName": "Fondo ok",
+        "canonical": "#dcf1e2",
+        "tonalRamp": [
+          "#1d3022",
+          "#2f5a3c",
+          "#3e8854",
+          "#4db76b",
+          "#7fc392",
+          "#acd2b7",
+          "#d3e4d8",
+          "#f0f5f1"
+        ]
+      },
+      "ok-barra": {
+        "role": "status",
+        "displayName": "Barra ok",
+        "canonical": "#2e9d55",
+        "tonalRamp": [
+          "#1a3223",
+          "#2a603d",
+          "#349355",
+          "#3fc66e",
+          "#75cc94",
+          "#a7d8b8",
+          "#d0e6d8",
+          "#eff5f1"
+        ]
+      },
+      "aviso": {
+        "role": "status",
+        "displayName": "Ámbar aviso",
+        "canonical": "#7a4b00",
+        "tonalRamp": [
+          "#3c2b10",
+          "#775013",
+          "#ba770d",
+          "#fe9e07",
+          "#f0b351",
+          "#ecc993",
+          "#f0e0c7",
+          "#f8f4ec"
+        ]
+      },
+      "aviso-fondo": {
+        "role": "status",
+        "displayName": "Fondo aviso",
+        "canonical": "#fcebc4",
+        "tonalRamp": [
+          "#3a2e12",
+          "#725718",
+          "#b18215",
+          "#f2ae13",
+          "#e9bd59",
+          "#e8cf97",
+          "#eee2c9",
+          "#f8f4ed"
+        ]
+      },
+      "aviso-barra": {
+        "role": "status",
+        "displayName": "Barra aviso",
+        "canonical": "#d99a00",
+        "tonalRamp": [
+          "#3c3010",
+          "#775a13",
+          "#ba880d",
+          "#feb607",
+          "#f0c251",
+          "#ecd293",
+          "#f0e4c7",
+          "#f8f5ec"
+        ]
+      },
+      "mal": {
+        "role": "status",
+        "displayName": "Rojo mal",
+        "canonical": "#a3161c",
+        "tonalRamp": [
+          "#371517",
+          "#6b1f22",
+          "#a52227",
+          "#e0242c",
+          "#dd6469",
+          "#e19da0",
+          "#ebcccd",
+          "#f7eeee"
+        ]
+      },
+      "mal-fondo": {
+        "role": "status",
+        "displayName": "Fondo mal",
+        "canonical": "#fde1df",
+        "tonalRamp": [
+          "#3a1513",
+          "#711f19",
+          "#b02117",
+          "#ef2415",
+          "#e7645a",
+          "#e79d98",
+          "#edccc9",
+          "#f7eeed"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Azul info",
+        "canonical": "#0b4f88",
+        "tonalRamp": [
+          "#132839",
+          "#1a496f",
+          "#1a6aad",
+          "#198beb",
+          "#5da7e4",
+          "#99c3e5",
+          "#cadded",
+          "#edf3f7"
+        ]
+      },
+      "info-fondo": {
+        "role": "status",
+        "displayName": "Fondo info",
+        "canonical": "#dcedf8",
+        "tonalRamp": [
+          "#172935",
+          "#244c66",
+          "#2a709d",
+          "#3094d4",
+          "#6cacd6",
+          "#a2c6dd",
+          "#cedee9",
+          "#eef3f6"
+        ]
+      },
+      "neutro": {
+        "role": "status",
+        "displayName": "Neutro",
+        "canonical": "#4d4535",
+        "tonalRamp": [
+          "#2a2822",
+          "#4e483c",
+          "#736954",
+          "#998a6b",
+          "#afa692",
+          "#c7c2b7",
+          "#dfddd8",
+          "#f3f3f1"
+        ]
+      },
+      "neutro-fondo": {
+        "role": "status",
+        "displayName": "Fondo neutro",
+        "canonical": "#ece4d3",
+        "tonalRamp": [
+          "#2f291d",
+          "#594c31",
+          "#867041",
+          "#b39451",
+          "#c0ac81",
+          "#d1c6ae",
+          "#e3ded3",
+          "#f5f3f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Marca",
+        "purpose": "Solo «BICICAMPUS» en la cabecera; mayúsculas, ancho 72 %."
+      },
+      "headline": {
+        "displayName": "Título de sección",
+        "purpose": "H2 de sección, mayúsculas, sobre las tres líneas de pista."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Nombre de estación (ancho 76 %), tipo de tarea (80 %), h3 (85 %)."
+      },
+      "numeral": {
+        "displayName": "Cifra de carrera",
+        "purpose": "Dorsales, cifras de calle y KPIs: condensado 68–72 %, tabular."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido y controles a 16px, ancho 100 %."
+      },
+      "label": {
+        "displayName": "Etiqueta de campo",
+        "purpose": "Etiqueta encima de cada control."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 1px 0 rgb(74 52 18 / 0.08), 0 12px 28px -18px rgb(74 52 18 / 0.55)",
+        "purpose": "Paneles, calles, tarjetas y ranking sobre la madera."
+      },
+      {
+        "name": "dorsal-grande",
+        "value": "0 1px 1px rgb(29 26 20 / 0.08), 0 10px 22px -12px rgb(29 26 20 / 0.45)",
+        "purpose": "Dorsal de préstamo, girado -1.2deg."
+      },
+      {
+        "name": "dorsal",
+        "value": "0 1px 2px rgb(29 26 20 / 0.12)",
+        "purpose": "Dorsal pequeño en línea."
+      },
+      {
+        "name": "aviso",
+        "value": "0 18px 40px -18px rgb(29 26 20 / 0.65)",
+        "purpose": "Solo avisos flotantes."
+      },
+      {
+        "name": "boton-hover",
+        "value": "0 6px 14px -8px rgb(8 74 130 / 0.8)",
+        "purpose": "Hover del botón primario."
+      },
+      {
+        "name": "foco",
+        "value": "outline: 3px solid #0b5fa5; outline-offset: 2px",
+        "purpose": "Foco global; #ffd54a sobre la cabecera azul. Campos añaden 0 0 0 4px rgb(11 95 165 / 0.15)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-salida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Única curva de entrada; todo bajo prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "roll-in-calle",
+        "value": "translateX(-56px)->0, 0.75s, delay e*70ms + i*32ms + 120ms",
+        "purpose": "Vehículos ruedan a su dock; ruedas bici -540deg, patinete -990deg (proporcional a la distancia); docks libres scaleY 0->1."
+      },
+      {
+        "name": "cabecera",
+        "value": "bici translateX(-100vw)->0 2.6s +0.15s; rueda de marca -360deg 1.6s",
+        "purpose": "La bici cruza la pista y la marca frena su vuelta."
+      },
+      {
+        "name": "en-ruta",
+        "value": "carretera 0.5s linear infinite; ruedas 1s (patinete 0.58s) linear infinite; traqueteo 0.5s x6",
+        "purpose": "Préstamo en curso."
+      },
+      {
+        "name": "linea-de-meta",
+        "value": "translateX(-44px)->0 1.1s +0.15s, ruedas -540deg",
+        "purpose": "La bici cruza la meta en el aviso de éxito."
+      },
+      {
+        "name": "estados",
+        "value": "ficha 0.28s; aviso 0.32s; marcador 0.6s escalonado 80ms; latido 1.8s x3; llenar 0.7–0.9s; pulsación scale(0.97)",
+        "purpose": "Transiciones de estado."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "movil",
+        "value": "640px"
+      },
+      {
+        "name": "dos-columnas",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal: Devolver, Desbloquear, Reportar.",
+      "html": "<button class=\"ds-btn\">Desbloquear</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border:2px solid #0b5fa5;border-radius:10px;background:#0b5fa5;color:#fff;font:700 16px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease,box-shadow .18s ease,transform .12s ease}.ds-btn:hover{background:#084a82;border-color:#084a82;box-shadow:0 6px 14px -8px rgb(8 74 130/.8)}.ds-btn:focus-visible{outline:3px solid #0b5fa5;outline-offset:2px}.ds-btn:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Reservar, Actualizar, Quitar de la vista.",
+      "html": "<button class=\"ds-btn-sec\">Reservar</button>",
+      "css": ".ds-btn-sec{min-height:44px;padding:9px 18px;border:2px solid #0b5fa5;border-radius:10px;background:#fff;color:#0b5fa5;font:700 16px/1.2 Archivo,system-ui,sans-serif;cursor:pointer;transition:background-color .18s ease}.ds-btn-sec:hover{background:#e1f0fa;color:#084a82}.ds-btn-sec:focus-visible{outline:3px solid #0b5fa5;outline-offset:2px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo con etiqueta encima.",
+      "html": "<label class=\"ds-campo\"><span>Vehículo</span><input placeholder=\"B-001 o P-001\"></label>",
+      "css": ".ds-campo{display:flex;flex-direction:column;gap:6px;font-family:Archivo,system-ui,sans-serif;color:#1d1a14}.ds-campo span{font-weight:650;font-size:.95rem}.ds-campo input{min-height:44px;padding:9px 12px;border:1.5px solid #7a6a4c;border-radius:10px;background:#fff;font:16px Archivo,system-ui,sans-serif;transition:border-color .18s,box-shadow .18s}.ds-campo input:hover{border-color:#0b5fa5}.ds-campo input:focus-visible{outline:3px solid #0b5fa5;outline-offset:2px;border-color:#0b5fa5;box-shadow:0 0 0 4px rgb(11 95 165/.15)}"
+    },
+    {
+      "name": "Etiquetas tono + forma",
+      "kind": "chip",
+      "refersTo": "etiqueta-ok",
+      "description": "Estado con forma, texto y color.",
+      "html": "<span class=\"ds-et ds-ok\">Disponible</span> <span class=\"ds-et ds-aviso\">Leve</span> <span class=\"ds-et ds-mal\">Grave</span> <span class=\"ds-et ds-info\">En uso</span> <span class=\"ds-et ds-neutro\">Pendiente</span>",
+      "css": ".ds-et{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 8px;border-radius:999px;font:700 .82rem/1.5 Archivo,system-ui,sans-serif}.ds-et::before{content:'';width:8px;height:8px;background:currentColor}.ds-ok{color:#14602e;background:#dcf1e2}.ds-ok::before{border-radius:50%}.ds-aviso{color:#7a4b00;background:#fcebc4}.ds-aviso::before{width:9px;clip-path:polygon(50% 0,100% 100%,0 100%)}.ds-mal{color:#a3161c;background:#fde1df}.ds-mal::before{width:9px;height:9px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.ds-info{color:#0b4f88;background:#dcedf8}.ds-info::before{border-radius:2px}.ds-neutro{color:#4d4535;background:#ece4d3}.ds-neutro::before{background:none;border:2px solid currentColor;border-radius:50%}"
+    },
+    {
+      "name": "Dorsal",
+      "kind": "custom",
+      "refersTo": "dorsal",
+      "description": "Código de vehículo o préstamo con cuatro imperdibles.",
+      "html": "<span class=\"ds-dorsal\">B-003</span>",
+      "css": ".ds-dorsal{--pin:#a3967b;display:inline-block;padding:3px 13px 2px;border:1px solid rgb(29 26 20/.5);border-radius:3px;background:radial-gradient(circle at 5px 5px,var(--pin) 1.3px,transparent 1.8px),radial-gradient(circle at calc(100% - 5px) 5px,var(--pin) 1.3px,transparent 1.8px),radial-gradient(circle at 5px calc(100% - 5px),var(--pin) 1.3px,transparent 1.8px),radial-gradient(circle at calc(100% - 5px) calc(100% - 5px),var(--pin) 1.3px,transparent 1.8px),#fff;box-shadow:0 1px 2px rgb(29 26 20/.12);color:#1d1a14;font:800 1.05rem/1.2 Archivo,system-ui,sans-serif;font-stretch:70%;letter-spacing:.03em;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Calle de docks",
+      "kind": "custom",
+      "description": "Una plaza por bici, patinete o dock libre sobre raíl de tinta.",
+      "html": "<div class=\"ds-calle\" role=\"img\" aria-label=\"2 bicis, 1 patinete y 1 dock libre\"><span class=\"ds-plaza\"><svg viewBox=\"0 0 40 28\" fill=\"none\" stroke=\"#1352c4\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"19\" r=\"7\"/><circle cx=\"31\" cy=\"19\" r=\"7\"/><path d=\"M9 19 15.5 9h11M19.5 19 15.5 9M19.5 19 27 9.5M9 19h10.5M26.5 9 31 19\"/></svg></span><span class=\"ds-plaza\"><svg viewBox=\"0 0 40 28\" fill=\"none\" stroke=\"#1352c4\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"19\" r=\"7\"/><circle cx=\"31\" cy=\"19\" r=\"7\"/><path d=\"M9 19 15.5 9h11M19.5 19 15.5 9M19.5 19 27 9.5M9 19h10.5M26.5 9 31 19\"/></svg></span><span class=\"ds-plaza\"><svg viewBox=\"0 0 32 28\" style=\"width:80%\" fill=\"none\" stroke=\"#d2550a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"22\" r=\"4\"/><circle cx=\"25\" cy=\"22\" r=\"4\"/><path d=\"M6 18.5h15.5L24 4.5M20.5 4.5h7\"/></svg></span><span class=\"ds-plaza\"><svg viewBox=\"0 0 20 28\" style=\"width:48%\" fill=\"none\" stroke=\"#9b8862\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M4 26V12a6 6 0 0 1 12 0v14\"/></svg></span></div>",
+      "css": ".ds-calle{display:grid;grid-template-columns:repeat(4,40px);align-items:end}.ds-plaza{display:grid;place-items:end center;height:29px;padding:0 1px;border-bottom:3px solid #1d1a14}.ds-plaza svg{display:block;width:100%;height:auto}"
+    },
+    {
+      "name": "Aviso con línea de meta",
+      "kind": "custom",
+      "description": "Resultado de la última acción; éxito con bandera a cuadros.",
+      "html": "<p class=\"ds-aviso\" role=\"status\"><span>Bici B-003 desbloqueada.</span><span class=\"ds-meta\"><span class=\"ds-cuadros\"></span></span></p>",
+      "css": ".ds-aviso{display:flex;align-items:flex-start;gap:10px;margin:0;padding:12px 14px;border:1.5px solid #79c08f;border-radius:14px;background:#dcf1e2;color:#14602e;font:550 16px/1.5 Archivo,system-ui,sans-serif;box-shadow:0 18px 40px -18px rgb(29 26 20/.65)}.ds-aviso>span:first-child{flex:1}.ds-meta{position:relative;width:54px;height:26px;border-bottom:2px solid currentColor}.ds-cuadros{position:absolute;top:0;bottom:0;left:10px;width:8px;background:repeating-conic-gradient(#1d1a14 0 25%,#fff 0 50%) 0 0/8px 8px}"
+    },
+    {
+      "name": "Marcador",
+      "kind": "card",
+      "refersTo": "marcador",
+      "description": "Cifras del día del gestor en tira oscura.",
+      "html": "<dl class=\"ds-marc\"><div><dt>Viajes hoy</dt><dd>42</dd></div><div><dt>Ingresos</dt><dd>31,50 €</dd></div></dl>",
+      "css": ".ds-marc{display:grid;grid-template-columns:repeat(2,1fr);margin:0;background:#1d1a14;color:#fff;border-radius:14px;overflow:hidden;font-family:Archivo,system-ui,sans-serif}.ds-marc div{padding:16px 20px}.ds-marc div+div{border-left:1px solid rgb(255 255 255/.22)}.ds-marc dt{color:#e3d6bb;font-weight:700}.ds-marc dd{margin:6px 0 0;font-size:2.6rem;font-weight:850;font-stretch:72%;line-height:1;font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El velódromo a pleno sol",
+    "overview": "La app es la pista Luis Puig vista en un día claro: cabecera azul pista cerrada por la banda côte d'azur y las tres líneas (negra, roja, azul), suelo de tablones de madera clara, paneles de papel blanco y códigos impresos como dorsales de carrera. Los datos se cuentan como unidades a escala (una bici, un patinete, un dock por plaza), nunca como anillos ni porcentajes sueltos.\n\nDensidad de herramienta: todo visible y accionable, sin decoración que no cuente un dato real. El movimiento es rodar: las cosas llegan sobre ruedas que giran según la distancia recorrida.",
+    "keyCharacteristics": [
+      "Archivo variable: ancho condensado (68–85 %) y peso 800–900 para cifras y títulos; ancho normal para el texto.",
+      "Trazo único de 2–2,2 px con puntas redondas en todos los dibujos e iconos (SVG inline).",
+      "Estado por forma + texto + color, nunca solo color.",
+      "Tres líneas de pista bajo cada título de sección."
+    ],
+    "rules": [
+      {
+        "name": "The Pista Cerrada Rule",
+        "body": "Las líneas negra, roja y azul aparecen siempre como trío, bajo la cabecera y bajo cada título de sección; nunca una sola como acento.",
+        "section": "colors"
+      },
+      {
+        "name": "The Serie Fija Rule",
+        "body": "Azul = bici, naranja = patinete, arco ocre = dock libre, en toda la app. Ningún otro elemento usa esos tonos.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cifra Condensada Rule",
+        "body": "Todo número que se compara (docks, dorsales, KPIs) va condensado, pesado y con tabular-nums; el texto que lo explica va a ancho normal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Escala Común Rule",
+        "body": "Todas las calles de docks comparten la capacidad de la calle más larga, así las estaciones se comparan a simple vista.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do acompañar cada color de estado con su forma y su texto (círculo, triángulo, rombo, cuadrado, aro).",
+      "Do dibujar vehículos y docks a escala, uno por unidad, con trazo único de 2,2px y puntas redondas.",
+      "Do mantener el foco visible: contorno de 3px en azul con 2px de separación; amarillo #ffd54a sobre la cabecera azul.",
+      "Do usar pares AA: texto tinta/tinta-suave sobre madera o papel; cada tono de estado sobre su -fondo; patinete-texto para texto naranja.",
+      "Do meter cualquier animación nueva dentro de prefers-reduced-motion: no-preference y hacer que las ruedas giren en proporción a lo recorrido."
+    ],
+    "donts": [
+      "Don't mostrar la disponibilidad como anillo o porcentaje suelto: se cuentan unidades.",
+      "Don't usar el azul bici o el naranja patinete para nada que no sea su serie.",
+      "Don't usar una sola línea de pista como acento; van las tres.",
+      "Don't escribir texto naranja con patinete (no alcanza AA); usa patinete-texto.",
+      "Don't usar iconos de fuente ni glifos: solo SVG inline de trazo."
+    ]
+  }
+}

@@ -13,7 +13,8 @@ import {
   type UsuarioDemo,
   type Vehiculo,
 } from './api';
-import { BotonActualizar, EstadoCarga, Etiqueta, Seccion, SelectorEstacion } from './comun';
+import { Bateria, BotonActualizar, DibujoVehiculo, Dorsal, EstadoCarga, Etiqueta, Seccion, SelectorEstacion } from './comun';
+import { Icono, IconoDock, IconoPatinete } from './iconos';
 import { bateria, etiqueta, fechaHora, nombreEstacion } from './formato';
 import { useCarga } from './useApi';
 
@@ -34,12 +35,12 @@ export function VistaOperario({ usuario, informar }: Props) {
   const estaciones = useCarga(api.estaciones, `estaciones-${version}`);
   const comun: Comun = { usuario, informar, estaciones: estaciones.datos, version, refrescar };
   return (
-    <>
+    <div className="tablero tablero-operario">
       <ColaIncidencias {...comun} />
       <Tareas {...comun} />
       <FueraDeEstacion {...comun} />
       <Procesos {...comun} />
-    </>
+    </div>
   );
 }
 
@@ -80,25 +81,32 @@ function ColaIncidencias({ usuario, informar, version, refrescar }: Comun) {
         </label>
       </div>
       <EstadoCarga carga={cola} />
-      {cola.datos?.length === 0 && <p className="nota">No hay incidencias.</p>}
+      {cola.datos?.length === 0 && (
+        <div className="vacio">
+          <Icono nombre="ok" clase="vacio-icono" />
+          <p className="nota">No hay incidencias.</p>
+        </div>
+      )}
       <ul className="lista">
         {cola.datos?.map((i) => {
           const siguiente = SIGUIENTE[i.estado];
           return (
-            <li key={i.id} className="tarjeta">
+            <li key={i.id} className={`tarjeta incidencia incidencia-${i.gravedad.toLowerCase()}`}>
               <div className="vehiculo-datos">
-                <strong>{i.vehiculoId}</strong>
-                <span>{etiqueta(i.tipo)}</span>
+                {/* Los ids siguen la convención B-xxx (bici) y P-xxx (patinete). */}
+                <DibujoVehiculo tipo={i.vehiculoId.startsWith('P') ? 'PATINETE' : 'BICI'} clase="vehiculo-dibujo" />
+                <Dorsal texto={i.vehiculoId} />
+                <span className="incidencia-tipo">{etiqueta(i.tipo)}</span>
                 <Etiqueta valor={i.gravedad} />
-                <Etiqueta valor={i.estado} />
               </div>
-              <p>{i.descripcion}</p>
+              <Recorrido estado={i.estado} />
+              <p className="incidencia-descripcion">{i.descripcion}</p>
               <p className="nota">
                 Reportada por {i.usuarioId} el {fechaHora(i.creadaEn)}
                 {i.resueltaEn && <> · resuelta el {fechaHora(i.resueltaEn)}</>}
               </p>
               {siguiente && (
-                <button type="button" onClick={() => avanzar(i)} aria-label={`${siguiente.texto}: incidencia de ${i.vehiculoId}`}>
+                <button type="button" className="boton-principal" onClick={() => avanzar(i)} aria-label={`${siguiente.texto}: incidencia de ${i.vehiculoId}`}>
                   {siguiente.texto}
                 </button>
               )}
@@ -107,6 +115,24 @@ function ColaIncidencias({ usuario, informar, version, refrescar }: Comun) {
         })}
       </ul>
     </Seccion>
+  );
+}
+
+/** Recorrido de una incidencia: abierta → en reparación → resuelta, con el paso actual marcado. */
+function Recorrido({ estado }: { estado: EstadoIncidencia }) {
+  const actual = ESTADOS_INCIDENCIA.indexOf(estado);
+  return (
+    <ol className="recorrido" aria-label={`Estado: ${etiqueta(estado).toLowerCase()}`}>
+      {ESTADOS_INCIDENCIA.map((e, n) => (
+        <li
+          key={e}
+          className={n < actual ? 'recorrido-hecho' : n === actual ? `recorrido-actual tono-${['mal', 'aviso', 'ok'][n]}` : ''}
+          aria-current={n === actual ? 'step' : undefined}
+        >
+          {etiqueta(e)}
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -129,23 +155,35 @@ function Tareas(props: Comun) {
       {tareas.error?.code === RESPUESTA_INESPERADA && (
         <p className="nota">Las tareas llegan con US-26 a US-29 (PR #86 a #89), que aún no están en main.</p>
       )}
-      {tareas.datos?.length === 0 && <p className="nota">No hay tareas abiertas. Ejecuta el rebalanceo para generarlas.</p>}
+      {tareas.datos?.length === 0 && (
+        <div className="vacio">
+          <Icono nombre="rebalanceo" clase="vacio-icono" />
+          <p className="nota">No hay tareas abiertas. Ejecuta el rebalanceo para generarlas.</p>
+        </div>
+      )}
       <ul className="lista">
         {tareas.datos?.map((t) => (
-          <li key={t.id} className="tarjeta">
-            <div className="vehiculo-datos">
-              <strong>{etiqueta(t.tipo)}</strong>
-              <Etiqueta valor={t.prioridad} />
-              <Etiqueta valor={t.estado} />
-              <span>{lugarTarea(t, estaciones)}</span>
-              {t.cantidad !== null && <span>Cantidad: {t.cantidad}</span>}
+          <li key={t.id} className={`tarjeta tarea tarea-${t.tipo.toLowerCase()}`}>
+            <div className="tarea-cabecera">
+              <span className="tarea-icono">
+                <Icono nombre={ICONO_TAREA[t.tipo]} />
+              </span>
+              <div className="vehiculo-datos">
+                <strong className="tarea-tipo">{etiqueta(t.tipo)}</strong>
+                <Etiqueta valor={t.prioridad} />
+                <Etiqueta valor={t.estado} />
+              </div>
             </div>
+            <p className="tarea-lugar">
+              {lugarTarea(t, estaciones)}
+              {t.cantidad !== null && <span className="tarea-cantidad">Cantidad: {t.cantidad}</span>}
+            </p>
             <p className="nota">
               Creada el {fechaHora(t.creadaEn)}
               {t.asignadaA && <> · asignada a {t.asignadaA}</>}
             </p>
             {t.estado === 'PENDIENTE' && (
-              <button type="button" onClick={() => tomar(t)} aria-label={`Tomar la tarea de ${etiqueta(t.tipo).toLowerCase()} ${lugarTarea(t, estaciones)}`}>
+              <button type="button" className="boton-principal" onClick={() => tomar(t)} aria-label={`Tomar la tarea de ${etiqueta(t.tipo).toLowerCase()} ${lugarTarea(t, estaciones)}`}>
                 Tomar
               </button>
             )}
@@ -156,6 +194,8 @@ function Tareas(props: Comun) {
     </Seccion>
   );
 }
+
+const ICONO_TAREA = { REPONER: 'reponer', RETIRAR: 'retirar', RECOGER: 'recoger', RECARGAR: 'recargar' } as const;
 
 function lugarTarea(t: Tarea, estaciones: Estacion[] | null): string {
   const partes: string[] = [];
@@ -226,7 +266,9 @@ function CompletarTarea({ tarea, usuario, informar, estaciones, refrescar }: Com
           Ids separados por comas.
         </p>
       )}
-      <button type="submit">Completar tarea</button>
+      <button type="submit" className="boton-principal">
+        Completar tarea
+      </button>
     </form>
   );
 }
@@ -238,10 +280,19 @@ function FueraDeEstacion(props: Comun) {
   return (
     <Seccion id="fuera" titulo="Vehículos fuera de estación" extra={<BotonActualizar onClick={fuera.recargar} que="los vehículos fuera de estación" />}>
       <EstadoCarga carga={fuera} />
-      {fuera.datos?.length === 0 && <p className="nota">No hay vehículos fuera de estación.</p>}
+      {fuera.datos?.length === 0 && (
+        <div className="vacio">
+          <span className="vacio-dibujo" aria-hidden="true">
+            <IconoDock />
+            <IconoPatinete />
+            <IconoDock />
+          </span>
+          <p className="nota">No hay vehículos fuera de estación.</p>
+        </div>
+      )}
       <ul className="lista">
         {fuera.datos?.map((v) => (
-          <li key={v.id} className="tarjeta">
+          <li key={v.id} className="tarjeta fuera">
             <Recoger vehiculo={v} {...props} />
           </li>
         ))}
@@ -262,16 +313,22 @@ function Recoger({ vehiculo, usuario, informar, estaciones, refrescar }: Comun &
 
   return (
     <form className="formulario" onSubmit={recoger}>
-      <div className="vehiculo-datos">
-        <strong>{vehiculo.id}</strong>
-        <span>{etiqueta(vehiculo.tipo)}</span>
-        {vehiculo.tipo === 'PATINETE' && <span>Batería {bateria(vehiculo.bateria)}</span>}
-        {vehiculo.zonaId && <span>Zona {vehiculo.zonaId}</span>}
+      <div className="fuera-cabecera">
+        <DibujoVehiculo tipo={vehiculo.tipo} clase="vehiculo-dibujo" />
+        <div className="vehiculo-datos">
+          <Dorsal texto={vehiculo.id} />
+          <span>{etiqueta(vehiculo.tipo)}</span>
+          {vehiculo.tipo === 'PATINETE' &&
+            (vehiculo.bateria === null ? <span>Batería {bateria(vehiculo.bateria)}</span> : <Bateria pct={vehiculo.bateria} />)}
+          {vehiculo.zonaId && <span className="ubicacion">Zona {vehiculo.zonaId}</span>}
+        </div>
       </div>
       <div className="campos">
         <SelectorEstacion texto={`Estación donde dejas ${vehiculo.id}`} estaciones={estaciones} valor={estacionId} onChange={setEstacionId} />
       </div>
-      <button type="submit">Recoger</button>
+      <button type="submit" className="boton-principal">
+        Recoger
+      </button>
     </form>
   );
 }
@@ -300,13 +357,25 @@ function Procesos({ informar, refrescar }: Comun) {
 
   return (
     <Seccion id="procesos" titulo="Procesos">
-      <div className="botones">
-        <button type="button" onClick={rebalanceo}>
-          Ejecutar rebalanceo
+      <div className="procesos">
+        <button type="button" className="proceso" onClick={rebalanceo} aria-describedby="ayuda-rebalanceo">
+          <span className="proceso-icono">
+            <Icono nombre="rebalanceo" />
+          </span>
+          <span className="proceso-texto">Ejecutar rebalanceo</span>
         </button>
-        <button type="button" onClick={mantenimiento}>
-          Ejecutar mantenimiento
+        <p id="ayuda-rebalanceo" className="nota">
+          Genera las tareas de reponer, retirar, recoger y recargar, y cancela las que ya no hacen falta.
+        </p>
+        <button type="button" className="proceso" onClick={mantenimiento} aria-describedby="ayuda-mantenimiento">
+          <span className="proceso-icono">
+            <Icono nombre="mantenimiento" />
+          </span>
+          <span className="proceso-texto">Ejecutar mantenimiento</span>
         </button>
+        <p id="ayuda-mantenimiento" className="nota">
+          Caduca las reservas vencidas y marca como excedidos los préstamos de más de 4 h.
+        </p>
       </div>
     </Seccion>
   );
