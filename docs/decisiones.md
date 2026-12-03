@@ -184,4 +184,17 @@ Fuera de la tabla, sin código de negocio: `404` para un recurso que no existe (
 - **Consecuencias:** US-7 CA20 lo fija con un test. US-9 (devolución en zona libre) comparte la guarda.
 - **Límites:** solo cubre acciones sobre un préstamo en curso (devolver). Cualquier otro caso de «recurso en un estado que no permite la acción» sigue necesitando un código de épica o un ADR nuevo.
 
+---
+
+## ADR-012 · La reserva anulada por una incidencia GRAVE queda `ANULADA`
+
+- **Estado:** Propuesta en la spec de US-18 (CA2 y su test), aprobada en la puerta 2 de la PR #96; la confirma la puerta 3.
+- **Contexto:** E4 R5 dice que, si el vehículo estaba `RESERVADO`, una incidencia `GRAVE` anula la reserva. El enum de reserva de E2 solo tiene `ACTIVA`, `CONSUMIDA` y `CADUCADA`, y ninguno describe una reserva cancelada por avería: `CADUCADA` es «pasaron 10 minutos» (E2 R6) y haría que US-5 respondiera `RESERVA_CADUCADA` al titular. El revisor de US-18 pidió dejarlo registrado (`docs/qa/us-18.md`).
+- **Decisión:**
+  - La reserva pasa a `ANULADA` en la misma transacción que deja el vehículo `AVERIADO` (US-18).
+  - `reserva.estado` no tiene `CHECK` en el esquema: admite los tres valores de E2 y `ANULADA`.
+  - Una reserva `ANULADA` no cuenta para nada: no ocupa al usuario (E2 R4), no la caduca el mantenimiento (US-8, solo mira `ACTIVA`) y no es la reserva propia de US-5, así que desbloquear ese vehículo sigue las reglas de US-6 (`VEHICULO_NO_DISPONIBLE` mientras esté `AVERIADO`).
+- **Consecuencias:** no hay código de error nuevo. Si el equipo prefiere otro nombre, se cambia con un CR sobre el diccionario de E2.
+- **Límites:** solo para la anulación de E4 R5. Cualquier otro estado de reserva necesita CR o un ADR nuevo.
+
 Índice de memoria: `.claude/memory/INDEX.md`. La numeración de la propuesta (reloj = ADR-002, 409/422 = ADR-003) no se usa aquí: en este documento la hora es ADR-007 y los errores son ADR-004.
