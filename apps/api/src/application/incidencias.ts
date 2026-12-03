@@ -1,7 +1,9 @@
-// Caso de uso: reportar una incidencia (US-17). Lee el estado, llama al dominio y guarda.
+// Caso de uso: reportar una incidencia (US-17) y aplicar el efecto de una GRAVE (US-18). Lee el estado, llama al dominio
+// y guarda en una transacción.
 import { randomUUID } from 'node:crypto';
-import type { TipoVehiculo } from '../domain/estaciones.js';
+import type { EstadoVehiculo, TipoVehiculo } from '../domain/estaciones.js';
 import {
+  efectoDeReporte,
   gravedadDe,
   normalizarDescripcion,
   validarReporte,
@@ -27,8 +29,8 @@ export function reportarIncidencia(db: Db, vehiculoId: string, datos: DatosNueva
   const usuario = db.prepare('SELECT id FROM usuario WHERE id = ?').get(datos.usuarioId);
   if (!usuario) return { ok: false, code: 'PETICION_INVALIDA' };
 
-  const vehiculo = db.prepare('SELECT id, tipo FROM vehiculo WHERE id = ?').get(vehiculoId) as
-    | { id: string; tipo: TipoVehiculo }
+  const vehiculo = db.prepare('SELECT id, tipo, estado FROM vehiculo WHERE id = ?').get(vehiculoId) as
+    | { id: string; tipo: TipoVehiculo; estado: EstadoVehiculo }
     | undefined;
   if (!vehiculo) return { ok: false, code: 'NO_ENCONTRADO' };
 
@@ -57,20 +59,28 @@ export function reportarIncidencia(db: Db, vehiculoId: string, datos: DatosNueva
     resueltaEn: null,
   };
 
-  // E4 R6: una incidencia LEVE no cambia el estado del vehículo; solo se guarda la incidencia.
-  db.prepare(
-    `INSERT INTO incidencia (id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
-  ).run(
-    incidencia.id,
-    incidencia.vehiculoId,
-    incidencia.usuarioId,
-    incidencia.tipo,
-    incidencia.gravedad,
-    incidencia.descripcion,
-    incidencia.estado,
-    incidencia.creadaEn,
-  );
+  // E4 R5 y R6: la LEVE solo se guarda; la GRAVE además avería el vehículo y anula su reserva, todo en una transacción.
+  const efecto = efectoDeReporte(incidencia.gravedad, vehiculo.estado);
+  db.transaction(() => {
+    db.prepare(
+      `INSERT INTO incidencia (id, vehiculo_id, usuario_id, tipo, gravedad, descripcion, estado, creada_en, resuelta_en)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL)`,
+    ).run(
+      incidencia.id,
+      incidencia.vehiculoId,
+      incidencia.usuarioId,
+      incidencia.tipo,
+      incidencia.gravedad,
+      incidencia.descripcion,
+      incidencia.estado,
+      incidencia.creadaEn,
+    );
+    if (efecto.vehiculoEstado) db.prepare('UPDATE vehiculo SET estado = ? WHERE id = ?').run(efecto.vehiculoEstado, vehiculoId);
+    // ANULADA no está en el enum de reserva de E2 (ACTIVA, CADUCADA); reserva.estado no tiene CHECK a propósito.
+    if (efecto.anularReserva) {
+      db.prepare("UPDATE reserva SET estado = 'ANULADA' WHERE vehiculo_id = ? AND estado = 'ACTIVA'").run(vehiculoId);
+    }
+  })();
 
   return { ok: true, incidencia };
 }
