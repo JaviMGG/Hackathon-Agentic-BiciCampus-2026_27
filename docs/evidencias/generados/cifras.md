@@ -12,7 +12,7 @@ Todas las cifras del pitch deben salir de este fichero.
 | tests con [US-n] | 283 |
 | agentes (.claude/agents) | 3 |
 | skills (.claude/skills) | 14 |
-| scripts (scripts/) | 10 |
+| scripts (scripts/) | 11 |
 | coste por historia ($) | 1.01 |
 
 Estados de historia: fusionada 29
