@@ -98,10 +98,17 @@ async function leerHistorias() {
   return porRegla;
 }
 
-// 3. Specs: openspec/specs/**/*.md que citan la regla.
+// Una spec es un fichero de openspec/specs/ (fuente de verdad, ya consolidada) o un delta
+// de un change en openspec/changes/**/specs/ (activo o archivado). No cuentan proposal.md,
+// design.md ni tasks.md: citan reglas, pero no son la spec.
+export const esSpec = (relPath) =>
+  relPath.endsWith('.md') &&
+  (relPath.startsWith('openspec/specs/') || (relPath.startsWith('openspec/changes/') && relPath.includes('/specs/')));
+
+// 3. Specs: specs consolidadas y deltas de changes que citan la regla.
 async function leerSpecs() {
   const porRegla = new Map();
-  const ficheros = await recorrer(path.join(ROOT, 'openspec', 'specs'), (f) => f.endsWith('.md'));
+  const ficheros = (await recorrer(path.join(ROOT, 'openspec'), (f) => f.endsWith('.md'))).filter((f) => esSpec(rel(f)));
   for (const f of ficheros) {
     for (const r of new Set(citas(await readFile(f, 'utf8')))) {
       if (!porRegla.has(r)) porRegla.set(r, new Set());
