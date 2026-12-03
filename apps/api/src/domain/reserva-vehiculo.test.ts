@@ -59,4 +59,26 @@ describe('dominio: reserva de vehículo (E2 R1–R5)', () => {
   it('[US-4] CA11 (E2.R5) Una bici no se ve afectada por la regla de batería', () => {
     expect(validarReserva({ ...base, now: a('08:10') })).toBeNull();
   });
+
+  it('[US-4] CA13 (CR1.C4, E2.R2) Reservar un patinete FUERA_DE_ESTACION se rechaza', () => {
+    const fuera: VehiculoReservable = { id: 'P-002', tipo: 'PATINETE', estado: 'FUERA_DE_ESTACION', bateria: 96 };
+    expect(validarReserva({ ...base, vehiculo: fuera, now: a('08:10') })).toBe('VEHICULO_NO_DISPONIBLE');
+  });
+
+  it('[US-4] CA14 (E2.R1) Reservar a las 22:00 se acepta (valor límite)', () => {
+    // 22:00 Madrid = 21:00 UTC
+    expect(validarReserva({ ...base, now: a('21:00') })).toBeNull();
+  });
+
+  it('[US-4] CA15 (E2.R1, E2.R2) Si fallan R1 y R2, se devuelve la primera de la tabla', () => {
+    const averiada: VehiculoReservable = { id: 'B-060', tipo: 'BICI', estado: 'AVERIADO', bateria: null };
+    // 06:59 Madrid = 05:59 UTC
+    expect(validarReserva({ ...base, vehiculo: averiada, now: a('05:59') })).toBe('FUERA_DE_SERVICIO');
+  });
+
+  it('[US-4] CA16 (E2.R2) Reservar un vehículo que ya tienes reservado se rechaza', () => {
+    // La reserva propia hace que R4 también falle, pero R2 va antes: en reservar no cuenta «el mismo usuario».
+    const propio: VehiculoReservable = { id: 'P-002', tipo: 'PATINETE', estado: 'RESERVADO', bateria: 96 };
+    expect(validarReserva({ ...base, vehiculo: propio, prestamoActivo: true, now: a('08:10') })).toBe('VEHICULO_NO_DISPONIBLE');
+  });
 });
